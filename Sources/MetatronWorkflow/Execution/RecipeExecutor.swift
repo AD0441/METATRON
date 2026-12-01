@@ -26,6 +26,7 @@ public enum RecipeExecutor {
         options.imageQuality = recipe.quality
         options.keepMetadata = recipe.preserveMetadata
         var warnings: [String] = []
+        var preserveSpreadsheetNames = false
         for (index, step) in recipe.steps.enumerated() {
             try Task.checkCancellation()
             await progress("\(index + 1)/\(recipe.steps.count) · \(step.title)")
@@ -36,12 +37,13 @@ public enum RecipeExecutor {
                 var structured:[URL]=[]
                 for (part,input) in current.enumerated() {
                     let destination=folder.appendingPathComponent("documento-\(part+1)",isDirectory:true)
-                    structured.append(try await DocumentProcessing.structured(input,engine:engine,customPath:recipe.documentEnginePath,into:destination))
+                    structured.append(try await DocumentProcessing.structured(input,engine:engine,customPath:recipe.documentEnginePath,into:destination,spreadsheetSelection:options.spreadsheetSelection))
                 }
                 current=structured
                 warnings.append("Revisa la estructura documental y consulta procedencia.json en la salida.")
             } else if step.action == "bundlePDF" {
-                current=[try await DocumentProcessing.combinePDF(current,into:folder)]
+                current=[try await DocumentProcessing.combinePDF(current,into:folder,options:options)]
+                preserveSpreadsheetNames = false
                 warnings.append("Los documentos editables pueden cambiar de diseño al convertirse a PDF; verifica la combinación.")
             } else if step.action == "imageMarkup" {
                 let strokes = try JSONDecoder().decode([MarkStroke].self, from: Data(step.text.utf8))
@@ -58,11 +60,14 @@ public enum RecipeExecutor {
                     let image = loaded.image
                     let resized = try MetalImages.resize(image, longestEdge: Int(step.number))
                     let out = OutputPlanner.unique(folder.appendingPathComponent(url.deletingPathExtension().lastPathComponent + ".png"))
-                    try Images.write(resized, to: out, format: .png, quality: 1, properties: options.keepMetadata ? loaded.properties : nil)
+                    let tags = options.keepMetadata ? try metadata(sourceMetadata(url), matching: resized) : nil
+                    try Images.write(resized, to: out, format: .png, quality: 1,
+                                     properties: options.keepMetadata ? properties(loaded.properties, matching: resized) : nil,
+                                     metadata: tags)
                     return out
                 }
             } else if step.action == "targetSize" {
-                current = try current.map { try fitSize($0, kilobytes: step.number, directory: folder) }
+                current = try current.map { try fitSize($0, kilobytes: step.number, directory: folder, preserveMetadata: options.keepMetadata) }
             } else if step.action == "research" {
                 current = try current.map { try PDFWorkbench.research($0, into: folder.appendingPathComponent($0.deletingPathExtension().lastPathComponent, isDirectory: true)) }
                 warnings.append("La estructura se organiza por páginas; tablas y fórmulas necesitan revisión.")
@@ -82,7 +87,11 @@ public enum RecipeExecutor {
                 let engine = Engine(options: options, planner: OutputPlanner(location: .folder(folder)), speechProgress: progress)
                 let nativeOfficePDF = step.action == "convert.pdf" && current.contains { ["doc", "docx", "odt"].contains($0.pathExtension.lowercased()) }
                     && !(options.preferLibreOffice && Engines.current.soffice != nil)
+                let exportingAllSheets = options.spreadsheetSelection == .all && step.action.hasPrefix("convert.") && current.contains { $0.pathExtension.lowercased() == "xlsx" }
                 let result = try await engine.run(action, on: current, parameters: index == 0 ? parameters : .none)
+                if exportingAllSheets { preserveSpreadsheetNames = true }
+                if ["tool.merge", "tool.zip", "joinVideo"].contains(step.action) { preserveSpreadsheetNames = false }
+                warnings += result.warnings
                 current = result.outputs
                 if nativeOfficePDF { warnings.append("PDF generado con la vista previa de macOS. Revisa fuentes y saltos de página antes de compartir.") }
                 if step.action == "tool.transcribeAudio" || (inputs.contains { FileKind.of($0) == .audio } && ["convert.txt", "convert.md"].contains(step.action)) {
@@ -93,7 +102,7 @@ public enum RecipeExecutor {
         }
         try Task.checkCancellation()
         let password: String? = { if case .password(let value) = parameters { value } else { nil } }()
-        for output in current { try FileIntegrity.validate(output, password: password) }
+        for output in current { try await FileIntegrity.validateForPublication(output, password: password) }
         await progress("Verificando y publicando")
         let destination = try recipe.outputDirectory(for: inputs[0])
         try fm.createDirectory(at: destination, withIntermediateDirectories: true)
@@ -101,8 +110,8 @@ public enum RecipeExecutor {
         do {
             for (index, output) in current.enumerated() {
                 try Task.checkCancellation()
-                let stem = inputs.count == 1 ? inputs[0].deletingPathExtension().lastPathComponent : output.deletingPathExtension().lastPathComponent
-                let name = try FileIntegrity.safeComponent(stem + recipe.suffix + (current.count > 1 ? "-\(index + 1)" : ""))
+                let stem = inputs.count == 1 && !preserveSpreadsheetNames ? inputs[0].deletingPathExtension().lastPathComponent : output.deletingPathExtension().lastPathComponent
+                let name = try FileIntegrity.safeComponent(stem + recipe.suffix + (current.count > 1 && !preserveSpreadsheetNames ? "-\(index + 1)" : ""))
                 var proposed = destination.appendingPathComponent(name, isDirectory: output.hasDirectoryPath)
                 if !output.hasDirectoryPath && !output.pathExtension.isEmpty { proposed.appendPathExtension(output.pathExtension) }
                 let hash = try FileIntegrity.digest(output)
@@ -141,21 +150,64 @@ public enum RecipeExecutor {
             throw error
         }
     }
-    private static func fitSize(_ source: URL, kilobytes: Double, directory: URL) throws -> URL {
+    private static func fitSize(_ source: URL, kilobytes: Double, directory: URL, preserveMetadata: Bool) throws -> URL {
         guard kilobytes.isFinite, kilobytes >= 1, kilobytes <= 1_000_000 else { throw WorkflowError.invalid("El límite de tamaño no es válido.") }
         let target = directory.appendingPathComponent(source.deletingPathExtension().lastPathComponent + ".jpg")
-        let original = try Images.load(source).image
-        var image = original
+        let loaded = try Images.load(source)
+        var image = loaded.image
+        let originalMetadata = preserveMetadata ? sourceMetadata(source) : nil
         let limit = Int64(kilobytes * 1000)
         for _ in 0..<5 {
+            let tags = preserveMetadata ? try metadata(originalMetadata, matching: image) : nil
+            let props = preserveMetadata ? properties(loaded.properties, matching: image) : nil
             for quality in [0.9, 0.75, 0.6, 0.45, 0.3] {
                 try Task.checkCancellation()
-                try Images.write(image, to: target, format: .jpg, quality: quality)
+                try Images.write(image, to: target, format: .jpg, quality: quality, properties: props, metadata: tags)
                 if FileIntegrity.bytes(target) <= limit { return target }
             }
             image = try MetalImages.resize(image, longestEdge: max(64, Int(Double(max(image.width, image.height)) * 0.75)))
         }
-        throw WorkflowError.invalid("No se alcanzó el límite. Aumenta los KB o reduce las dimensiones.")
+        let message = preserveMetadata
+            ? "No se alcanzó el límite conservando los metadatos. Aumenta los KB, reduce las dimensiones o desactiva «Conservar metadatos»."
+            : "No se alcanzó el límite. Aumenta los KB o reduce las dimensiones."
+        throw WorkflowError.invalid(message)
+    }
+
+    /// Images.load applies EXIF rotation. Only geometry changes; descriptive EXIF/GPS/XMP tags remain.
+    private static func properties(_ original: [CFString: Any], matching image: CGImage) -> [CFString: Any] {
+        var result = original
+        result[kCGImagePropertyPixelWidth] = image.width
+        result[kCGImagePropertyPixelHeight] = image.height
+        if var exif = result[kCGImagePropertyExifDictionary] as? [CFString: Any] {
+            exif[kCGImagePropertyExifPixelXDimension] = image.width
+            exif[kCGImagePropertyExifPixelYDimension] = image.height
+            result[kCGImagePropertyExifDictionary] = exif
+        }
+        return result
+    }
+
+    private static func sourceMetadata(_ url: URL) -> CGImageMetadata? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        return CGImageSourceCopyMetadataAtIndex(source, 0, nil)
+    }
+
+    private static func metadata(_ original: CGImageMetadata?, matching image: CGImage) throws -> CGImageMetadata? {
+        guard let original else { return nil }
+        guard let result = CGImageMetadataCreateMutableCopy(original),
+              CGImageMetadataSetValueMatchingImageProperty(result, kCGImagePropertyTIFFDictionary, kCGImagePropertyTIFFOrientation, 1 as CFNumber),
+              CGImageMetadataSetValueMatchingImageProperty(result, kCGImagePropertyExifDictionary, kCGImagePropertyExifPixelXDimension, image.width as CFNumber),
+              CGImageMetadataSetValueMatchingImageProperty(result, kCGImagePropertyExifDictionary, kCGImagePropertyExifPixelYDimension, image.height as CFNumber) else {
+            throw WorkflowError.invalid("No se pudieron actualizar los metadatos de la imagen.")
+        }
+        // Some XMP packets also carry TIFF dimensions independently of EXIF.
+        for (path, value) in [("tiff:ImageWidth", image.width), ("tiff:ImageLength", image.height)] {
+            if CGImageMetadataCopyTagWithPath(result, nil, path as CFString) != nil {
+                guard CGImageMetadataSetValueWithPath(result, nil, path as CFString, value as CFNumber) else {
+                    throw WorkflowError.invalid("No se pudieron actualizar las dimensiones XMP de la imagen.")
+                }
+            }
+        }
+        return result
     }
     @concurrent public static func undo(_ files: [PublishedFile], directory: URL) async throws {
         let fm = FileManager.default

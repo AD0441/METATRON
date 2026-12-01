@@ -39,23 +39,25 @@ final class RingModel: ObservableObject {
     var items: [RingItem] { pages.indices.contains(page) ? pages[page] : [] }
     var hasTools: Bool { pages.count > 1 && !pages[1].isEmpty }
 
-    func load(files: [URL], settings: SettingsStore = .shared) {
-        self.files = files
+    @discardableResult func load(files: [URL], settings: SettingsStore = .shared, preservingUnchanged: Bool = false) -> Bool {
         let convert = settings.ordered(ActionCatalog.convertActions(for: files).filter(settings.isEnabled)).map(RingItem.init)
         var tools = settings.ordered(ActionCatalog.toolActions(for: files).filter(settings.isEnabled)).map(RingItem.init)
         // ZIP is hidden for images by default, but a ring with no tools at all is never useful.
         if tools.isEmpty, let zip = ActionCatalog.toolActions(for: files).first(where: { $0 == .tool(.zip) }) { tools = [RingItem(action: zip)] }
-        pages = [convert, tools, FileActionID.allCases.filter { $0 != .configureDestinations && ($0 != .annotate || (files.count == 1 && ActionCatalog.supports(.tool(.resize), for: files))) }.map { RingItem(fileAction: $0) }, settings.savedDestinations.isEmpty ? [RingItem(fileAction: .configureDestinations)] : settings.savedDestinations.map { RingItem(destination: $0) }]
+        var nextPages = [convert, tools, FileActionID.allCases.filter { $0 != .configureDestinations && ($0 != .annotate || (files.count == 1 && ActionCatalog.supports(.tool(.resize), for: files))) }.map { RingItem(fileAction: $0) }, settings.savedDestinations.isEmpty ? [RingItem(fileAction: .configureDestinations)] : settings.savedDestinations.map { RingItem(destination: $0) }]
         let recipes=WorkspaceStore.shared.recipes.map(WorkspaceStore.shared.configuredRecipe).filter { RecipeCompatibility.issue(inputs: files, recipe: $0) == nil }
-        pages.append(Array(recipes.filter {!$0.steps.contains { ["documentAdvanced","bundlePDF","research","pdfTables"].contains($0.action) }}).map {RingItem(recipe:$0)})
-        pages.append(Array(recipes.filter {$0.steps.contains { ["documentAdvanced","bundlePDF","research","pdfTables"].contains($0.action) }}).map {RingItem(recipe:$0)})
-        allPages=pages
+        nextPages.append(Array(recipes.filter {!$0.steps.contains { ["documentAdvanced","bundlePDF","research","pdfTables"].contains($0.action) }}).map {RingItem(recipe:$0)})
+        nextPages.append(Array(recipes.filter {$0.steps.contains { ["documentAdvanced","bundlePDF","research","pdfTables"].contains($0.action) }}).map {RingItem(recipe:$0)})
+        if preservingUnchanged, self.files == files, allPages == nextPages { return false }
+        self.files = files
+        allPages = nextPages
         pages=allPages.map {Array($0.prefix(12))}
         page = convert.isEmpty && !tools.isEmpty ? 1 : 0
         hovered = nil
         chosen = nil
         progress = nil
         finished = nil
+        return true
     }
 
     func togglePage() {

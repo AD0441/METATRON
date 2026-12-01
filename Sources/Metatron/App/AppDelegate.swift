@@ -18,6 +18,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var cancellables: Set<AnyCancellable> = []
     private let settings = SettingsStore.shared
     private let statusDrop = StatusDropTarget()
+    private lazy var openRequests = ContextOpenRequests { [weak self] files, _ in
+        guard let self, !self.terminating else { return }
+        RingController.shared.show(files: files, at: NSEvent.mouseLocation, mode: .click)
+    }
 
     func applicationWillFinishLaunching(_ notification:Notification) {
         Self.current=self
@@ -40,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         guard instanceLease != nil else { return .terminateNow }
         guard !terminating else { return .terminateLater }
+        openRequests.cancel()
         WatchService.shared.stop()
         monitor.stop()
         Hotkey.shared.setEnabled(false)
@@ -102,7 +107,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// "Open With → Metatron" and drops on the Dock icon show the ring in click mode.
     func application(_ application: NSApplication, open urls: [URL]) {
-        RingController.shared.show(files: urls, at: NSEvent.mouseLocation, mode: .click)
+        guard !terminating else { return }
+        openRequests.submit(urls)
     }
 
     // MARK: Drag gesture

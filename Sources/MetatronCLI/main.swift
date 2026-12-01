@@ -19,9 +19,17 @@ import MetatronWorkflow
         catch { FileHandle.standardError.write(Data((error.localizedDescription + "\n").utf8)); exit(1) }
     }
     private static func run() async throws {
-        let args = Array(CommandLine.arguments.dropFirst())
+        let rawArgs = Array(CommandLine.arguments.dropFirst())
+        let (args, sheetSelection) = try parseSpreadsheetSelection(rawArgs)
         guard let command = args.first, command != "help" else { help(); return }
         func option(_ flag: String) -> String? { args.firstIndex(of: flag).flatMap { $0 + 1 < args.count ? args[$0 + 1] : nil } }
+        if command == "sheets" {
+            guard args.count > 1 else { throw WorkflowError.invalid("Usa sheets archivo.xlsx [--json].") }
+            let sheets = try await Spreadsheets.inspect(URL(fileURLWithPath: args[1]))
+            if args.contains("--json") { print(String(decoding: try JSONEncoder().encode(sheets), as: UTF8.self)) }
+            else { for sheet in sheets { print(sheet.name + "\t" + sheet.state + (sheet.isWorksheet ? "" : "\tno tabular")) } }
+            return
+        }
         if command == "speech-status" || command == "speech-install" {
             let locale = option("--locale") ?? "es-CL"
             if command == "speech-install" { try await AppleSpeech.installLanguage(locale) }
@@ -34,7 +42,7 @@ import MetatronWorkflow
             return
         }
         if command == "run" || command == "goal" || command == "document" {
-            let flags:Set<String>=["--recipe","--goal","--engine","--engine-path","--locale","-o"]
+            let flags:Set<String>=["--recipe","--goal","--engine","--engine-path","--locale","--sheets","--sheet","-o"]
             var paths:[URL]=[];var index=1
             while index<args.count {
                 if flags.contains(args[index]) {index += 2;continue}
@@ -58,7 +66,9 @@ import MetatronWorkflow
             if let output=option("-o") {recipe.folderPath=output}
             recipe.documentEnginePath=option("--engine-path") ?? recipe.documentEnginePath
             if let locale = option("--locale") { var options = recipe.conversionOptions ?? ConversionOptions(); options.speechLocale = locale; recipe.conversionOptions = options }
+            if let sheetSelection { var options = recipe.conversionOptions ?? ConversionOptions(); options.spreadsheetSelection = sheetSelection; recipe.conversionOptions = options }
             let result=try await RecipeExecutor.execute(inputs:paths,recipe:recipe)
+            printWarnings(result)
             if args.contains("--json") {
                 let data=try JSONEncoder().encode(result.files);print(String(decoding:data,as:UTF8.self))
             } else {result.files.forEach {print($0.url.path)}}
@@ -101,7 +111,8 @@ import MetatronWorkflow
         }
         var recipe = Recipe(name: "CLI", steps: [.init(action: action, number: Double(option("--size") ?? "1920") ?? 1920)], quality: Double(option("--quality") ?? "0.85") ?? 0.85, folderPath: option("-o"))
         if let locale = option("--locale") { var options = ConversionOptions(); options.speechLocale = locale; recipe.conversionOptions = options }
-        if command == "simulate" { for row in try Simulation.plan(inputs: [input], recipe: recipe) { print(row.destination); row.warnings.forEach { print("· " + $0) } }; return }
+        if let sheetSelection { var options = recipe.conversionOptions ?? ConversionOptions(); options.spreadsheetSelection = sheetSelection; recipe.conversionOptions = options }
+        if command == "simulate" { for row in try await Simulation.inspect(inputs: [input], recipe: recipe) { print(row.destination); row.facts.forEach { print("· " + $0) }; row.warnings.forEach { print("· " + $0) } }; return }
         if command == "watch" {
             if let output = recipe.folderPath,
                URL(fileURLWithPath: output).resolvingSymlinksInPath().standardizedFileURL == input.resolvingSymlinksInPath().standardizedFileURL {
@@ -114,7 +125,7 @@ import MetatronWorkflow
             FileHandle.standardOutput.write(Data("Vigilando \(input.path). Ctrl+C para terminar.\n".utf8))
             for try await file in stream where FileKind.of(file) != .folder {
                 guard RecipeCompatibility.issue(inputs: [file], recipe: recipe) == nil else { continue }
-                do { let result = try await RecipeExecutor.execute(inputs: [file], recipe: recipe); result.files.forEach { print($0.url.path) } }
+                do { let result = try await RecipeExecutor.execute(inputs: [file], recipe: recipe); printWarnings(result); result.files.forEach { print($0.url.path) } }
                 catch is CancellationError { throw CancellationError() }
                 catch { FileHandle.standardError.write(Data((error.localizedDescription + "\n").utf8)) }
             }
@@ -122,7 +133,40 @@ import MetatronWorkflow
             return
         }
         let result = try await RecipeExecutor.execute(inputs: [input], recipe: recipe)
+        printWarnings(result)
         result.files.forEach { print($0.url.path) }
+    }
+    static func parseSpreadsheetSelection(_ args: [String]) throws -> ([String], SpreadsheetSelection?) {
+        guard let command = args.first, ["convert", "run", "goal", "document", "simulate", "watch"].contains(command) else { return (args, nil) }
+        var remaining = [command]
+        var selected: SpreadsheetSelection?
+        let otherValues: Set<String> = ["--to", "--quality", "--size", "--recipe", "--goal", "--engine", "--engine-path", "--locale", "-o"]
+        var index = 1
+        while index < args.count {
+            let flag = args[index]
+            if otherValues.contains(flag), index + 1 < args.count {
+                remaining += [flag, args[index + 1]]; index += 2; continue
+            }
+            guard flag == "--sheets" || flag == "--sheet" else { remaining.append(flag); index += 1; continue }
+            guard selected == nil else { throw WorkflowError.invalid("Usa solo --sheets o --sheet una vez.") }
+            guard index + 1 < args.count else { throw WorkflowError.invalid("Falta el valor de la selección de hojas.") }
+            let value = args[index + 1]
+            if flag == "--sheet" { selected = .named(value) }
+            else {
+                switch value {
+                case "first-visible": selected = .firstVisible
+                case "active": selected = .active
+                case "all": selected = .all
+                default: throw WorkflowError.invalid("Usa --sheets first-visible|active|all o --sheet «nombre exacto».")
+                }
+            }
+            index += 2
+        }
+        return (remaining, selected)
+    }
+    private static func printWarnings(_ result: RecipeResult) {
+        guard !result.warnings.isEmpty else { return }
+        FileHandle.standardError.write(Data((result.warnings.map { "Aviso: " + $0 }.joined(separator: "\n") + "\n").utf8))
     }
     private static func help() {
         print("""
@@ -136,6 +180,10 @@ import MetatronWorkflow
         document <archivo> --engine native|markitdown|docling [--engine-path ejecutable] [-o carpeta]
         transcribe <audio> [--to txt|md] [--locale es-CL] [-o carpeta]
         speech-status [--locale es-CL] | speech-install [--locale es-CL]
+        sheets <archivo.xlsx> [--json]
+        Opciones Excel para convert/run/goal/document/simulate/watch:
+          --sheets first-visible|active|all | --sheet "Nombre exacto"
+          all incluye hojas ocultas; cada conversión tabular genera un archivo por hoja.
         benchmark | assist <pregunta>
         """)
     }

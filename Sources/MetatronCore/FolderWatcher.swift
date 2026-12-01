@@ -77,18 +77,24 @@ public final class FolderWatcher: @unchecked Sendable {
             sample(folder.appendingPathComponent(name), previous: nil, stable: 0, attempts: 0, generation: generation)
         }
     }
-    private struct Stamp: Equatable { let bytes: Int; let modified: Date? }
+    struct Stamp: Equatable { let bytes: Int; let modified: Date? }
+    static func stamp(_ url: URL) -> Stamp? {
+        // Every sample must observe new writes or a replacement at this path.
+        var currentURL = url
+        currentURL.removeAllCachedResourceValues()
+        guard let values = try? currentURL.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey, .contentModificationDateKey]),
+              values.isRegularFile == true, values.isSymbolicLink != true else { return nil }
+        return Stamp(bytes: values.fileSize ?? 0, modified: values.contentModificationDate)
+    }
     private func sample(_ url: URL, previous: Stamp?, stable: Int, attempts: Int, generation expected: Int) {
         queue.asyncAfter(deadline: .now() + interval) { [weak self] in
             guard let self, self.source != nil, expected == self.generation else { return }
             let name = url.lastPathComponent
             guard !self.ignored.contains(name),
                   !["download", "crdownload", "part", "tmp"].contains(url.pathExtension.lowercased()),
-                  let values = try? url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey, .contentModificationDateKey]),
-                  values.isRegularFile == true, values.isSymbolicLink != true else {
+                  let stamp = Self.stamp(url) else {
                 self.pending.remove(name); return
             }
-            let stamp = Stamp(bytes: values.fileSize ?? 0, modified: values.contentModificationDate)
             let count = stamp == previous ? stable + 1 : 0
             if count >= 2, stamp.bytes > 0 {
                 self.pending.remove(name); self.onFile(url)

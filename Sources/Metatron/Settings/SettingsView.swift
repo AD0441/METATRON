@@ -550,6 +550,9 @@ private struct QualityPane: View {
                 }
                 Toggle(L("Use LibreOffice for Word → PDF when installed"), isOn: $settings.preferLibreOffice)
             }
+            Section("Excel · conversiones tabulares") {
+                SpreadsheetSelectionView(selection: Binding(get: { settings.spreadsheetSelection }, set: { settings.spreadsheetSelection = $0 ?? .firstVisible }))
+            }
             Section(L("Video")) {
                 Picker(L("Frames"), selection: $settings.framesPerSecond) {
                     Text(L("Every frame")).tag(0.0)

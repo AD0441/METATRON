@@ -1,12 +1,12 @@
 # METATRON — Especificación de requerimientos del producto
 
-**Versión del documento:** 1.1 · **Actualización:** 25 de noviembre de 2026.
+**Versión del documento:** 1.2 · **Actualización:** 1 de diciembre de 2026.
 
 **Producto:** METATRON · utilidad nativa de archivos y flujos reutilizables para macOS.
 
 **Autor / identidad editorial:** Sebastián Pastén F.
 
-**Entrega revisada:** 2.3.1 build 10. La base integrada de 2.3 es `1fc48d649e843e17994d876a01357b9b3bd1a74c`; #1 se integró antes de #2. El cierre se reúne en [PR #3](https://github.com/AD0441/METATRON/pull/3).
+**Entrega revisada:** 2.3.2 build 12. Véanse las [notas y límites](RELEASE-2.3.2.md). La base integrada de 2.3 es `1fc48d649e843e17994d876a01357b9b3bd1a74c`; #1 se integró antes de #2. El cierre 2.3.1 está en [PR #3](https://github.com/AD0441/METATRON/pull/3); los tres bloques de fiabilidad 2.3.2 se reúnen en [PR #4](https://github.com/AD0441/METATRON/pull/4).
 
 La línea base histórica del 6 de noviembre queda en STATUS-2026-11-06.md. El estado vigente está en STATUS.md; no se deduce de las versiones históricas citadas por cada requisito.
 

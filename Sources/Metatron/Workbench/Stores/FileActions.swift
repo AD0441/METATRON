@@ -50,10 +50,27 @@ enum FileActions {
 }
 enum FloatingShelf {
     private static var panels: [NSPanel] = []
+    private static let lifecycle = Lifecycle()
     static func show(_ files: [URL]) {
+        let panel = makePanel(files)
+        panel.center()
+        panel.makeKeyAndOrderFront(nil)
+    }
+    static func makePanel(_ files: [URL]) -> NSPanel {
         let panel = NSPanel(contentRect: NSRect(x: 0,y: 0,width: 340,height: 320), styleMask: [.titled,.closable,.resizable,.utilityWindow], backing: .buffered, defer: false)
         panel.title = "Bandeja METATRON"; panel.level = .floating; panel.isReleasedWhenClosed = false
-        panel.contentView = NSHostingView(rootView: ShelfView(files: files)); panel.center(); panel.makeKeyAndOrderFront(nil); panels.append(panel)
+        panel.contentView = NSHostingView(rootView: ShelfView(files: files))
+        panel.delegate = lifecycle
+        panels.append(panel)
+        return panel
+    }
+    private final class Lifecycle: NSObject, NSWindowDelegate {
+        func windowWillClose(_ notification: Notification) {
+            guard let panel = notification.object as? NSPanel else { return }
+            panel.delegate = nil
+            panel.contentView = nil
+            panels.removeAll { $0 === panel }
+        }
     }
 }
 struct ShelfView: View {

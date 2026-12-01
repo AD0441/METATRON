@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "timezone": "America/Santiago",
+  "base_commit": "7e7e710",
+  "branch": "codex/audit-reliability",
+  "source_parity": {
+    "result": "passed",
+    "file_count": 123,
+    "sha256": "3ea9eed2f6bb3800093d4f0c1b9972fc854b037c0e5a94d330c9927ce2361b97",
+    "xcode_project_sha256": "be7727dc371446ad46974a09279e0bab7ddbd6742f63b98cb1a42ca73592c656"
+  },
+  "debug_full": {
+    "xctest": 50,
+    "swift_testing": 132,
+    "total_test_functions": 182,
+    "failures": 0,
+    "skips": 0
+  },
+  "release_spreadsheet": {
+    "test_functions": 35,
+    "suites": 4,
+    "failures": 0
+  },
+  "xcode_release": {
+    "result": "passed",
+    "architecture": "arm64",
+    "code_signing_allowed": false,
+    "app_intents_metadata_present": true,
+    "executable_sha256": "587bb4064f09fbc7acb1cd0c6c34e8fb414a5d601fc156905fe67c8624ae402e"
+  },
+  "cli_validation": {
+    "checks": 10,
+    "result": "passed",
+    "results": "cli-results.json"
+  },
+  "before_fix": {
+    "test": "defaultUsesFirstVisibleSheetInWorkbookOrder",
+    "observed": "PHYSICAL_FIRST",
+    "expected": "LOGICAL_FIRST_VISIBLE",
+    "result": "failed as expected on base"
+  },
+  "visual_gui_check": false,
+  "installed_app_replaced": false,
+  "release_published": false
+}

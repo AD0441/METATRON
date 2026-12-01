@@ -1,0 +1,31 @@
+Build complete! (44.38s)
+↳ Testing Library Version: 2403
+◇ Suite RecipeMetadataTests started.
+◇ Suite FolderWatcherTests started.
+◇ Suite FloatingShelfTests started.
+◇ Suite FileIntegrityTests started.
+◇ Test case passing 2 arguments preserve → true, operation → "targetSize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → true, operation → "resize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → true, operation → "resizeThenLimit" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → false, operation → "targetSize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → false, operation → "resize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → false, operation → "resizeThenLimit" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+✔ Test stabilitySamplesRejectASymlinkReplacingACachedFile() passed after 0.101 seconds.
+✔ Test stabilitySamplesReflectChangesAtTheSameURL() passed after 0.102 seconds.
+✔ Test byteCountReflectsRewritesOfTheSameURL() passed after 0.102 seconds.
+✔ Test unavailableFolderReportsStartupFailure() passed after 0.102 seconds.
+✔ Test explicitStrippingIsNotReversedByTargetSize() passed after 0.104 seconds.
+✔ Suite FileIntegrityTests passed after 0.105 seconds.
+✔ Test cancellationAfterTargetSizePublishesNothing() passed after 0.113 seconds.
+✔ Test imageRecipesHonorMetadataPreference(preserve:operation:) with 6 test cases passed after 0.121 seconds.
+✔ Test burstProducesOneEventPerFile() passed after 0.133 seconds.
+✔ Test impossibleBudgetDoesNotSilentlyDiscardMetadataOrPublish() passed after 0.134 seconds.
+✔ Test dimensionReductionUpdatesRetainedMetadata() passed after 0.136 seconds.
+✔ Suite RecipeMetadataTests passed after 0.136 seconds.
+✔ Test closedShelvesReleaseTheirPanelsAndContent() passed after 0.417 seconds.
+✔ Test closingOneShelfDoesNotReleaseAnotherOpenShelf() passed after 0.418 seconds.
+✔ Suite FloatingShelfTests passed after 0.419 seconds.
+✔ Test reportsStableArrivalsOnceAndIgnoresExistingOrTemporaryFiles() passed after 0.451 seconds.
+✔ Test stoppingInvalidatesChecksAndRestartDoesNotReplayPausedArrivals() passed after 0.564 seconds.
+✔ Suite FolderWatcherTests passed after 0.564 seconds.
+✔ Test run with 14 tests in 4 suites passed after 0.565 seconds.

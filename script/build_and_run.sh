@@ -11,6 +11,8 @@ cd "$ROOT_DIR"
 if [[ -d /Applications/Xcode.app/Contents/Developer ]]; then
   export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 fi
+SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+export SDKROOT
 case "$MODE" in run|--verify|--build-only|--debug|--logs|--telemetry) ;; *) echo "Uso: $0 [--verify|--build-only|--debug|--logs|--telemetry]" >&2; exit 2;; esac
 if [[ "$MODE" != --build-only ]]; then pkill -x "$APP_NAME" >/dev/null 2>&1 || true; fi
 python3 "$ROOT_DIR/script/generate_xcode_project.py"

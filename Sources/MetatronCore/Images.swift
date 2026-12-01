@@ -60,7 +60,7 @@ public enum Images {
         return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 
-    public static func write(_ image: CGImage, to url: URL, format: OutputFormat, quality: Double, properties: [CFString: Any]? = nil) throws {
+    public static func write(_ image: CGImage, to url: URL, format: OutputFormat, quality: Double, properties: [CFString: Any]? = nil, metadata: CGImageMetadata? = nil) throws {
         if format == .pdf {
             try writePDF([image], to: url)
             return
@@ -77,8 +77,16 @@ public enum Images {
         }
         var props = properties ?? [:]
         props[kCGImageDestinationLossyCompressionQuality] = quality
-        CGImageDestinationAddImage(dest, image, props as CFDictionary)
-        guard CGImageDestinationFinalize(dest) else { throw MetatronError.writeFailed(url) }
+        if let metadata {
+            CGImageDestinationAddImageAndMetadata(dest, image, metadata, props as CFDictionary)
+        } else {
+            CGImageDestinationAddImage(dest, image, props as CFDictionary)
+        }
+        guard CGImageDestinationFinalize(dest),
+              let encoded = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let geometry = CGImageSourceCopyPropertiesAtIndex(encoded, 0, nil) as? [CFString: Any],
+              geometry[kCGImagePropertyPixelWidth] as? Int == image.width,
+              geometry[kCGImagePropertyPixelHeight] as? Int == image.height else { throw MetatronError.writeFailed(url) }
     }
 
     /// A full macOS icon: every size from 16 to 1024 pixels in one file.
@@ -98,7 +106,8 @@ public enum Images {
             let ns = NSImage(cgImage: img, size: NSSize(width: img.width, height: img.height))
             if let page = PDFPage(image: ns) { doc.insert(page, at: i) }
         }
-        guard doc.write(to: url) else { throw MetatronError.writeFailed(url) }
+        guard !images.isEmpty, doc.pageCount == images.count, doc.write(to: url),
+              PDFDocument(url: url)?.pageCount == images.count else { throw MetatronError.writeFailed(url) }
     }
 
     // MARK: - Pixel helpers

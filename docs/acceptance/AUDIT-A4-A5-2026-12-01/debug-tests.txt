@@ -1,0 +1,9 @@
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 8.270 (8.272) seconds
+	 Executed 18 tests, with 0 failures (0 unexpected) in 4.190 (4.194) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 10.312 (10.315) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 2.020 (2.022) seconds
+	 Executed 50 tests, with 0 failures (0 unexpected) in 24.800 (24.812) seconds
+Test Suite 'All tests' passed at 2026-12-01 17:58:09.366.
+	 Executed 50 tests, with 0 failures (0 unexpected) in 24.800 (24.822) seconds
+✔ Test run with 145 tests in 33 suites passed after 5.842 seconds.

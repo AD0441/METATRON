@@ -47,6 +47,45 @@ for item in files:
     if hashlib.sha256(path.read_bytes()).hexdigest()!=item['digest']:raise SystemExit('Receipt hash mismatch')
 print('Distributed CLI: CSV to Markdown; input preserved; receipt generated')
 CHECK
+# Regressions introduced in 2.3.2 must run through the distributed executable too.
+/usr/bin/python3 - "$APP_BUNDLE/Contents/MacOS/metatron-cli" "$ROOT_DIR/Tests/Fixtures/Spreadsheet/order-hidden-unicode.xlsx" "$VERIFY_DIR" <<'CHECK'
+import hashlib,math,struct,subprocess,sys,unicodedata,wave
+from pathlib import Path
+cli,book,root=Path(sys.argv[1]),Path(sys.argv[2]),Path(sys.argv[3])
+original=hashlib.sha256(book.read_bytes()).hexdigest()
+excel=root/'excel';excel.mkdir()
+p=subprocess.run([str(cli),'convert',str(book),'--to','csv','--sheets','all','-o',str(excel)],capture_output=True,text=True,check=True)
+files=list(excel.glob('*.csv'))
+if len(files)!=3 or not all(any(name in unicodedata.normalize('NFC',f.name) for f in files) for name in ['Oculta','Detalle ñ','Resumen']):raise SystemExit('Distributed XLSX selection lost a sheet or its identity')
+if '3 de 3' not in p.stderr:raise SystemExit('Distributed XLSX selection did not report its scope')
+if hashlib.sha256(book.read_bytes()).hexdigest()!=original:raise SystemExit('Distributed XLSX conversion modified its source')
+source=root/'low-rate.wav'
+with wave.open(str(source),'wb') as w:
+    w.setparams((2,2,16000,0,'NONE','not compressed'))
+    w.writeframes(b''.join(struct.pack('<hh',int(8000*math.sin(i*2*math.pi*440/16000)),int(8000*math.sin(i*2*math.pi*440/16000))) for i in range(32000)))
+before=hashlib.sha256(source.read_bytes()).hexdigest()
+encoded=root/'encoded';decoded=root/'decoded'
+subprocess.run([str(cli),'convert',str(source),'--to','m4a','-o',str(encoded)],check=True,stdout=subprocess.DEVNULL)
+audio=next(encoded.glob('*.m4a'))
+subprocess.run([str(cli),'convert',str(audio),'--to','wav','-o',str(decoded)],check=True,stdout=subprocess.DEVNULL)
+# Core Audio can emit WAVE_FORMAT_EXTENSIBLE, unsupported by older Python wave readers.
+data=next(decoded.glob('*.wav')).read_bytes()
+if data[:4]!=b'RIFF' or data[8:12]!=b'WAVE':raise SystemExit('Decoded output is not RIFF/WAVE')
+chunks={};offset=12
+while offset+8<=len(data):
+    name=data[offset:offset+4];size=struct.unpack_from('<I',data,offset+4)[0]
+    chunks[name]=data[offset+8:offset+8+size];offset+=8+size+(size%2)
+fmt=chunks.get(b'fmt ',b'');payload=chunks.get(b'data',b'')
+if len(fmt)<16:raise SystemExit('Missing WAV format')
+code,channels,rate,_,align,bits=struct.unpack_from('<HHIIHH',fmt)
+if code==65534:
+    if len(fmt)<40 or fmt[24:40]!=bytes.fromhex('0100000000001000800000aa00389b71'):raise SystemExit('Unexpected extensible WAV subtype')
+elif code!=1:raise SystemExit('Unexpected WAV codec')
+if channels!=2 or bits!=16 or align!=4 or rate<=0 or abs(len(payload)/align/rate-2)>0.1:raise SystemExit('Distributed audio lost duration or channels')
+if not any(payload):raise SystemExit('Distributed audio is unexpectedly silent')
+if hashlib.sha256(source.read_bytes()).hexdigest()!=before:raise SystemExit('Distributed audio modified its source')
+print('Distributed CLI: all XLSX sheets, scope warning, and 16 kHz audio round trip verified')
+CHECK
 # Watch startup must fail, rather than hang, for unavailable inputs.
 if "$APP_BUNDLE/Contents/MacOS/metatron-cli" watch "$VERIFY_DIR/missing" --to jpg >/dev/null 2>&1; then
   echo 'CLI accepted a missing watch folder' >&2; exit 1

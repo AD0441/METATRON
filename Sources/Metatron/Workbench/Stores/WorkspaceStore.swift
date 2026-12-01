@@ -54,6 +54,10 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         var configured = recipe
         if configured.outputLocation == nil { configured.outputLocation = SettingsStore.shared.outputLocation }
         if configured.writeReceipt == nil { configured.writeReceipt = SettingsStore.shared.writeReceipt }
+        var options = configured.conversionOptions ?? ConversionOptions()
+        let externalDocument = recipe.steps.contains { $0.action == "documentAdvanced" && !$0.text.isEmpty && $0.text != "native" }
+        if options.spreadsheetSelection == nil, !externalDocument { options.spreadsheetSelection = SettingsStore.shared.spreadsheetSelection }
+        configured.conversionOptions = options
         if let step = recipe.steps.first(where: { $0.action == "documentAdvanced" }),
            let engine = DocumentEngineID(rawValue: step.text), engine != .native,
            let path = UserDefaults.standard.string(forKey: "documentEngine." + engine.rawValue), !path.isEmpty {

@@ -25,6 +25,7 @@ public struct Engine: Sendable {
         let inputBytes = urls.reduce(0) { $0 + $1.fileSize }
         var outputs: [URL] = []
         var detail: String?
+        var warnings: [String] = []
 
         // Group actions that turn many files into one.
         if case .tool(.merge) = action {
@@ -53,9 +54,15 @@ public struct Engine: Sendable {
         for (i, url) in urls.enumerated() {
             try Task.checkCancellation()
             do {
-                let (made, info) = try await runSingle(action, url: url, parameters: parameters)
-                outputs += made
-                detail = info ?? detail
+                if case .convert(let format) = action, url.pathExtension.lowercased() == "xlsx" {
+                    let result = try await convertSpreadsheet(url, to: format)
+                    outputs += result.outputs
+                    warnings += result.warnings
+                } else {
+                    let (made, info) = try await runSingle(action, url: url, parameters: parameters)
+                    outputs += made
+                    detail = info ?? detail
+                }
             } catch MetatronError.notSmaller {
                 // One file that won't shrink shouldn't stop the others.
                 skipped += 1
@@ -63,11 +70,35 @@ public struct Engine: Sendable {
             progress(i + 1, urls.count)
         }
         if outputs.isEmpty, skipped > 0 { throw MetatronError.notSmaller }
-        return outcome(outputs, inputBytes, detail: urls.count == 1 ? detail : nil)
+        return outcome(outputs, inputBytes, detail: urls.count == 1 ? detail : nil, warnings: warnings)
     }
 
-    private func outcome(_ outputs: [URL], _ inputBytes: Int64, detail: String? = nil) -> ActionOutcome {
-        ActionOutcome(outputs: outputs, inputBytes: inputBytes, outputBytes: outputs.reduce(0) { $0 + $1.fileSize }, detail: detail)
+    private func outcome(_ outputs: [URL], _ inputBytes: Int64, detail: String? = nil, warnings: [String] = []) -> ActionOutcome {
+        ActionOutcome(outputs: outputs, inputBytes: inputBytes, outputBytes: outputs.reduce(0) { $0 + $1.fileSize }, detail: detail, warnings: warnings)
+    }
+
+    private func convertSpreadsheet(_ url: URL, to format: OutputFormat) async throws -> ActionOutcome {
+        let selection = options.spreadsheetSelection ?? .firstVisible
+        let workbook = try await Spreadsheets.read(url, selection: selection)
+        var outputs: [URL] = []
+        do {
+            for (index, table) in workbook.tables.enumerated() {
+                try Task.checkCancellation()
+                let extra = selection == .all ? "\(index + 1) " + Spreadsheets.safeSheetName(table.sheet.name) : nil
+                var base = OutputPlanner.stem(url)
+                if extra != nil { while base.utf8.count > 96 { base.removeLast() } }
+                let target = try planner.url(for: url, baseName: base, extra: extra, ext: format.fileExtension)
+                // Track each write so a failed conversion removes its partial outputs.
+                outputs.append(target)
+                try await DataFiles.write(table.rows, to: target, format: format,
+                                          title: OutputPlanner.stem(url) + " · " + table.sheet.name)
+            }
+            try Task.checkCancellation()
+            return outcome(outputs, url.fileSize, warnings: workbook.warnings)
+        } catch {
+            for output in outputs { try? FileManager.default.removeItem(at: output) }
+            throw error
+        }
     }
 
     private func runSingle(_ action: KQAction, url: URL, parameters: ToolParameters) async throws -> ([URL], String?) {

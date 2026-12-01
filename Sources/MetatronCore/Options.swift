@@ -27,6 +27,8 @@ public struct ConversionOptions: Sendable, Equatable, Codable, Hashable {
     public var preferLibreOffice: Bool = true
     /// Optional for compatibility with previously exported recipes.
     public var speechLocale: String? = nil
+    /// Nil keeps recipes exported before sheet selection compatible (first visible by default).
+    public var spreadsheetSelection: SpreadsheetSelection? = nil
 
     public enum PDFCompression: String, Sendable, Codable, CaseIterable {
         /// Recompresses images; text stays selectable.
@@ -148,8 +150,10 @@ public struct ActionOutcome: Sendable {
     public var outputBytes: Int64
     /// Extra facts such as "4032×3024 → 2016×1512".
     public var detail: String?
+    public var warnings: [String]
 
-    public init(outputs: [URL], inputBytes: Int64, outputBytes: Int64, detail: String? = nil) {
+    public init(outputs: [URL], inputBytes: Int64, outputBytes: Int64, detail: String? = nil, warnings: [String] = []) {
+        self.warnings = warnings
         self.outputs = outputs
         self.inputBytes = inputBytes
         self.outputBytes = outputBytes

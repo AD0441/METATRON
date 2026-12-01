@@ -1,5 +1,16 @@
 # Historial de cambios
 
+## 2.3.2 · 1 de diciembre de 2026
+
+- Build 11. Verificación multimedia por duración, pistas, geometría e intención; datos estructurados revisados antes de publicar. AAC nativo admite audio de baja frecuencia sin imponer 256 kb/s. Aperturas agrupadas, catálogo visible idéntico reutilizado y callbacks protegidos por generación.
+- Entrega de los tres bloques; pruebas, alcances y firma local en [las notas 2.3.2](docs/RELEASE-2.3.2.md).
+
+- «Limitar tamaño» respeta la conservación de metadatos. Redimensionar y limitar mantienen los campos EXIF/GPS/XMP compatibles, normalizando orientación y dimensiones. Un límite que no se alcanza conservándolos falla sin publicar, con una explicación.
+- El peso se consulta después de cada recodificación sin reutilizar el tamaño anterior de la caché de URL. Las muestras de carpetas también actualizan tipo, tamaño y fecha para reconocer cambios reales y rechazar sustituciones por enlaces simbólicos.
+- Las bandejas flotantes cerradas liberan su panel y contenido, conservando las bandejas abiertas.
+- Excel nativo respeta el orden lógico del libro y permite primera visible, activa, por nombre o todas, incluidas ocultas. Elección persistente en Ajustes/recetas y opciones de CLI; advertencias sobre valores guardados y pérdidas. Exportación por hoja con nombres reconocibles, sin sobrescribir. Ver [pruebas y límites de A2](docs/acceptance/AUDIT-A2-2026-12-01/README.md).
+- Pruebas y alcance del primer bloque de la auditoría en [el informe](docs/acceptance/AUDIT-A1-A3-2026-12-01/README.md).
+
 ## 2.3.1 · 25 de noviembre de 2026
 
 - Build 10. PDF de documentos Office mediante la vista previa local de macOS: conserva el logo, los colores y el tamaño de página del formulario reproducido. Prueba sintética multipágina con tablas, encabezado y pie. La sustitución de fuentes y la paginación requieren revisión.

@@ -29,11 +29,16 @@ final class RingController {
     static let shared = RingController()
 
     let model = RingModel()
-    private(set) var presentationID = UUID()
+    private let session = ContextPresentationSession()
+    var presentationID: UUID { session.id }
     private var panel: RingPanel?
     private var dropView: RingDropView?
     /// The frosted glass, drawn by AppKit with a round mask (SwiftUI-hosted blur showed a square).
     private let glass = RoundBlurView()
+    private var glassDiameter: CGFloat?
+    private var lastStyle: QuickAccessStyle?
+    private var lastSize: Double?
+    private var lastPoint: NSPoint?
     private var hideWork: DispatchWorkItem?
     private var outsideClickMonitor: Any?
     private let timing = Logger(subsystem: "local.metatron.app", category: "context-timing")
@@ -53,8 +58,18 @@ final class RingController {
     func show(files: [URL], at point: NSPoint, mode: RingModel.Mode) {
         let started = ContinuousClock.now
         hideWork?.cancel()
-        presentationID = UUID()
-        model.load(files: files)
+        let settings = SettingsStore.shared
+        let canReuse = isVisible && panel?.isVisible == true && model.mode == mode && model.progress == nil
+            && lastStyle == settings.quickAccessStyle && lastSize == settings.ringSize && lastPoint == point
+        let changed = model.load(files: files, preservingUnchanged: canReuse)
+        let generation = session.begin()
+        if canReuse, !changed {
+            updateGlass()
+            panel?.orderFrontRegardless()
+            recordPresentation(started: started, count: files.count)
+            return
+        }
+        lastStyle = settings.quickAccessStyle; lastSize = settings.ringSize; lastPoint = point
         guard !model.isEmpty else {
             ToastCenter.shared.showInfo(L("Nothing to do with this file"), detail: files.first?.lastPathComponent)
             return
@@ -77,7 +92,7 @@ final class RingController {
             frame.origin.x = min(max(frame.minX, vf.minX), vf.maxX - side)
             frame.origin.y = min(max(frame.minY, vf.minY), vf.maxY - side)
         }
-        panel.setFrame(frame, display: false)
+        if panel.frame != frame { panel.setFrame(frame, display: false) }
         updateGlass()
         dropView?.resetModifierTracking()
         panel.allowsKey = mode == .click
@@ -90,7 +105,13 @@ final class RingController {
         } else {
             panel.orderFrontRegardless()
         }
-        DispatchQueue.main.async { self.model.shown = true; self.recordPresentation(started: started, count: files.count) }
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.session.apply(ifCurrent: generation) {
+                self.model.shown = true
+                self.recordPresentation(started: started, count: files.count)
+            }
+        }
         NSAnimationContext.runAnimationGroup { ctx in
             ctx.duration = 0
             glass.animator().alphaValue = 1
@@ -107,19 +128,24 @@ final class RingController {
     func hide(after delay: TimeInterval = 0) {
         if delay == 0 { QuickAccessController.shared.hide() }
         hideWork?.cancel()
+        let requested = delay == 0 ? session.begin() : session.id
         let work = DispatchWorkItem { [weak self] in
             guard let self else { return }
-            self.model.shown = false
-            self.removeOutsideClickMonitor()
-            NSAnimationContext.runAnimationGroup { ctx in
-                ctx.duration = 0
-                self.glass.animator().alphaValue = 0
-            }
-            DispatchQueue.main.asyncAfter(deadline: .now()) {
-                if !self.model.shown {
-                    self.panel?.orderOut(nil)
-                    self.model.progress = nil
-                    self.model.finished = nil
+            self.session.apply(ifCurrent: requested) {
+                let closing = self.session.begin()
+                self.model.shown = false
+                self.removeOutsideClickMonitor()
+                NSAnimationContext.runAnimationGroup { ctx in
+                    ctx.duration = 0
+                    self.glass.animator().alphaValue = 0
+                }
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    self.session.apply(ifCurrent: closing) {
+                        self.panel?.orderOut(nil)
+                        self.model.progress = nil
+                        self.model.finished = nil
+                    }
                 }
             }
         }
@@ -161,12 +187,16 @@ final class RingController {
         // Keep the ring up and show progress in its center, like a download ring.
         model.progress = -1
         removeOutsideClickMonitor()
+        let generation = presentationID
         ActionRunner.shared.start(action, files: files, progress: { [weak self] fraction in
-            self?.model.progress = fraction
+            guard let self else { return }
+            self.session.apply(ifCurrent: generation) { self.model.progress = fraction }
         }, completion: { [weak self] success in
             guard let self else { return }
-            self.model.finished = success
-            self.hide(after: success ? 0.7 : 1.0)
+            self.session.apply(ifCurrent: generation) {
+                self.model.finished = success
+                self.hide(after: success ? 0.7 : 1.0)
+            }
         })
     }
 
@@ -206,17 +236,20 @@ final class RingController {
         let settings = SettingsStore.shared
         if isOrbit { glass.isHidden=true;return }
         let d = geometry.diameter
-        // Centered with constraints so it always sits exactly under the disc.
-        glass.removeConstraints(glass.constraints)
-        if let root = glass.superview {
-            glass.translatesAutoresizingMaskIntoConstraints = false
-            NSLayoutConstraint.deactivate(root.constraints.filter { $0.firstItem === glass || $0.secondItem === glass })
-            NSLayoutConstraint.activate([
-                glass.centerXAnchor.constraint(equalTo: root.centerXAnchor),
-                glass.centerYAnchor.constraint(equalTo: root.centerYAnchor),
-                glass.widthAnchor.constraint(equalToConstant: d),
-                glass.heightAnchor.constraint(equalToConstant: d),
-            ])
+        if glassDiameter != d {
+            glassDiameter = d
+            // Centered with constraints so it always sits exactly under the disc.
+            glass.removeConstraints(glass.constraints)
+            if let root = glass.superview {
+                glass.translatesAutoresizingMaskIntoConstraints = false
+                NSLayoutConstraint.deactivate(root.constraints.filter { $0.firstItem === glass || $0.secondItem === glass })
+                NSLayoutConstraint.activate([
+                    glass.centerXAnchor.constraint(equalTo: root.centerXAnchor),
+                    glass.centerYAnchor.constraint(equalTo: root.centerYAnchor),
+                    glass.widthAnchor.constraint(equalToConstant: d),
+                    glass.heightAnchor.constraint(equalToConstant: d),
+                ])
+            }
         }
         // A rounded layer is what actually clips a behind-window blur to a circle here
         // (maskImage is ignored in this transparent panel).
