@@ -43,7 +43,7 @@ METATRON amplía la base MIT de Kumquat con un espacio de trabajo, recetas encad
 
 La [comparativa con Kumquat, Tangerine y las versiones anteriores](docs/COMPARISON.md) distingue funciones heredadas, mejoras propias y limitaciones. El procesamiento local, OCR y Markdown no se presentan como novedades exclusivas.
 
-**Versión final: [METATRON 2.3.1](https://github.com/AD0441/METATRON/releases/tag/v2.3.2), build 10, para Apple Silicon.** Incluye la estabilización de 2.3, transcripción local, el Cubo con estructura reforzada, destino configurable y comprobante JSON opcional. La firma sigue siendo local ad hoc. Consulta las [notas y límites de la entrega](docs/RELEASE-2.3.1.md).
+**Versión: [METATRON 2.3.2](https://github.com/AD0441/METATRON/releases/tag/v2.3.2), build 12, para Apple Silicon.** Añade Excel por hojas, comprobaciones de salida y respuesta contextual más rápida, junto con correcciones de metadatos y bandejas. Conserva transcripción local, destino configurable y comprobante JSON opcional. La firma sigue siendo local ad hoc. Consulta las [notas y límites de la entrega](docs/RELEASE-2.3.2.md).
 
 ## Audio a texto · Apple local
 
