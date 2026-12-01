@@ -26,6 +26,7 @@ public enum RecipeExecutor {
         options.imageQuality = recipe.quality
         options.keepMetadata = recipe.preserveMetadata
         var warnings: [String] = []
+        var preserveSpreadsheetNames = false
         for (index, step) in recipe.steps.enumerated() {
             try Task.checkCancellation()
             await progress("\(index + 1)/\(recipe.steps.count) · \(step.title)")
@@ -36,12 +37,13 @@ public enum RecipeExecutor {
                 var structured:[URL]=[]
                 for (part,input) in current.enumerated() {
                     let destination=folder.appendingPathComponent("documento-\(part+1)",isDirectory:true)
-                    structured.append(try await DocumentProcessing.structured(input,engine:engine,customPath:recipe.documentEnginePath,into:destination))
+                    structured.append(try await DocumentProcessing.structured(input,engine:engine,customPath:recipe.documentEnginePath,into:destination,spreadsheetSelection:options.spreadsheetSelection))
                 }
                 current=structured
                 warnings.append("Revisa la estructura documental y consulta procedencia.json en la salida.")
             } else if step.action == "bundlePDF" {
-                current=[try await DocumentProcessing.combinePDF(current,into:folder)]
+                current=[try await DocumentProcessing.combinePDF(current,into:folder,options:options)]
+                preserveSpreadsheetNames = false
                 warnings.append("Los documentos editables pueden cambiar de diseño al convertirse a PDF; verifica la combinación.")
             } else if step.action == "imageMarkup" {
                 let strokes = try JSONDecoder().decode([MarkStroke].self, from: Data(step.text.utf8))
@@ -85,7 +87,11 @@ public enum RecipeExecutor {
                 let engine = Engine(options: options, planner: OutputPlanner(location: .folder(folder)), speechProgress: progress)
                 let nativeOfficePDF = step.action == "convert.pdf" && current.contains { ["doc", "docx", "odt"].contains($0.pathExtension.lowercased()) }
                     && !(options.preferLibreOffice && Engines.current.soffice != nil)
+                let exportingAllSheets = options.spreadsheetSelection == .all && step.action.hasPrefix("convert.") && current.contains { $0.pathExtension.lowercased() == "xlsx" }
                 let result = try await engine.run(action, on: current, parameters: index == 0 ? parameters : .none)
+                if exportingAllSheets { preserveSpreadsheetNames = true }
+                if ["tool.merge", "tool.zip", "joinVideo"].contains(step.action) { preserveSpreadsheetNames = false }
+                warnings += result.warnings
                 current = result.outputs
                 if nativeOfficePDF { warnings.append("PDF generado con la vista previa de macOS. Revisa fuentes y saltos de página antes de compartir.") }
                 if step.action == "tool.transcribeAudio" || (inputs.contains { FileKind.of($0) == .audio } && ["convert.txt", "convert.md"].contains(step.action)) {
@@ -104,8 +110,8 @@ public enum RecipeExecutor {
         do {
             for (index, output) in current.enumerated() {
                 try Task.checkCancellation()
-                let stem = inputs.count == 1 ? inputs[0].deletingPathExtension().lastPathComponent : output.deletingPathExtension().lastPathComponent
-                let name = try FileIntegrity.safeComponent(stem + recipe.suffix + (current.count > 1 ? "-\(index + 1)" : ""))
+                let stem = inputs.count == 1 && !preserveSpreadsheetNames ? inputs[0].deletingPathExtension().lastPathComponent : output.deletingPathExtension().lastPathComponent
+                let name = try FileIntegrity.safeComponent(stem + recipe.suffix + (current.count > 1 && !preserveSpreadsheetNames ? "-\(index + 1)" : ""))
                 var proposed = destination.appendingPathComponent(name, isDirectory: output.hasDirectoryPath)
                 if !output.hasDirectoryPath && !output.pathExtension.isEmpty { proposed.appendPathExtension(output.pathExtension) }
                 let hash = try FileIntegrity.digest(output)

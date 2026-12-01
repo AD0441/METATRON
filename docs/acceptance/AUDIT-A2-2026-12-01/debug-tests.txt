@@ -1,0 +1,297 @@
+Build complete! (11.19s)
+	 Executed 50 tests, with 0 failures (0 unexpected) in 17.437 (17.445) seconds
+	 Executed 50 tests, with 0 failures (0 unexpected) in 17.437 (17.447) seconds
+↳ Testing Library Version: 2403
+◇ Suite FolderWatcherTests started.
+◇ Suite DocumentLayoutTests started.
+◇ Suite SpreadsheetTests started.
+◇ Suite ToolInvocationTests started.
+◇ Suite SpreadsheetWorkflowTests started.
+◇ Suite MetatronGeometryTests started.
+◇ Suite OutputPreferenceTests started.
+◇ Suite SpreadsheetArgumentTests started.
+◇ Suite PDFWorkbenchTests started.
+◇ Suite RecipeExecutionTests started.
+◇ Suite AppleSpeechTests started.
+◇ Suite RecipeCompatibilityTests started.
+◇ Suite OrbitGeometryTests started.
+◇ Suite RetentionTests started.
+◇ Suite ConversionStabilityTests started.
+◇ Suite FileIntegrityTests started.
+◇ Suite AdditionalIntegrityTests started.
+◇ Suite InstanceLeaseTests started.
+◇ Suite MarkdownTests started.
+◇ Suite MoveTransactionTests started.
+◇ Suite ContextCompatibilityTests started.
+◇ Suite ImageMarkupTests started.
+◇ Suite WorkspaceStabilityTests started.
+◇ Suite RecipeMetadataTests started.
+◇ Suite SpreadsheetSettingsTests started.
+◇ Suite FloatingShelfTests started.
+◇ Suite DocumentProcessingTests started.
+◇ Suite TranscriptWorkflowTests started.
+◇ Suite BoundedPDFTests started.
+◇ Suite SimulationTests started.
+◇ Test case passing 1 argument selection → .active to selectionResolvesLogicalOrderVisibilityAndUnicode(_:) started.
+◇ Test case passing 1 argument selection → .named("Detalle ñ") to selectionResolvesLogicalOrderVisibilityAndUnicode(_:) started.
+◇ Test case passing 1 argument selection → .named("Oculta") to selectionResolvesLogicalOrderVisibilityAndUnicode(_:) started.
+◇ Test case passing 1 argument selection → .all to selectionResolvesLogicalOrderVisibilityAndUnicode(_:) started.
+◇ Test case passing 1 argument selection → .firstVisible to selectionResolvesLogicalOrderVisibilityAndUnicode(_:) started.
+◇ Test case passing 1 argument target → "../../../outside.xml" to invalidRelationshipTargetsNeverFallBackToPhysicalFiles(_:) started.
+◇ Test case passing 1 argument target → "https://example.invalid/worksheet.xml" to invalidRelationshipTargetsNeverFallBackToPhysicalFiles(_:) started.
+◇ Test case passing 1 argument target → "%2e%2e/%2e%2e/outside.xml" to invalidRelationshipTargetsNeverFallBackToPhysicalFiles(_:) started.
+◇ Test case passing 1 argument target → "worksheets/missing.xml" to invalidRelationshipTargetsNeverFallBackToPhysicalFiles(_:) started.
+◇ Test case passing 1 argument format → .tsv to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument format → .csv to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument format → .json to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument format → .md to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument row → "0" to invalidRowCoordinatesThrowInsteadOfTrapping(_:) started.
+◇ Test case passing 1 argument format → .html to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument row → "-9223372036854775808" to invalidRowCoordinatesThrowInsteadOfTrapping(_:) started.
+◇ Test case passing 1 argument format → .pdf to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument format → .json to emptySheetsKeepTheirIdentitiesInAllSheetExport(_:) started.
+◇ Test case passing 1 argument format → .md to emptySheetsKeepTheirIdentitiesInAllSheetExport(_:) started.
+◇ Test case passing 1 argument format → .pdf to emptySheetsKeepTheirIdentitiesInAllSheetExport(_:) started.
+◇ Test case passing 1 argument format → .csv to emptySheetsKeepTheirIdentitiesInAllSheetExport(_:) started.
+◇ Test case passing 1 argument timeout → false to stopsTheProcessAndItsHelperEvenWhenTheyIgnoreTERM(timeout:) started.
+◇ Test case passing 1 argument name → "" to missingOrInexactNamesFailClearly(_:) started.
+◇ Test case passing 1 argument part → "xl/workbook.xml" to wrongRootIsNotTreatedAsAnEmptySheet(_:) started.
+◇ Test case passing 1 argument part → "xl/_rels/workbook.xml.rels" to wrongRootIsNotTreatedAsAnEmptySheet(_:) started.
+◇ Test case passing 1 argument part → "xl/worksheets/sheet2.xml" to wrongRootIsNotTreatedAsAnEmptySheet(_:) started.
+◇ Test case passing 1 argument name → "Missing" to missingOrInexactNamesFailClearly(_:) started.
+◇ Test case passing 1 argument selection → .firstVisible to selectionRoundTripsInOptions(_:) started.
+◇ Test case passing 1 argument selection → .active to selectionRoundTripsInOptions(_:) started.
+◇ Test case passing 1 argument timeout → true to stopsTheProcessAndItsHelperEvenWhenTheyIgnoreTERM(timeout:) started.
+◇ Test case passing 1 argument name → "detalle ñ" to missingOrInexactNamesFailClearly(_:) started.
+◇ Test case passing 1 argument selection → .named("Detalle ñ") to selectionRoundTripsInOptions(_:) started.
+◇ Test case passing 1 argument selection → .all to selectionRoundTripsInOptions(_:) started.
+◇ Test case passing 2 arguments mode → "same", receipt → false to destinationAndReceiptAreRespected(mode:receipt:) started.
+◇ Test case passing 1 argument receipt → true to cancellationPreservesTheSourceWithoutPartialFiles(receipt:) started.
+◇ Test case passing 1 argument receipt → false to cancellationPreservesTheSourceWithoutPartialFiles(receipt:) started.
+◇ Test case passing 2 arguments mode → "same", receipt → true to destinationAndReceiptAreRespected(mode:receipt:) started.
+◇ Test case passing 2 arguments mode → "subfolder", receipt → false to destinationAndReceiptAreRespected(mode:receipt:) started.
+◇ Test case passing 2 arguments mode → "fixed", receipt → true to destinationAndReceiptAreRespected(mode:receipt:) started.
+◇ Test case passing 2 arguments mode → "subfolder", receipt → true to destinationAndReceiptAreRespected(mode:receipt:) started.
+◇ Test case passing 2 arguments mode → "fixed", receipt → false to destinationAndReceiptAreRespected(mode:receipt:) started.
+◇ Test case passing 1 argument tail → ["--sheet"] to invalidOrConflictingSelectorsAreRejected(_:) started.
+◇ Test case passing 1 argument tail → ["--sheets"] to invalidOrConflictingSelectorsAreRejected(_:) started.
+◇ Test case passing 1 argument tail → ["--sheets", "all", "--sheet", "Resumen"] to invalidOrConflictingSelectorsAreRejected(_:) started.
+◇ Test case passing 1 argument tail → ["--sheets", "unknown"] to invalidOrConflictingSelectorsAreRejected(_:) started.
+◇ Test case passing 1 argument name → "Detalle ñ" to sheetNameIsAValueEvenWhenItLooksLikeAFlag(_:) started.
+◇ Test case passing 1 argument tail → ["--sheet", "A", "--sheet", "B"] to invalidOrConflictingSelectorsAreRejected(_:) started.
+◇ Test case passing 1 argument part → "xl/workbook.xml" to malformedXMLIsNotPublishedAsAPartialTable(_:) started.
+◇ Test case passing 1 argument name → "--json" to sheetNameIsAValueEvenWhenItLooksLikeAFlag(_:) started.
+◇ Test case passing 1 argument part → "xl/_rels/workbook.xml.rels" to malformedXMLIsNotPublishedAsAPartialTable(_:) started.
+◇ Test case passing 1 argument name → "--sheets" to sheetNameIsAValueEvenWhenItLooksLikeAFlag(_:) started.
+◇ Test case passing 1 argument part → "xl/worksheets/sheet2.xml" to malformedXMLIsNotPublishedAsAPartialTable(_:) started.
+◇ Test case passing 1 argument mode → "first-visible" to modeIsSeparatedFromPathsAndOtherOptions(_:) started.
+◇ Test case passing 1 argument name → "スペイン" to sheetNameIsAValueEvenWhenItLooksLikeAFlag(_:) started.
+◇ Test case passing 1 argument mode → "active" to modeIsSeparatedFromPathsAndOtherOptions(_:) started.
+◇ Test case passing 1 argument mode → "all" to modeIsSeparatedFromPathsAndOtherOptions(_:) started.
+◇ Test case passing 1 argument active → "0" to unavailableActiveSheetIsNotSilentlySubstituted(_:) started.
+◇ Test case passing 1 argument active → "99" to unavailableActiveSheetIsNotSilentlySubstituted(_:) started.
+◇ Test case passing 1 argument active → "-1" to unavailableActiveSheetIsNotSilentlySubstituted(_:) started.
+◇ Test case passing 1 argument ext → "txt" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "md" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "xlsx" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "csv" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "pdf" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "jpg" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "zip" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "mp4" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument days → 7 to retentionPreservesActiveAndRecent(days:) started.
+◇ Test case passing 1 argument days → 14 to retentionPreservesActiveAndRecent(days:) started.
+◇ Test case passing 1 argument days → 30 to retentionPreservesActiveAndRecent(days:) started.
+◇ Test case passing 1 argument count → 1 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 2 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument action → "resize" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument action → "targetSize" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument action → "pdfTables" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument action → "tool.transcribeAudio" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument action → "trimVideo" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument action → "tool.removeBackground" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument count → 3 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 4 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 5 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 6 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 7 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 8 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 9 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument ext → "txt" to ringAndAllAlternativeMenusHideAudioRecipesForDocuments(_:) started.
+◇ Test case passing 1 argument count → 10 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument ext → "xlsx" to ringAndAllAlternativeMenusHideAudioRecipesForDocuments(_:) started.
+◇ Test case passing 1 argument count → 11 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument ext → "csv" to ringAndAllAlternativeMenusHideAudioRecipesForDocuments(_:) started.
+◇ Test case passing 1 argument count → 12 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 2 arguments preserve → true, operation → "targetSize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → true, operation → "resize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → true, operation → "resizeThenLimit" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → false, operation → "targetSize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → false, operation → "resize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → false, operation → "resizeThenLimit" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+✔ Test stabilitySamplesReflectChangesAtTheSameURL() passed after 0.366 seconds.
+✔ Test recipeRoundTripPreservesTheSelection() passed after 0.367 seconds.
+✔ Test externalEngineDoesNotSilentlyIgnoreAnExplicitSheetSelection() passed after 0.367 seconds.
+✔ Test stabilitySamplesRejectASymlinkReplacingACachedFile() passed after 0.368 seconds.
+✔ Test unavailableFolderReportsStartupFailure() passed after 0.389 seconds.
+✔ Test legacyOptionsDecodeWithoutTheNewField() passed after 0.392 seconds.
+✔ Test invalidSubfolderCannotEscapeTheInputDirectory() passed after 0.392 seconds.
+✔ Test explicitRecipeDirectoryOverridesTheDefault() passed after 0.392 seconds.
+✔ Test everyActionHasASeparateReachableCircle() passed after 0.392 seconds.
+✔ Test thirteenDistinctCentersAndSeventyEightConnections() passed after 0.392 seconds.
+✔ Test selectionRoundTripsInOptions(_:) with 4 test cases passed after 0.393 seconds.
+✔ Test unrelatedCommandsKeepTheirArguments() passed after 0.392 seconds.
+✔ Test disablingReceiptsPreservesJSONResults() passed after 0.393 seconds.
+✔ Test invalidOrConflictingSelectorsAreRejected(_:) with 5 test cases passed after 0.395 seconds.
+✔ Test unrelatedOptionValuesAreNotInterpretedAsSelectors() passed after 0.395 seconds.
+✔ Test legacyRecipesKeepTheirOutputContract() passed after 0.395 seconds.
+✔ Test sheetNameIsAValueEvenWhenItLooksLikeAFlag(_:) with 4 test cases passed after 0.395 seconds.
+✔ Test modeIsSeparatedFromPathsAndOtherOptions(_:) with 3 test cases passed after 0.395 seconds.
+✔ Test destinationAndReceiptAreRespected(mode:receipt:) with 6 test cases passed after 0.430 seconds.
+✔ Test oldRecipeOptionsDecodeWithoutASpeechLocale() passed after 0.434 seconds.
+✔ Test missingAudioHasAClearFailureBeforeModelPreparation() passed after 0.434 seconds.
+✔ Test "undo refuses changed output without moving any other result" passed after 0.434 seconds.
+✔ Test "recipe JSON preserves step order and options" passed after 0.434 seconds.
+✔ Test mixedImageAndPDFKeepOnlySharedToolsAndPDFMerge() passed after 0.449 seconds.
+✔ Test "unsupported steps never publish results" passed after 0.449 seconds.
+✔ Test "conversion validates output and preserves original" passed after 0.463 seconds.
+✔ Test directEngineRejectsAnIncompatibleOperationBeforeWriting() passed after 0.463 seconds.
+✔ Test nativeDocumentProcessingDoesNotAcceptAudioOrAnOfficeBinary() passed after 0.463 seconds.
+✔ Test settingsKeepTheUnionOfFamilyCapabilities() passed after 0.470 seconds.
+✔ Test textAndMarkdownExportPreserveTranscriptAndEscapeTheTitle() passed after 0.484 seconds.
+✔ Test "repeated conversions never overwrite a prior output" passed after 0.484 seconds.
+✔ Test declaredInputKindsSurviveRecipeExportAndOldJSONStillDecodes() passed after 0.484 seconds.
+✔ Test customDocumentEnginePathsParticipateInCompatibility() passed after 0.484 seconds.
+✔ Test batchConversionIsAnIntersectionIndependentOfInputOrder() passed after 0.484 seconds.
+✔ Test audioPresetsNeverAppearForOtherTypes(_:) with 8 test cases passed after 0.484 seconds.
+✔ Test validatesOutputsBetweenStepsInsteadOfOnlyCheckingTheInput() passed after 0.484 seconds.
+✔ Test batchValidationChecksEveryFileAndOfficeSubtype() passed after 0.484 seconds.
+✔ Test audioCatalogOffersTranscriptionOnlyWhenTheDeviceSupportsIt() passed after 0.484 seconds.
+✔ Test cubeHitsCirclesAndLeavesGapsTransparent() passed after 0.484 seconds.
+✔ Test missingEnginesPreventRecipesFromBeingOffered() passed after 0.485 seconds.
+✔ Test reencodingTheSameImageFormatIsAllowedInsideARecipe() passed after 0.484 seconds.
+✔ Test corruptedImageCannotPublishOrModifyItsSource() passed after 0.484 seconds.
+✔ Test destinationRoundTrip() passed after 0.484 seconds.
+✔ Test invalidDestinationLeavesNoStagingDirectoryOrAlteredFiles() passed after 0.484 seconds.
+✔ Test unavailablePathIsNotReportedAsAnotherInstance() passed after 0.484 seconds.
+✔ Test retentionPreservesActiveAndRecent(days:) with 3 test cases passed after 0.485 seconds.
+✔ Test editorOffersOnlyStepsThatAcceptThePreviousResult() passed after 0.485 seconds.
+✔ Test "undo archives generated files and keeps the source" passed after 0.485 seconds.
+✔ Test onlyOneLeaseCanOwnTheInstanceLock() passed after 0.485 seconds.
+✔ Test bubblesSurroundFileWithSeparateTargets(count:) with 12 test cases passed after 0.485 seconds.
+✔ Test aFolderOutputCannotBeTranscribedButCanBeZipped() passed after 0.485 seconds.
+✔ Test spreadsheetRejectsUnrelatedTools(_:) with 6 test cases passed after 0.485 seconds.
+✔ Test reusedJobIdentifierDoesNotReplaceAnExistingReceipt() passed after 0.485 seconds.
+✔ Test markdownIsOfferedForDocumentsImagesAndTables() passed after 0.485 seconds.
+✔ Test markdownEscapesTableSeparatorsAndPadsCells() passed after 0.485 seconds.
+✔ Test "move and undo preserve content and resolve collisions" passed after 0.485 seconds.
+✔ Test "invalid page order fails rather than dropping pages silently" passed after 0.516 seconds.
+✔ Test anInvalidChainIsRejectedBeforeTemporaryWorkOrPublication() passed after 0.516 seconds.
+✔ Test pdfExportsPagesAndPreservesSource() passed after 0.515 seconds.
+✔ Test "password protection is validated without persisting the password" passed after 0.517 seconds.
+✔ Test byteCountReflectsRewritesOfTheSameURL() passed after 0.516 seconds.
+✔ Test explicitStrippingIsNotReversedByTargetSize() passed after 0.522 seconds.
+✔ Test "multi step recipe resizes and meets the byte limit" passed after 0.523 seconds.
+✔ Test imageRecipesHonorMetadataPreference(preserve:operation:) with 6 test cases passed after 0.522 seconds.
+✔ Test impossibleBudgetDoesNotSilentlyDiscardMetadataOrPublish() passed after 0.522 seconds.
+✔ Test missingExecutableDoesNotLeaveAContinuationOrTimer() passed after 0.523 seconds.
+✔ Test capturesOutputEnvironmentAndWorkingDirectory() passed after 0.524 seconds.
+✔ Test selectionResolvesLogicalOrderVisibilityAndUnicode(_:) with 5 test cases passed after 0.524 seconds.
+✔ Test reportsTheLastErrorLines() passed after 0.524 seconds.
+✔ Test defaultUsesFirstVisibleSheetInWorkbookOrder() passed after 0.524 seconds.
+◇ Test case passing 1 argument suffix → "../escape" to "unsafe names are rejected" started.
+◇ Test case passing 1 argument suffix → "folder/name" to "unsafe names are rejected" started.
+◇ Test case passing 1 argument suffix → "bad:name" to "unsafe names are rejected" started.
+◇ Test case passing 1 argument suffix → "✔ Test "raster redaction is baked into pixels and preserves the source" passed after 0.547 seconds.
+✔ Test inspectingListsLogicalOrderWithoutReadingCells() passed after 0.569 seconds.
+✔ Test missingOrInexactNamesFailClearly(_:) with 3 test cases passed after 0.569 seconds.
+✔ Test simulationResolvesNamesWithoutPublishing() passed after 0.570 seconds.
+✔ Test embeddedRasterIsExportedSeparatelyFromPagePreviews() passed after 0.351 seconds.
+✔ Test dimensionReductionUpdatesRetainedMetadata() passed after 0.576 seconds.
+✔ Test preflightReadsDimensionsAndPredictsResizeWithoutWritingOutputs() passed after 0.358 seconds.
+✔ Test nativeStructuredMarkdownUsesTheSavedSheetChoice() passed after 0.577 seconds.
+✔ Test audioRecipeSimulationRespectsDeviceSupportAndPredictsTextWhenAvailable() passed after 0.294 seconds.
+✔ Test nativeAnalysisExportsMarkdownAndProvenance() passed after 0.363 seconds.
+✔ Test mixedInputsBecomeOneVerifiedPDFWithoutChangingOriginals() passed after 0.370 seconds.
+✔ Suite MetatronGeometryTests passed after 0.589 seconds.
+✔ Suite SpreadsheetArgumentTests passed after 0.589 seconds.
+✔ Test "batch planning reserves duplicate names" passed after 0.204 seconds.
+✔ Test "simulation does not create output folders or modify inputs" passed after 0.204 seconds.
+✔ Test cancellationPreservesTheSourceWithoutPartialFiles(receipt:) with 2 test cases passed after 0.595 seconds.
+✔ Suite RecipeExecutionTests passed after 0.602 seconds.
+✔ Test cancelledTranscriptionDoesNotOpenOrPrepareAnAudioFile() passed after 0.601 seconds.
+✔ Suite RecipeCompatibilityTests passed after 0.603 seconds.
+✔ Suite OrbitGeometryTests passed after 0.603 seconds.
+✔ Suite RetentionTests passed after 0.603 seconds.
+✔ Suite InstanceLeaseTests passed after 0.603 seconds.
+✔ Suite MarkdownTests passed after 0.603 seconds.
+✔ Suite MoveTransactionTests passed after 0.603 seconds.
+✔ Test cancellationAtPublicationLeavesNoPartialOutputOrReceipt() passed after 0.601 seconds.
+✔ Suite FileIntegrityTests passed after 0.603 seconds.
+✔ Test cancellationAfterTargetSizePublishesNothing() passed after 0.611 seconds.
+✔ Suite ImageMarkupTests passed after 0.613 seconds.
+✔ Suite TranscriptWorkflowTests passed after 0.613 seconds.
+✔ Test allSheetNamesSurviveAChainAndRepeatedRuns() passed after 0.613 seconds.
+✔ Test cancellationBeforePublishingAllSheetsLeavesNoPartialFiles() passed after 0.613 seconds.
+✔ Suite OutputPreferenceTests passed after 0.614 seconds.
+✔ Suite AppleSpeechTests passed after 0.614 seconds.
+✔ Suite ConversionStabilityTests passed after 0.613 seconds.
+✔ Suite RecipeMetadataTests passed after 0.613 seconds.
+✔ Test cancellationBeforeLaunchHasNoSideEffects() passed after 0.613 seconds.
+✔ Test burstProducesOneEventPerFile() passed after 0.649 seconds.
+✔ Test "redacted PDF has no recoverable text layer and original remains intact" passed after 0.658 seconds.
+✔ Test longImageUsesBudgetAndPreservesPageOrder() passed after 0.357 seconds.
+✔ Suite BoundedPDFTests passed after 0.659 seconds.
+✔ Test "unsafe names are rejected" with 4 test cases passed after 0.268 seconds.
+✔ Suite SimulationTests passed after 0.661 seconds.
+✔ Test "redaction paints the selected text region black" passed after 0.666 seconds.
+✔ Suite AdditionalIntegrityTests passed after 0.668 seconds.
+✔ Test sparseCoordinatesCannotAllocateAnUnboundedMatrix() passed after 0.733 seconds.
+✔ Test sharedStringsAndCachedFormulaUseTheirDeclaredParts() passed after 0.763 seconds.
+✔ Test invalidRowCoordinatesThrowInsteadOfTrapping(_:) with 2 test cases passed after 0.780 seconds.
+✔ Test extensionElementsNamedSheetCannotAlterTheWorkbookList() passed after 0.782 seconds.
+✔ Test reportsStableArrivalsOnceAndIgnoresExistingOrTemporaryFiles() passed after 0.784 seconds.
+✔ Test sanitizedSheetNamesCannotCollideOrEscapeTheDestination() passed after 0.791 seconds.
+✔ Test percentEncodedUnicodePartIsResolvedInsideThePackage() passed after 0.792 seconds.
+✔ Test invalidRelationshipTargetsNeverFallBackToPhysicalFiles(_:) with 4 test cases passed after 0.802 seconds.
+✔ Test unresolvedSharedStringIsAnErrorInsteadOfItsNumericIndex() passed after 0.812 seconds.
+✔ Test externalRelationshipIsRejected() passed after 0.820 seconds.
+✔ Test chartTabsDoNotShiftTheActiveIndex() passed after 0.821 seconds.
+✔ Test optionalAdapterRunsOnlyTheExplicitExecutable() passed after 0.622 seconds.
+✔ Suite DocumentProcessingTests passed after 0.830 seconds.
+✔ Test unavailableActiveSheetIsNotSilentlySubstituted(_:) with 3 test cases passed after 0.832 seconds.
+✔ Test wrongRootIsNotTreatedAsAnEmptySheet(_:) with 3 test cases passed after 0.833 seconds.
+✔ Test malformedXMLIsNotPublishedAsAPartialTable(_:) with 3 test cases passed after 0.847 seconds.
+✔ Test drainsLargeSimultaneousStreamsWithoutHanging() passed after 0.933 seconds.
+✔ Test unknownNamedSheetDoesNotCreatePublishedFiles() passed after 0.944 seconds.
+✔ Test stoppingInvalidatesCheckwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+✔ Suite FolderWatcherTests passed after 1.015 seconds.
+✔ Test "PDF comparison detects a changed page and identical pages" passed after 1.057 seconds.
+✔ Suite PDFWorkbenchTests passed after 1.058 seconds.
+✔ Test stopsTheProcessAndItsHelperEvenWhenTheyIgnoreTERM(timeout:) with 2 test cases passed after 2.164 seconds.
+✔ Suite ToolInvocationTests passed after 2.166 seconds.
+✔ Test workbenchSelectsACompatibleRecipeWithoutChangingTheLibrarySelection() passed after 2.211 seconds.
+✔ Test rejectingABatchCompletesEveryCallbackWithoutQueueingWork() passed after 2.211 seconds.
+✔ Test recipesUseOutputPreferencesAndKeepTheirExplicitOverrides() passed after 2.213 seconds.
+✔ Test restartPreservesRecipesAndMarksInterruptedJobs() passed after 2.213 seconds.
+✔ Test unreadableSnapshotIsBackedUpBeforeAnySave() passed after 2.219 seconds.
+✔ Test ringAndAllAlternativeMenusHideAudioRecipesForDocuments(_:) with 3 test cases passed after 2.219 seconds.
+✔ Test recipesInheritTheDefaultAndKeepAnExplicitSelection() passed after 2.219 seconds.
+✔ Suite ContextCompatibilityTests passed after 2.221 seconds.
+✔ Test externalDocumentEnginesKeepTheirOwnDefaultWithoutIgnoringAnExplicitChoice() passed after 2.219 seconds.
+✔ Suite SpreadsheetSettingsTests passed after 2.221 seconds.
+✔ Test closingOneShelfDoesNotReleaseAnotherOpenShelf() passed after 2.088 seconds.
+✔ Test closedShelvesReleaseTheirPanelsAndContent() passed after 2.068 seconds.
+✔ Suite FloatingShelfTests passed after 2.276 seconds.
+✔ Test allSheetsProduceIdentifiableFilesAndWarnings(_:) with 6 test cases passed after 2.282 seconds.
+✔ Suite SpreadsheetWorkflowTests passed after 2.284 seconds.
+✔ Test emptySheetsKeepTheirIdentitiesInAllSheetExport(_:) with 4 test cases passed after 2.312 seconds.
+✔ Suite SpreadsheetTests passed after 2.313 seconds.
+✔ Test shutdownCancelsActiveAndPendingWorkAndDrainsCallbacks() passed after 2.315 seconds.
+✔ Test cancellingCurrentJobContinuesTheIndependentQueue() passed after 2.327 seconds.
+✔ Test cancellingAnIntentOnlyCancelsItsOwnBatch() passed after 2.336 seconds.
+✔ Test failedImagePersistsTheTranslatedMessageAndTheNextImageCompletes() passed after 2.337 seconds.
+✔ Suite WorkspaceStabilityTests passed after 2.339 seconds.
+✔ Test wordPDFPreservesHeaderFooterTableAndPageDimensions() passed after 2.966 seconds.
+✔ Suite DocumentLayoutTests passed after 2.967 seconds.
+✔ Test run with 132 tests in 30 suites passed after 2.967 seconds.

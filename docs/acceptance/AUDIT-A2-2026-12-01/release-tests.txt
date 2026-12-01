@@ -1,0 +1,95 @@
+Build complete! (52.16s)
+↳ Testing Library Version: 2403
+◇ Suite SpreadsheetWorkflowTests started.
+◇ Suite SpreadsheetSettingsTests started.
+◇ Suite SpreadsheetTests started.
+◇ Suite SpreadsheetArgumentTests started.
+◇ Test case passing 1 argument format → .csv to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument format → .tsv to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument format → .json to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument format → .md to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument selection → .firstVisible to selectionRoundTripsInOptions(_:) started.
+◇ Test case passing 1 argument format → .html to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument active → "0" to unavailableActiveSheetIsNotSilentlySubstituted(_:) started.
+◇ Test case passing 1 argument format → .pdf to allSheetsProduceIdentifiableFilesAndWarnings(_:) started.
+◇ Test case passing 1 argument active → "99" to unavailableActiveSheetIsNotSilentlySubstituted(_:) started.
+◇ Test case passing 1 argument selection → .active to selectionRoundTripsInOptions(_:) started.
+◇ Test case passing 1 argument active → "-1" to unavailableActiveSheetIsNotSilentlySubstituted(_:) started.
+◇ Test case passing 1 argument selection → .named("Detalle ñ") to selectionRoundTripsInOptions(_:) started.
+◇ Test case passing 1 argument selection → .all to selectionRoundTripsInOptions(_:) started.
+◇ Test case passing 1 argument row → "0" to invalidRowCoordinatesThrowInsteadOfTrapping(_:) started.
+◇ Test case passing 1 argument row → "-9223372036854775808" to invalidRowCoordinatesThrowInsteadOfTrapping(_:) started.
+◇ Test case passing 1 argument format → .csv to emptySheetsKeepTheirIdentitiesInAllSheetExport(_:) started.
+◇ Test case passing 1 argument format → .json to emptySheetsKeepTheirIdentitiesInAllSheetExport(_:) started.
+◇ Test case passing 1 argument format → .md to emptySheetsKeepTheirIdentitiesInAllSheetExport(_:) started.
+◇ Test case passing 1 argument name → "" to missingOrInexactNamesFailClearly(_:) started.
+◇ Test case passing 1 argument format → .pdf to emptySheetsKeepTheirIdentitiesInAllSheetExport(_:) started.
+◇ Test case passing 1 argument name → "Missing" to missingOrInexactNamesFailClearly(_:) started.
+◇ Test case passing 1 argument name → "detalle ñ" to missingOrInexactNamesFailClearly(_:) started.
+◇ Test case passing 1 argument part → "xl/workbook.xml" to wrongRootIsNotTreatedAsAnEmptySheet(_:) started.
+◇ Test case passing 1 argument part → "xl/_rels/workbook.xml.rels" to wrongRootIsNotTreatedAsAnEmptySheet(_:) started.
+◇ Test case passing 1 argument selection → .firstVisible to selectionResolvesLogicalOrderVisibilityAndUnicode(_:) started.
+◇ Test case passing 1 argument selection → .active to selectionResolvesLogicalOrderVisibilityAndUnicode(_:) started.
+◇ Test case passing 1 argument selection → .named("Detalle ñ") to selectionResolvesLogicalOrderVisibilityAndUnicode(_:) started.
+◇ Test case passing 1 argument selection → .named("Oculta") to selectionResolvesLogicalOrderVisibilityAndUnicode(_:) started.
+◇ Test case passing 1 argument selection → .all to selectionResolvesLogicalOrderVisibilityAndUnicode(_:) started.
+◇ Test case passing 1 argument part → "xl/worksheets/sheet2.xml" to wrongRootIsNotTreatedAsAnEmptySheet(_:) started.
+◇ Test case passing 1 argument part → "xl/workbook.xml" to malformedXMLIsNotPublishedAsAPartialTable(_:) started.
+◇ Test case passing 1 argument part → "xl/_rels/workbook.xml.rels" to malformedXMLIsNotPublishedAsAPartialTable(_:) started.
+◇ Test case passing 1 argument part → "xl/worksheets/sheet2.xml" to malformedXMLIsNotPublishedAsAPartialTable(_:) started.
+◇ Test case passing 1 argument target → "https://example.invalid/worksheet.xml" to invalidRelationshipTargetsNeverFallBackToPhysicalFiles(_:) started.
+◇ Test case passing 1 argument target → "../../../outside.xml" to invalidRelationshipTargetsNeverFallBackToPhysicalFiles(_:) started.
+◇ Test case passing 1 argument target → "%2e%2e/%2e%2e/outside.xml" to invalidRelationshipTargetsNeverFallBackToPhysicalFiles(_:) started.
+◇ Test case passing 1 argument target → "worksheets/missing.xml" to invalidRelationshipTargetsNeverFallBackToPhysicalFiles(_:) started.
+✔ Test externalEngineDoesNotSilentlyIgnoreAnExplicitSheetSelection() passed after 0.071 seconds.
+✔ Test recipeRoundTripPreservesTheSelection() passed after 0.071 seconds.
+✔ Test legacyOptionsDecodeWithoutTheNewField() passed after 0.071 seconds.
+◇ Test case passing 1 argument mode → "first-visible" to modeIsSeparatedFromPathsAndOtherOptions(_:) started.
+◇ Test case passing 1 argument mode → "active" to modeIsSeparatedFromPathsAndOtherOptions(_:) started.
+◇ Test case passing 1 argument mode → "all" to modeIsSeparatedFromPathsAndOtherOptions(_:) started.
+◇ Test case passing 1 argument tail → ["--sheet"] to invalidOrConflictingSelectorsAreRejected(_:) started.
+◇ Test case passing 1 argument tail → ["--sheets"] to invalidOrConflictingSelectorsAreRejected(_:) started.
+◇ Test case passing 1 argument tail → ["--sheets", "unknown"] to invalidOrConflictingSelectorsAreRejected(_:) started.
+◇ Test case passing 1 argument tail → ["--sheets", "all", "--sheet", "Resumen"] to invalidOrConflictingSelectorsAreRejected(_:) started.
+◇ Test case passing 1 argument tail → ["--sheet", "A", "--sheet", "B"] to invalidOrConflictingSelectorsAreRejected(_:) started.
+◇ Test case passing 1 argument name → "Detalle ñ" to sheetNameIsAValwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+◇ Test case passing 1 argument name → "--json" to sheetNameIsAValueEvenWhenItLooksLikeAFlag(_:) started.
+◇ Test case passing 1 argument name → "--sheets" to sheetNameIsAValueEvenWhenItLooksLikeAFlag(_:) started.
+◇ Test case passing 1 argument name → "スペイン" to sheetNameIsAValueEvenWhenItLooksLikeAFlag(_:) started.
+✔ Test unrelatedOptionValuesAreNotInterpretedAsSelectors() passed after 0.002 seconds.
+✔ Test modeIsSeparatedFromPathsAndOtherOptions(_:) with 3 test cases passed after 0.001 seconds.
+✔ Test invalidOrConflictingSelectorsAreRejected(_:) with 5 test cases passed after 0.001 seconds.
+✔ Test sheetNameIsAValueEvenWhenItLooksLikeAFlag(_:) with 4 test cases passed after 0.001 seconds.
+✔ Test unrelatedCommandsKeepTheirArguments() passed after 0.001 seconds.
+✔ Suite SpreadsheetArgumentTests passed after 0.072 seconds.
+✔ Test selectionRoundTripsInOptions(_:) with 4 test cases passed after 0.071 seconds.
+✔ Test inspectingListsLogicalOrderWithoutReadingCells() passed after 0.103 seconds.
+✔ Test nativeStructuredMarkdownUsesTheSavedSheetChoice() passed after 0.120 seconds.
+✔ Test recipesInheritTheDefaultAndKeepAnExplicitSelection() passed after 0.154 seconds.
+✔ Test externalDocumentEnginesKeepTheirOwnDefaultWithoutIgnoringAnExplicitChoice() passed after 0.155 seconds.
+✔ Suite SpreadsheetSettingsTests passed after 0.155 seconds.
+✔ Test cancellationBeforePublishingAllSheetsLeavesNoPartialFiles() passed after 0.174 seconds.
+✔ Test defaultUsesFirstVisibleSheetInWorkbookOrder() passed after 0.178 seconds.
+✔ Test missingOrInexactNamesFailClearly(_:) with 3 test cases passed after 0.180 seconds.
+✔ Test allSheetNamesSurviveAChainAndRepeatedRuns() passed after 0.180 seconds.
+✔ Test selectionResolvesLogicalOrderVisibilityAndUnicode(_:) with 5 test cases passed after 0.182 seconds.
+✔ Test simulationResolvesNamesWithoutPublishing() passed after 0.183 seconds.
+✔ Test unknownNamedSheetDoesNotCreatePublishedFiles() passed after 0.191 seconds.
+✔ Test unresolvedSharedStringIsAnErrorInsteadOfItsNumericIndex() passed after 0.230 seconds.
+✔ Test percentEncodedUnicodePartIsResolvedInsideThePackage() passed after 0.234 seconds.
+✔ Test externalRelationshipIsRejected() passed after 0.246 seconds.
+✔ Test sanitizedSheetNamesCannotCollideOrEscapeTheDestination() passed after 0.261 seconds.
+✔ Test invalidRowCoordinatesThrowInsteadOfTrapping(_:) with 2 test cases passed after 0.292 seconds.
+✔ Test sharedStringsAndCachedFormulaUseTheirDeclaredParts() passed after 0.310 seconds.
+✔ Test extensionElementsNamedSheetCannotAlterTheWorkbookList() passed after 0.333 seconds.
+✔ Test sparseCoordinatesCannotAllocateAnUnboundedMatrix() passed after 0.335 seconds.
+✔ Test wrongRootIsNotTreatedAsAnEmptySheet(_:) with 3 test cases passed after 0.337 seconds.
+✔ Test chartTabsDoNotShiftTheActiveIndex() passed after 0.347 seconds.
+✔ Test unavailableActiveSheetIsNotSilentlySubstituted(_:) with 3 test cases passed after 0.351 seconds.
+✔ Test invalidRelationshipTargetsNeverFallBackToPhysicalFiles(_:) with 4 test cases passed after 0.357 seconds.
+✔ Test malformedXMLIsNotPublishedAsAPartialTable(_:) with 3 test cases passed after 0.357 seconds.
+✔ Test allSheetsProduceIdentifiableFilesAndWarnings(_:) with 6 test cases passed after 2.282 seconds.
+✔ Suite SpreadsheetWorkflowTests passed after 2.283 seconds.
+✔ Test emptySheetsKeepTheirIdentitiesInAllSheetExport(_:) with 4 test cases passed after 2.291 seconds.
+✔ Suite SpreadsheetTests passed after 2.291 seconds.
+✔ Test run with 35 tests in 4 suites passed after 2.292 seconds.

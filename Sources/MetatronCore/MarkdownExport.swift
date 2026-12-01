@@ -3,8 +3,15 @@ import PDFKit
 
 /// Native, offline Markdown export. PDF layout is represented by page sections, not inferred semantics.
 public enum MarkdownExport {
-    public static func convert(_ input: URL, to output: URL) async throws {
+    public static func convert(_ input: URL, to output: URL, spreadsheetSelection: SpreadsheetSelection = .firstVisible) async throws {
         let title = escape(input.deletingPathExtension().lastPathComponent)
+        if input.pathExtension.lowercased() == "xlsx" {
+            let workbook = try await Spreadsheets.read(input, selection: spreadsheetSelection)
+            let notes = workbook.warnings.map { "> " + escape($0) }.joined(separator: "\n>\n")
+            let sections = workbook.tables.map { "## Hoja: " + escape($0.sheet.name) + "\n\n" + ($0.rows.isEmpty ? "> Hoja sin celdas con valor guardado." : table($0.rows)) }.joined(separator: "\n\n")
+            try Data(("# " + title + "\n\n" + notes + "\n\n" + sections + "\n").utf8).write(to: output)
+            return
+        }
         let body: String
         switch FileKind.of(input) {
         case .pdf:

@@ -19,6 +19,8 @@
 
 **Creado por Sebastián Pastén F.** Construido sobre [Kumquat](https://github.com/iandifilippo/Kumquat), bajo MIT, e inspirado en el flujo de trabajo de Tangerine. Se conserva la atribución de la base en [UPSTREAM.md](UPSTREAM.md).
 
+> En desarrollo: [Excel por hojas](docs/acceptance/AUDIT-A2-2026-12-01/README.md), con orden lógico, selección en Ajustes/recetas/CLI y advertencias de exportación. Esta mejora todavía no forma parte de la release 2.3.1.
+
 ## Simplicidad con impacto
 
 **Concéntrate en lo que vale la pena.** Creamos herramientas nativas para Mac que reúnen lo necesario en un flujo claro: menos pasos repetidos, decisiones visibles y control sobre tu trabajo. En METATRON, eso significa resolver las tareas repetidas con archivos y volver al trabajo que estabas haciendo.

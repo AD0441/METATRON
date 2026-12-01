@@ -1,10 +1,11 @@
 # Historial de cambios
 
-## En desarrollo · fiabilidad posterior a 2.3.1
+## En desarrollo · fiabilidad y Excel posteriores a 2.3.1
 
 - «Limitar tamaño» respeta la conservación de metadatos. Redimensionar y limitar mantienen los campos EXIF/GPS/XMP compatibles, normalizando orientación y dimensiones. Un límite que no se alcanza conservándolos falla sin publicar, con una explicación.
 - El peso se consulta después de cada recodificación sin reutilizar el tamaño anterior de la caché de URL. Las muestras de carpetas también actualizan tipo, tamaño y fecha para reconocer cambios reales y rechazar sustituciones por enlaces simbólicos.
 - Las bandejas flotantes cerradas liberan su panel y contenido, conservando las bandejas abiertas.
+- Excel nativo respeta el orden lógico del libro y permite primera visible, activa, por nombre o todas, incluidas ocultas. Elección persistente en Ajustes/recetas y opciones de CLI; advertencias sobre valores guardados y pérdidas. Exportación por hoja con nombres reconocibles, sin sobrescribir. Ver [pruebas y límites de A2](docs/acceptance/AUDIT-A2-2026-12-01/README.md).
 - Pruebas y alcance del primer bloque de la auditoría en [el informe](docs/acceptance/AUDIT-A1-A3-2026-12-01/README.md).
 
 ## 2.3.1 · 25 de noviembre de 2026

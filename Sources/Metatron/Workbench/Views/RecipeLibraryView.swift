@@ -12,7 +12,7 @@ struct RecipeLibraryView: View {
                 if !store.files.isEmpty, let issue = RecipeCompatibility.issue(inputs: store.files, recipe: store.configuredRecipe(store.selectedRecipe)) {
                     Label(issue, systemImage: "info.circle").font(.callout).foregroundStyle(.secondary).padding()
                 }
-                RecipeEditor(recipe: store.configuredRecipe(store.selectedRecipe), inputs: store.files, save: store.updateRecipe)
+                RecipeEditor(recipe: store.selectedRecipe, inputs: store.files, save: store.updateRecipe)
             }
         }
         .navigationTitle("Recetas")
@@ -64,6 +64,18 @@ struct RecipeEditor: View {
                     if !inputs.isEmpty { Text("Se muestran pasos compatibles con los archivos preparados y el resultado de los pasos anteriores.").font(.caption).foregroundStyle(.secondary) }
                 } else {
                     Text("No hay pasos compatibles para esta selección. Revisa los pasos anteriores o los tipos de entrada de la receta.").font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if (RecipeCompatibility.inputKinds(for: recipe)?.contains(.data) ?? true),
+               inputs.isEmpty || inputs.contains(where: { $0.pathExtension.lowercased() == "xlsx" }) || recipe.steps.contains(where: { $0.action == "convert.xlsx" }) {
+                Section("Excel · conversiones tabulares nativas") {
+                    SpreadsheetSelectionView(selection: Binding(get: { recipe.conversionOptions?.spreadsheetSelection }, set: { value in
+                        var copy = recipe
+                        var options = copy.conversionOptions ?? ConversionOptions()
+                        options.spreadsheetSelection = value
+                        copy.conversionOptions = options
+                        save(copy)
+                    }), allowsDefault: true)
                 }
             }
             Section("Salida") {

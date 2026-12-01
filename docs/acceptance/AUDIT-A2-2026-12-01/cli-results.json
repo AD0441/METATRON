@@ -1,0 +1,31 @@
+{
+  "checks": [
+    "sheet-list-logical-order",
+    "default",
+    "active",
+    "named",
+    "all-sheets-identities-and-warnings",
+    "saved-recipe-selection",
+    "cli-override-and-json-stdout",
+    "name-that-looks-like-a-flag",
+    "invalid-selectors-no-publication",
+    "simulation-selected-names"
+  ],
+  "all_passed": true,
+  "source_fixture_unchanged_sha256": "449ae0928983c4cd8c7c4e7c322a7034503b192dfeb0eb8dcfa44569254499a3",
+  "unicode_filename_comparison": "NFC normalization (macOS filesystem names may be decomposed)",
+  "cli_sha256": "5e44cb6cc6273156213a707614950410a0c9dbefca87706bd27d9f4e6a50c7d9",
+  "workload": {
+    "data_cells": 100000,
+    "header_cells": 5,
+    "data_rows": 20000,
+    "columns": 5,
+    "input_bytes": 355527,
+    "output_bytes": 644530,
+    "wall_seconds": 0.43,
+    "maximum_resident_set_size_darwin_bytes": 32358400,
+    "repetitions": 1,
+    "hardware": "Apple M1",
+    "physical_memory_bytes": 8589934592
+  }
+}

@@ -186,6 +186,8 @@ final class SettingsStore: ObservableObject {
     @Published var preferLibreOffice: Bool = Defaults.load("preferLibreOffice", true) { didSet { Defaults.save("preferLibreOffice", preferLibreOffice) } }
     @Published var gifMaxSeconds: Double = Defaults.load("gifMaxSeconds", 15.0) { didSet { Defaults.save("gifMaxSeconds", gifMaxSeconds) } }
 
+    @Published var spreadsheetSelection: SpreadsheetSelection = Defaults.load("spreadsheetSelection", SpreadsheetSelection.firstVisible) { didSet { Defaults.save("spreadsheetSelection", spreadsheetSelection) } }
+
     // Automation
     @Published var watchRules: [WatchRule] = Defaults.load("watchRules", [WatchRule]()) { didSet { Defaults.save("watchRules", watchRules) } }
     @Published var hotkeyEnabled: Bool = Defaults.load("hotkeyEnabled", true) { didSet { Defaults.save("hotkeyEnabled", hotkeyEnabled); Hotkey.shared.setEnabled(hotkeyEnabled) } }
@@ -235,6 +237,7 @@ final class SettingsStore: ObservableObject {
         o.framesPerSecond = framesPerSecond > 0 ? framesPerSecond : nil
         o.pdfCompression = pdfCompression
         o.preferLibreOffice = preferLibreOffice
+        o.spreadsheetSelection = spreadsheetSelection
         o.speechLocale = UserDefaults.standard.string(forKey: "speech.locale") ?? "es-CL"
         return o
     }

@@ -6,7 +6,15 @@ import PDFKit
 public enum Simulation {
     @concurrent public static func inspect(inputs:[URL],recipe:Recipe) async throws ->[SimulationRow] {
         try Task.checkCancellation()
-        return try plan(inputs:inputs,recipe:recipe)
+        var rows = try plan(inputs:inputs,recipe:recipe)
+        for index in inputs.indices where inputs[index].pathExtension.lowercased() == "xlsx" && FileManager.default.fileExists(atPath: inputs[index].path) {
+            if recipe.steps.first?.action.hasPrefix("convert.") == true || recipe.steps.first?.action == "documentAdvanced" || recipe.steps.first?.action == "bundlePDF" {
+                let sheets = try await Spreadsheets.inspect(inputs[index], selection: recipe.conversionOptions?.spreadsheetSelection ?? .firstVisible)
+                let names = sheets.prefix(8).map(\.name).joined(separator: ", ")
+                rows[index].facts.append("Hojas previstas (\(sheets.count)): " + names + (sheets.count > 8 ? "…" : ""))
+            }
+        }
+        return rows
     }
 
     public static func plan(inputs: [URL], recipe: Recipe) throws -> [SimulationRow] {
@@ -21,6 +29,11 @@ public enum Simulation {
             var facts:[String]=[]
             if FileManager.default.fileExists(atPath:input.path) {
                 facts.append("Entrada: \(ByteCountFormatter.string(fromByteCount:FileIntegrity.bytes(input),countStyle:.file))")
+            }
+            if input.pathExtension.lowercased() == "xlsx" {
+                facts.append("Excel: " + (recipe.conversionOptions?.spreadsheetSelection ?? .firstVisible).title)
+                warnings.append(SpreadsheetSelection.lossWarning)
+                if recipe.conversionOptions?.spreadsheetSelection == .all { warnings.append("Se incluye cada hoja, también las ocultas. Una conversión tabular genera un archivo por hoja; las rutas son orientativas.") }
             }
             var width:Int?,height:Int?
             if FileKind.of(input) == .image,let source=CGImageSourceCreateWithURL(input as CFURL,nil),let metadata=CGImageSourceCopyPropertiesAtIndex(source,0,nil) as? [CFString:Any] {

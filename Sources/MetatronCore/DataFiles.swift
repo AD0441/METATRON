@@ -114,6 +114,9 @@ public enum DataFiles {
 
     public static func write(_ table: Table, to url: URL, format: OutputFormat, title: String) async throws {
         switch format {
+        case .md:
+            let body = table.isEmpty ? "> Hoja sin celdas con valor guardado." : MarkdownExport.table(table)
+            try Data(("# " + MarkdownExport.escape(title) + "\n\n" + body + "\n").utf8).write(to: url)
         case .csv: try Data(delimited(table, separator: ",").utf8).write(to: url)
         case .tsv: try Data(delimited(table, separator: "\t").utf8).write(to: url)
         case .json: try jsonData(table).write(to: url)
@@ -168,7 +171,7 @@ public enum DataFiles {
         <!doctype html><html><head><meta charset="utf-8"><title>\(esc(title))</title>
         <style>body{font-family:-apple-system,Helvetica,sans-serif;font-size:11px;margin:24px}
         table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top}
-        th{background:#f3f3f3;font-weight:600}tr:nth-child(even) td{background:#fafafa}</style></head><body><table>
+        th{background:#f3f3f3;font-weight:600}tr:nth-child(even) td{background:#fafafa}</style></head><body><h1>\(esc(title))</h1><table>
         """
         for (i, row) in table.enumerated() {
             let tag = i == 0 ? "th" : "td"
@@ -213,22 +216,9 @@ public enum DataFiles {
 
     // MARK: XLSX
 
-    /// Reads the first worksheet of an Excel file.
+    /// Reads the first visible worksheet in logical workbook order.
     public static func readXLSX(_ url: URL) async throws -> Table {
-        let folder = try Archives.temporaryFolder()
-        defer { try? FileManager.default.removeItem(at: folder) }
-        try await Archives.extract(url, into: folder)
-        let xl = folder.appendingPathComponent("xl")
-        var shared: [String] = []
-        if let data = try? Data(contentsOf: xl.appendingPathComponent("sharedStrings.xml")) {
-            shared = SharedStringsParser.parse(data)
-        }
-        let sheets = (try? FileManager.default.contentsOfDirectory(atPath: xl.appendingPathComponent("worksheets").path)) ?? []
-        guard let first = sheets.filter({ $0.hasSuffix(".xml") }).sorted(by: { $0.localizedStandardCompare($1) == .orderedAscending }).first,
-              let data = try? Data(contentsOf: xl.appendingPathComponent("worksheets").appendingPathComponent(first)) else {
-            throw MetatronError.unreadable(url)
-        }
-        return SheetParser.parse(data, shared: shared)
+        try await Spreadsheets.read(url).tables[0].rows
     }
 
     public static func writeXLSX(_ table: Table, to url: URL) async throws {
@@ -292,27 +282,40 @@ public enum DataFiles {
 
     static func columnIndex(_ ref: String) -> Int {
         var n = 0
-        for c in ref.unicodeScalars where c.value >= 65 && c.value <= 90 { n = n * 26 + Int(c.value - 64) }
+        for c in ref.unicodeScalars where c.value >= 65 && c.value <= 90 {
+            guard n <= 16_384 else { return 16_384 }
+            n = n * 26 + Int(c.value - 64)
+        }
         return max(n - 1, 0)
     }
 }
 
 /// Reads xl/sharedStrings.xml.
-private final class SharedStringsParser: NSObject, XMLParserDelegate {
+final class SharedStringsParser: NSObject, XMLParserDelegate {
     var strings: [String] = []
     private var current = ""
     private var inText = false
     private var inPhonetic = false
+    private var sawRoot = false
 
-    static func parse(_ data: Data) -> [String] {
+    static func parse(_ data: Data) throws -> [String] {
         let p = SharedStringsParser()
         let parser = XMLParser(data: data)
         parser.delegate = p
-        parser.parse()
+        parser.shouldProcessNamespaces = true
+        parser.shouldResolveExternalEntities = false
+        let parsed = parser.parse()
+        try Task.checkCancellation()
+        guard parsed else { throw MetatronError.badData("La tabla de cadenas de Excel está incompleta.") }
         return p.strings
     }
 
     func parser(_ parser: XMLParser, didStartElement name: String, namespaceURI: String?, qualifiedName: String?, attributes: [String: String] = [:]) {
+        if Task.isCancelled { parser.abortParsing(); return }
+        if !sawRoot {
+            sawRoot = true
+            guard name == "sst", ["http://schemas.openxmlformats.org/spreadsheetml/2006/main", "http://purl.oclc.org/ooxml/spreadsheetml/main"].contains(namespaceURI ?? "") else { parser.abortParsing(); return }
+        }
         switch name {
         case "si": current = ""
         case "rPh": inPhonetic = true
@@ -336,28 +339,46 @@ private final class SharedStringsParser: NSObject, XMLParserDelegate {
 }
 
 /// Reads one worksheet into rows, filling gaps for empty cells.
-private final class SheetParser: NSObject, XMLParserDelegate {
+final class SheetParser: NSObject, XMLParserDelegate {
     var rows: [Int: [Int: String]] = [:]
     private let shared: [String]
-    private var row = 0, col = 0, type = "", value = "", inValue = false, autoCol = 0
+    private var sawRoot = false
+    private var row = 0, nextRow = 0, col = 0, type = "", value = "", inValue = false, autoCol = 0
 
     init(shared: [String]) { self.shared = shared }
 
-    static func parse(_ data: Data, shared: [String]) -> DataFiles.Table {
+    static func parse(_ data: Data, shared: [String], cellBudget: Int = 1_000_000) throws -> DataFiles.Table {
         let p = SheetParser(shared: shared)
         let parser = XMLParser(data: data)
         parser.delegate = p
-        parser.parse()
+        parser.shouldProcessNamespaces = true
+        parser.shouldResolveExternalEntities = false
+        let parsed = parser.parse()
+        try Task.checkCancellation()
+        guard parsed else { throw MetatronError.badData("La hoja de Excel contiene XML incompleto o coordenadas inválidas.") }
         guard let maxRow = p.rows.keys.max() else { return [] }
         let width = (p.rows.values.compactMap { $0.keys.max() }.max() ?? 0) + 1
+        let area = (maxRow + 1).multipliedReportingOverflow(by: width)
+        guard maxRow >= 0, maxRow < 1_048_576, width <= 16_384, !area.overflow, area.partialValue <= cellBudget else {
+            throw MetatronError.badData("La selección excede el límite de 1.000.000 de celdas expandidas. Selecciona una hoja menor o divide el libro.")
+        }
         return (0...maxRow).map { r in (0..<width).map { p.rows[r]?[$0] ?? "" } }
             .filter { !$0.allSatisfy(\.isEmpty) }
     }
 
     func parser(_ parser: XMLParser, didStartElement name: String, namespaceURI: String?, qualifiedName: String?, attributes a: [String: String] = [:]) {
+        if Task.isCancelled { parser.abortParsing(); return }
+        if !sawRoot {
+            sawRoot = true
+            guard name == "worksheet", ["http://schemas.openxmlformats.org/spreadsheetml/2006/main", "http://purl.oclc.org/ooxml/spreadsheetml/main"].contains(namespaceURI ?? "") else { parser.abortParsing(); return }
+        }
         switch name {
         case "row":
-            row = (Int(a["r"] ?? "") ?? (row + 1)) - 1
+            if let reference = a["r"] {
+                guard let number = Int(reference), (1...1_048_576).contains(number) else { parser.abortParsing(); return }
+                row = number - 1
+            } else { row = nextRow }
+            nextRow = row + 1
             autoCol = 0
         case "c":
             col = a["r"].map(DataFiles.columnIndex) ?? autoCol
@@ -378,7 +399,10 @@ private final class SheetParser: NSObject, XMLParserDelegate {
         case "v", "t": inValue = false
         case "c":
             var text = value
-            if type == "s", let i = Int(value), shared.indices.contains(i) { text = shared[i] }
+            if type == "s" {
+                guard let i = Int(value), shared.indices.contains(i) else { parser.abortParsing(); return }
+                text = shared[i]
+            }
             if type == "b" { text = value == "1" ? "TRUE" : "FALSE" }
             if !text.isEmpty { rows[row, default: [:]][col] = text }
         default: break

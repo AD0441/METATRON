@@ -6,7 +6,7 @@ La línea base anterior se conserva en [STATUS-2026-11-06.md](STATUS-2026-11-06.
 
 ## Trabajo posterior en desarrollo
 
-El primer bloque A1/A3 de la auditoría añade correcciones de metadatos, peso y muestreo de carpetas actualizados, y liberación de bandejas en la rama `codex/audit-reliability`. Ver [pruebas, alcance y siguientes bloques](acceptance/AUDIT-A1-A3-2026-12-01/README.md). Esta evidencia no cambia la identidad ni las cantidades de requisitos de la entrega 2.3.1 documentada abajo.
+El primer bloque A1/A3 de la auditoría añade correcciones de metadatos, peso y muestreo de carpetas actualizados, y liberación de bandejas en la rama `codex/audit-reliability`. Ver [pruebas, alcance y siguientes bloques](acceptance/AUDIT-A1-A3-2026-12-01/README.md). El segundo bloque A2 incorpora orden lógico y selección de hojas XLSX, persistencia y advertencias; ver [alcance y pruebas](acceptance/AUDIT-A2-2026-12-01/README.md). Estas evidencias no cambian la identidad ni las cantidades de requisitos de la entrega 2.3.1 documentada abajo.
 
 ## Estado de la entrega
 
