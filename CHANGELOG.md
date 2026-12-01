@@ -1,6 +1,9 @@
 # Historial de cambios
 
-## En desarrollo · fiabilidad y Excel posteriores a 2.3.1
+## 2.3.2 · 1 de diciembre de 2026
+
+- Build 11. Verificación multimedia por duración, pistas, geometría e intención; datos estructurados revisados antes de publicar. AAC nativo admite audio de baja frecuencia sin imponer 256 kb/s. Aperturas agrupadas, catálogo visible idéntico reutilizado y callbacks protegidos por generación.
+- Entrega de los tres bloques; pruebas, alcances y firma local en [las notas 2.3.2](docs/RELEASE-2.3.2.md).
 
 - «Limitar tamaño» respeta la conservación de metadatos. Redimensionar y limitar mantienen los campos EXIF/GPS/XMP compatibles, normalizando orientación y dimensiones. Un límite que no se alcanza conservándolos falla sin publicar, con una explicación.
 - El peso se consulta después de cada recodificación sin reutilizar el tamaño anterior de la caché de URL. Las muestras de carpetas también actualizan tipo, tamaño y fecha para reconocer cambios reales y rechazar sustituciones por enlaces simbólicos.

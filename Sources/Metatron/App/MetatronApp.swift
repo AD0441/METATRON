@@ -11,8 +11,12 @@ import MetatronWorkflow
             WorkspaceView(store: workspace)
                 .frame(minWidth: 1000, minHeight: 680)
                 .tint(preferences.interfaceAccent)
+                // File opens belong to AppDelegate and the contextual panel.
+                // Do not activate/layout the workbench once for every incoming URL.
+                .handlesExternalEvents(preferring: [], allowing: [])
         }
         .defaultSize(width: 1220, height: 820)
+        .handlesExternalEvents(matching: [])
         .commands {
             CommandGroup(after:.appVisibility) {
                 Button("Controles de la barra de menús…") {AppDelegate.current?.showStatusMenu()}.keyboardShortcut("m",modifiers:[.command,.control,.option])
@@ -29,6 +33,9 @@ import MetatronWorkflow
                 Button("Ejecutar receta") { workspace.enqueue() }.keyboardShortcut(.return, modifiers: .command)
             }
         }
-        Settings { SettingsView(selection: settingsSelection).environmentObject(SettingsStore.shared).frame(width: 780, height: 600) }
+        Settings { SettingsView(selection: settingsSelection).environmentObject(SettingsStore.shared).frame(width: 780, height: 600)
+                .handlesExternalEvents(preferring: [], allowing: [])
+        }
+        .handlesExternalEvents(matching: [])
     }
 }

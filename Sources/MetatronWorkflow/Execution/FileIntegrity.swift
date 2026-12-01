@@ -38,13 +38,33 @@ public enum FileIntegrity {
         switch FileKind.of(url) {
         case .image:
             guard let source = CGImageSourceCreateWithURL(url as CFURL, nil), CGImageSourceGetCount(source) > 0,
-                  CGImageSourceCreateImageAtIndex(source, 0, nil) != nil else { throw WorkflowError.emptyResult }
+                  CGImageSourceCreateImageAtIndex(source, 0, nil) != nil,
+                  CGImageSourceGetStatus(source) == .statusComplete,
+                  CGImageSourceGetStatusAtIndex(source, 0) == .statusComplete else { throw WorkflowError.emptyResult }
         case .pdf:
             guard let pdf = PDFDocument(url: url) else { throw WorkflowError.emptyResult }
             if pdf.isLocked, let password { guard pdf.unlock(withPassword: password) else { throw WorkflowError.emptyResult } }
             guard pdf.pageCount > 0 else { throw WorkflowError.emptyResult }
+        case .data:
+            let data = try Data(contentsOf: url)
+            switch url.pathExtension.lowercased() {
+            case "json": _ = try JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed])
+            case "plist": _ = try PropertyListSerialization.propertyList(from: data, format: nil)
+            case "csv", "tsv":
+                guard let text = String(data: data, encoding: .utf8), !text.contains("\0") else { throw WorkflowError.invalid("La tabla de salida no es texto UTF-8 válido.") }
+                var quoted = false
+                for byte in text.utf8 where byte == 34 { quoted.toggle() }
+                guard !quoted else { throw WorkflowError.invalid("La tabla de salida contiene comillas sin cerrar.") }
+            default: break
+            }
         default: break
         }
+    }
+    public static func validateForPublication(_ url: URL, password: String? = nil) async throws {
+        try Task.checkCancellation()
+        try validate(url, password: password)
+        if [.video, .audio].contains(FileKind.of(url)) { _ = try await MediaValidation.inspect(url) }
+        if url.pathExtension.lowercased() == "xlsx" { _ = try await Spreadsheets.inspect(url) }
     }
     public static func safeComponent(_ value: String) throws -> String {
         guard !value.isEmpty, value != ".", value != "..", !value.contains("/"), !value.contains(":"), !value.contains("\0") else {

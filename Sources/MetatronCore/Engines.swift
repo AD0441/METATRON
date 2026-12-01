@@ -150,7 +150,10 @@ public enum FFmpeg {
             try await Engines.run(cwebp, ["-quiet", "-q", "90", "-metadata", "icc", input.path, "-o", output.path])
             return
         }
+        let kind = FileKind.of(output)
+        let expected = [.video, .audio].contains(kind) ? try await MediaExpectation.preserving(MediaValidation.inspect(input), outputKind: kind) : nil
         try await Engines.run(try require(), ["-hide_banner", "-loglevel", "error", "-y", "-i", input.path] + arguments(for: format) + [output.path])
+        if let expected { try await MediaValidation.verify(output, expected: expected) }
     }
 
     public static func gif(_ input: URL, to output: URL, fps: Int, maxWidth: Int, maxSeconds: Double) async throws {
@@ -166,13 +169,17 @@ public enum FFmpeg {
     }
 
     public static func compress(_ input: URL, to output: URL) async throws {
+        let expected = MediaExpectation.preserving(try await MediaValidation.inspect(input), outputKind: .video, mayReduceDimensions: true)
         try await Engines.run(try require(), ["-hide_banner", "-loglevel", "error", "-y", "-i", input.path,
                                               "-vf", "scale='min(1920,iw)':-2", "-c:v", "libx265", "-crf", "28", "-tag:v", "hvc1",
                                               "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", output.path])
+        try await MediaValidation.verify(output, expected: expected)
     }
 
     public static func mute(_ input: URL, to output: URL) async throws {
+        let expected = MediaExpectation.preserving(try await MediaValidation.inspect(input), outputKind: .video, removeAudio: true)
         try await Engines.run(try require(), ["-hide_banner", "-loglevel", "error", "-y", "-i", input.path, "-c", "copy", "-an", output.path])
+        try await MediaValidation.verify(output, expected: expected)
     }
 }
 

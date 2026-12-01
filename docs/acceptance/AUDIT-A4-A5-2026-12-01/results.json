@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-01",
+  "candidate": {
+    "version": "2.3.2",
+    "build": "12",
+    "zip_sha256": "7f7082c00340dca275b60447df25b8c5e5bd030f2d50ee15b9db772eda01eddc",
+    "binaries": {
+      "METATRON": "72246748aafd6dd6d22583fbcf68596ad6288ef2d3c3303226f4d142edd4325d",
+      "metatron-cli": "5b402f848155900e570ebab00916e7ef7e1cfe888793e8bb8652589c74f62fec"
+    }
+  },
+  "environment": {
+    "hardware": "Apple M1, 8 GiB",
+    "os": "27.3",
+    "toolchain": "Xcode Swift 6.4.2, SDK 27.2",
+    "architecture": "arm64"
+  },
+  "tests": {
+    "debug_xctest": 50,
+    "debug_swift_testing": 145,
+    "debug_total": 195,
+    "directed_release_functions": 13,
+    "failures": 0,
+    "skipped": 0
+  },
+  "package_verification": {
+    "passed": true,
+    "checks": [
+      "ad hoc signature strict/deep",
+      "arm64 app/CLI",
+      "resources and 3 App Intents metadata",
+      "CSV to Markdown and receipt",
+      "all 3 XLSX sheets, Unicode names, original hash",
+      "16 kHz stereo PCM to M4A to WAV, duration/channels/payload",
+      "watched CSV and Ctrl+C"
+    ]
+  },
+  "runtime": {
+    "pid": 70219,
+    "files": 50,
+    "rounds": [
+      {
+        "name": "warm",
+        "sent": 1,
+        "received": 1,
+        "sender_wall_seconds": 0.357,
+        "receive_check_wall_seconds": 2.5,
+        "start": "2026-12-01T18:00:10.362743-03:00",
+        "events": [
+          {
+            "timestamp": "2026-12-01 18:00:10.827991-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:11.064420-0300",
+            "message": "context-presented style=ring files=50 milliseconds=236.296208"
+          }
+        ],
+        "batches": 1,
+        "preparation_ms_min": 236.296208,
+        "preparation_ms_max": 236.296208,
+        "preparation_ms_p50": 236.296208,
+        "preparation_ms_p95_nearest_rank": 236.296208,
+        "sender_start_to_last_presentation_seconds": 0.701677
+      },
+      {
+        "name": "burst",
+        "sent": 31,
+        "received": 31,
+        "sender_wall_seconds": 1.795,
+        "receive_check_wall_seconds": 2.689,
+        "start": "2026-12-01T18:00:14.738959-03:00",
+        "events": [
+          {
+            "timestamp": "2026-12-01 18:00:15.289474-0300",
+            "message": "context-open-batch requests=2 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.351692-0300",
+            "message": "context-presented style=ring files=50 milliseconds=62.192958"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.431400-0300",
+            "message": "context-open-batch requests=2 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.466556-0300",
+            "message": "context-presented style=ring files=50 milliseconds=35.143458"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.526829-0300",
+            "message": "context-open-batch requests=2 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.562135-0300",
+            "message": "context-presented style=ring files=50 milliseconds=35.293334"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.611370-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.650870-0300",
+            "message": "context-presented style=ring files=50 milliseconds=39.488500"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.699391-0300",
+            "message": "context-open-batch requests=2 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.735216-0300",
+            "message": "context-presented style=ring files=50 milliseconds=35.810500"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.785176-0300",
+            "message": "context-open-batch requests=2 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.821048-0300",
+            "message": "context-presented style=ring files=50 milliseconds=35.855375"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.877364-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.912811-0300",
+            "message": "context-presented style=ring files=50 milliseconds=35.434042"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:15.966526-0300",
+            "message": "context-open-batch requests=2 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.003084-0300",
+            "message": "context-presented style=ring files=50 milliseconds=36.544417"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.066728-0300",
+            "message": "context-open-batch requests=2 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.110741-0300",
+            "message": "context-presented style=ring files=50 milliseconds=44.001709"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.177858-0300",
+            "message": "context-open-batch requests=3 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.213761-0300",
+            "message": "context-presented style=ring files=50 milliseconds=35.886625"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.265447-0300",
+            "message": "context-open-batch requests=3 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.301214-0300",
+            "message": "context-presented style=ring files=50 milliseconds=35.752042"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.356176-0300",
+            "message": "context-open-batch requests=3 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.403160-0300",
+            "message": "context-presented style=ring files=50 milliseconds=46.959375"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.459162-0300",
+            "message": "context-open-batch requests=3 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.496970-0300",
+            "message": "context-presented style=ring files=50 milliseconds=37.790209"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.551490-0300",
+            "message": "context-open-batch requests=3 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:16.587429-0300",
+            "message": "context-presented style=ring files=50 milliseconds=35.909542"
+          }
+        ],
+        "batches": 14,
+        "preparation_ms_min": 35.143458,
+        "preparation_ms_max": 62.192958,
+        "preparation_ms_p50": 35.8980835,
+        "preparation_ms_p95_nearest_rank": 62.192958,
+        "sender_start_to_last_presentation_seconds": 1.84847
+      },
+      {
+        "name": "sequential",
+        "sent": 10,
+        "received": 10,
+        "sender_wall_seconds": 3.389,
+        "receive_check_wall_seconds": 4.292,
+        "start": "2026-12-01T18:00:19.336756-03:00",
+        "events": [
+          {
+            "timestamp": "2026-12-01 18:00:19.537543-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:19.608829-0300",
+            "message": "context-presented style=ring files=50 milliseconds=71.270208"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:19.882314-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:19.957800-0300",
+            "message": "context-presented style=ring files=50 milliseconds=75.471750"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:20.217846-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:20.284339-0300",
+            "message": "context-presented style=ring files=50 milliseconds=66.470875"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:20.566690-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:20.634122-0300",
+            "message": "context-presented style=ring files=50 milliseconds=67.411625"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:20.940089-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:20.991068-0300",
+            "message": "context-presented style=ring files=50 milliseconds=50.968125"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:21.251640-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:21.314756-0300",
+            "message": "context-presented style=ring files=50 milliseconds=63.103875"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:21.577447-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:21.635450-0300",
+            "message": "context-presented style=ring files=50 milliseconds=57.991417"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:21.896422-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:21.942742-0300",
+            "message": "context-presented style=ring files=50 milliseconds=46.300875"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:22.245606-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:22.289854-0300",
+            "message": "context-presented style=ring files=50 milliseconds=44.236708"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:22.601588-0300",
+            "message": "context-open-batch requests=1 files=50"
+          },
+          {
+            "timestamp": "2026-12-01 18:00:22.673926-0300",
+            "message": "context-presented style=ring files=50 milliseconds=72.324958"
+          }
+        ],
+        "batches": 10,
+        "preparation_ms_min": 44.236708,
+        "preparation_ms_max": 75.47175,
+        "preparation_ms_p50": 64.787375,
+        "preparation_ms_p95_nearest_rank": 75.47175,
+        "sender_start_to_last_presentation_seconds": 3.33717
+      }
+    ],
+    "process": "  PID ELAPSED      TIME  %CPU    RSS STAT\n70219   00:41   0:04.01   5.2  61680 S   \n"
+  },
+  "lifecycle": {
+    "checks": {
+      "recipes_preserved": true,
+      "retained_jobs_preserved": true,
+      "library_preserved": true
+    },
+    "recipe_count": 12,
+    "jobs_before": 13,
+    "jobs_expected_after_configured_retention": 2,
+    "jobs_after": 2,
+    "activity_retention_days": 7,
+    "single_process_after_duplicate_open": true,
+    "pid": 70219,
+    "settled_observation_seconds": 2,
+    "cpu_time_before": "0:04.82",
+    "cpu_time_after": "0:04.82",
+    "rss_kib_before": 50512,
+    "rss_kib_after": 50512
+  },
+  "earlier_candidate_issue": {
+    "build": "11",
+    "symptom": "31 sends; first batch at 17:49:55, next 30 at 17:52:37; sustained SwiftUI external-event activation/layout",
+    "fix": "Exclude workbench and Settings scenes from automatic external-event routing; AppDelegate owns file opens",
+    "sample_sha256": "51dacfa193c2be3b1b8142ddf32e9dd3dd2218337a22cdb2b10faa24c330fe98"
+  },
+  "limits": [
+    "Timing covers producer, native receipt and window preparation, not compositor pixels",
+    "One synthetic 1600x1200 PNG copied 50 times; not a broad file corpus",
+    "2 s idle observation is not a 30 min resource soak",
+    "Media checks metadata and initial sample/packet, not full decode or perceptual quality",
+    "Configured retention is 7 days; 11 expired activity records pruned, all backed up privately",
+    "No new manual six-mode or Shortcuts certification"
+  ]
+}

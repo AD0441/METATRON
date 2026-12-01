@@ -1,12 +1,12 @@
-# METATRON · Estado de requisitos de 2.3.1
+# METATRON · Estado de requisitos de 2.3.2
 
-**Actualización:** 25 de noviembre de 2026. **Entrega:** 2.3.1 build 10, Apple Silicon. [Especificación](REQUIREMENTS.md) · [CSV](REQUIREMENTS_REVIEW.csv) · [Notas y límites](RELEASE-2.3.1.md).
+**Actualización:** 1 de diciembre de 2026. **Entrega:** 2.3.2 build 12, Apple Silicon. [Especificación](REQUIREMENTS.md) · [CSV](REQUIREMENTS_REVIEW.csv) · [Notas y límites](RELEASE-2.3.2.md).
 
 La línea base anterior se conserva en [STATUS-2026-11-06.md](STATUS-2026-11-06.md) y REQUIREMENTS_REVIEW-2026-11-06.csv. Los informes M1/M2 y las notas de M3 conservan la fecha y alcance de su ejecución; sus referencias a PR abiertos o builds instaladas no describen el estado actual.
 
-## Trabajo posterior en desarrollo
+## Revisión de fiabilidad 2.3.2
 
-El primer bloque A1/A3 de la auditoría añade correcciones de metadatos, peso y muestreo de carpetas actualizados, y liberación de bandejas en la rama `codex/audit-reliability`. Ver [pruebas, alcance y siguientes bloques](acceptance/AUDIT-A1-A3-2026-12-01/README.md). El segundo bloque A2 incorpora orden lógico y selección de hojas XLSX, persistencia y advertencias; ver [alcance y pruebas](acceptance/AUDIT-A2-2026-12-01/README.md). Estas evidencias no cambian la identidad ni las cantidades de requisitos de la entrega 2.3.1 documentada abajo.
+Tres bloques: [metadatos y bandejas](acceptance/AUDIT-A1-A3-2026-12-01/README.md), [Excel](acceptance/AUDIT-A2-2026-12-01/README.md) y [verificación/respuesta](acceptance/AUDIT-A4-A5-2026-12-01/README.md). La matriz conserva estados parciales cuando queda aceptación pendiente; no se declara un cierre universal. El corte anterior se conserva en [STATUS-2026-11-25.md](STATUS-2026-11-25.md).
 
 ## Estado de la entrega
 
@@ -71,7 +71,7 @@ La fecha de revisión por requisito queda en el CSV. Las filas no modificadas co
 | FMT-01 | P0 | Parcial | OCR, anotaciones, filtros por ImageIO y reconocimiento del lector SVG propio. **Siguiente:** Completar matriz de pérdidas y muestras reales de cámaras. | E03, E05, E18 |
 | FMT-02 | P0 | Parcial | Herramientas adicionales y límite de lienzo para imagen larga. **Siguiente:** Revisar PDF complejos, escaneados, bloqueados y con páginas rotadas. | E05, E06, E12, E18 |
 | FMT-03 | P0 | Parcial | Office a PDF conserva logo, colores y A4 del formulario reproducido; DOCX multipágina verifica texto y tamaño. **Siguiente:** Ampliar corpus de fuentes, campos y encabezados complejos; no prometer fidelidad universal. | E05, E06, E09, E18, E20 |
-| FMT-04 | P0 | Parcial | Markdown tabular e indexación de Excel mediante lector estructurado. **Siguiente:** Validar planillas reales complejas y explicar alcance tabular. | E03, E05, E06, E18 |
+| FMT-04 | P0 | Parcial | XLSX con orden lógico y selección de primera visible, activa, nombre o todas; JSON/PLIST y tablas con comprobaciones antes de publicar. **Siguiente:** Añadir lectura incremental y formatos de celda; validar planillas complejas. La salida usa valores guardados. | E03, E05, E06, E18, E23 |
 | FMT-05 | P0 | Parcial | Recorte/unión de vídeo y normalización/mono opcionales. **Siguiente:** Cerrar matriz de contenedores y codificadores con muestras diversas. | E05, E13 |
 | FMT-06 | P0 | Parcial | Formatos adicionales mediante herramientas del sistema. **Siguiente:** Probar archivos dañados y variantes de libarchive; revisar límites de extracción. | E05 |
 
@@ -135,7 +135,7 @@ La fecha de revisión por requisito queda en el CSV. Las filas no modificadas co
 | Código | Prioridad | Estado | Situación y siguiente acción | Evidencia |
 | --- | --- | --- | --- | --- |
 | INT-01 | P0 | Parcial | Recetas no modifican originales y transcripción añade una protección específica. **Siguiente:** Revisar coherencia entre rutas heredadas directas y motor de recetas. | E02, E04, E09, E18 |
-| INT-02 | P0 | Implementado | Publicación verificada, nombres únicos y reversión de resultados propios. **Siguiente:** Conservar pruebas de fallos parciales con nuevas salidas múltiples. | E02, E09, E18 |
+| INT-02 | P0 | Implementado | Publicación temporal con nombres únicos, reversión y comprobaciones de medios según intención, imágenes, PDF y datos estructurados. **Siguiente:** Ampliar corpus y decodificación de medios; conservar pruebas de fallos parciales y salidas múltiples. | E02, E09, E18, E23 |
 | INT-03 | P0 | Implementado | Hashes y Actividad se conservan; el comprobante JSON adicional ahora es opcional. **Siguiente:** Explicar rutas locales antes de compartir comprobantes o índices. | E02, E09, E18, E20 |
 | INT-04 | P0 | Implementado | Recuperación condicionada a integridad, distinta de una reversión universal. **Siguiente:** Documentar ubicación y limpieza de archivos de recuperación. | E02, E07 |
 | INT-05 | P0 | Implementado | Ejecutor POSIX por grupo; TERM y KILL posterior, drenaje de tuberías y cancelación nativa. **Siguiente:** Explicar que una unidad síncrona nativa termina antes de devolver control. | E09, E04, E18 |
@@ -175,7 +175,7 @@ La fecha de revisión por requisito queda en el CSV. Las filas no modificadas co
 | --- | --- | --- | --- | --- |
 | PER-01 | P0 | Implementado | Cola serial, trabajo concurrente separado y límites de imágenes/documentos/audio. **Siguiente:** Medir el comportamiento sostenido; este diseño no demuestra por sí solo fluidez integral. | E09, E12 |
 | PER-02 | P0 | Implementado | El redimensionado simple mantuvo CPU tras superar a Metal en el ensayo local. **Siguiente:** Repetir si cambian algoritmo, resolución o hardware. | E12 |
-| PER-03 | P0 | Parcial | Build 10: 30 minutos, 10 lotes/80 trabajos, memoria/CPU en reposo y 30 aperturas con 50 archivos; p95 de preparación 122,41 ms. **Siguiente:** Optimizar ráfagas de aperturas y repetir OCR tras reinicio controlado. El renderizado en pantalla no forma parte del extremo medido. | E12, E19, E21 |
+| PER-03 | P0 | Parcial | Build 10 conserva su ensayo de 30 min. Build 12: ráfaga 31/31 aperturas de 50 PNG, 14 entregas, última presentación a 1,848 s y p95 de preparación 62,19 ms. **Siguiente:** Repetir OCR tras reinicio controlado y ampliar corpus/ensayo prolongado. Estos tiempos no miden el compositor. | E12, E19, E21, E23 |
 | PER-04 | P1 | Parcial | Paquete arm64 verificado; macOS 26 en CI y 27.3 en M1. Binario declara mínimo 14. **Siguiente:** macOS 14–25 se documenta como compatibilidad experimental, sin aceptación de ejecución todavía. | E04, E16, E20 |
 
 ### Identidad, apariencia y accesibilidad
@@ -196,8 +196,8 @@ La fecha de revisión por requisito queda en el CSV. Las filas no modificadas co
 | DIST-02 | P0 | Implementado | 128 pruebas locales previas y CI del candidato correcto; Speech respeta disponibilidad del equipo. **Siguiente:** Reejecutar CI tras integrar las ramas. | E16, E03, E04 |
 | DIST-03 | P0 | Parcial | M1 cerró diez casos acotados, con verificación de arrastre y confirmación manual de aparición del menú; ver límites del informe. **Siguiente:** Continuar con M2 y sus defectos/mediciones; completar después la aceptación general de permisos y compatibilidad. | E10, E15, E16, E18 |
 | DIST-04 | P0 | Implementado | PR #1 integrado antes de #2 el 9 de noviembre; main tuvo CI correcto. **Siguiente:** Integrar PR #3 de cierre con cabeza verificada y repetir CI del commit integrado. | E16, E20 |
-| DIST-05 | P0 | Implementado | Paquete 2.3.1 build 10 verificado, con notas, requisitos, renders identificados y preparación de ZIP/checksum para la entrega. **Siguiente:** Conservar y comprobar los assets publicados de 2.3.1; mantener límites de firma y Atajos. | E20, E21, E22 |
-| DIST-06 | P0 | Implementado | 90 requisitos sincronizados con CSV, corte histórico, privacidad, manual, renders identificados y límites de 2.3.1. **Siguiente:** Mantener documentación y paquete alineados en la siguiente entrega. | E20, E21 |
+| DIST-05 | P0 | Implementado | Paquete 2.3.2 build 12 verificado e instalado; notas, ZIP/checksum y huellas de app/CLI. Renders anteriores identificados; no hubo rediseño en esta entrega. **Siguiente:** Conservar y comprobar assets publicados; mantener límites de firma local y Atajos. | E20, E21, E22, E23 |
+| DIST-06 | P0 | Implementado | 90 requisitos sincronizados con CSV, corte previo conservado, tres informes de fiabilidad y límites de 2.3.2. **Siguiente:** Mantener documentación, evidencia histórica y paquete alineados en próximas entregas. | E20, E21, E23 |
 
 ### Autonomía técnica y procedencia
 
@@ -209,6 +209,8 @@ La fecha de revisión por requisito queda en el CSV. Las filas no modificadas co
 
 ## Evidencias
 
+- **E23:** [entrega 2.3.2](RELEASE-2.3.2.md) y los tres informes de fiabilidad, con pruebas y procedencia del paquete.
+
 - **E01–E19:** el [registro histórico](STATUS-2026-11-06.md#registro-de-evidencia) enlaza código, pruebas, M1 y M2. La ejecución de M3 quedó en las notas del paquete 2.3.0 y el CI de main `1fc48d6`.
 - **E20:** [revisión 2.3.1](REVIEW-2.3.1.md), pruebas DocumentLayoutTests/OutputPreferenceTests y confirmación manual de los seis accesos del 25 de noviembre.
 - **E21:** [cierre final](acceptance/FINAL-2026-11-25/README.md): perfil M1, apertura contextual, privacidad, verificación y limitaciones.
@@ -216,4 +218,6 @@ La fecha de revisión por requisito queda en el CSV. Las filas no modificadas co
 
 ## Trabajo posterior
 
-La validación de otras pantallas/VoiceOver, macOS 14–25, audios reales difíciles, corpus documental amplio y auditoría de servicios del sistema conserva su alcance pendiente o parcial. Renombrado por lotes, organización condicional, inspector, atajos por receta, recomendaciones semánticas y complementos son ampliaciones posteriores. No se anuncian como funciones terminadas de 2.3.1.
+La siguiente evolución debe abordar formatos de celda/lectura incremental, corpus documental y presupuestos completos de recursos. Las comprobaciones 2.3.2 y sus límites están en E23.
+
+La validación de otras pantallas/VoiceOver, macOS 14–25, audios reales difíciles, corpus documental amplio y auditoría de servicios del sistema conserva su alcance pendiente o parcial. Renombrado por lotes, organización condicional, inspector, atajos por receta, recomendaciones semánticas y complementos son ampliaciones posteriores. No se anuncian como funciones terminadas de 2.3.2.

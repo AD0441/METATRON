@@ -102,7 +102,7 @@ public enum RecipeExecutor {
         }
         try Task.checkCancellation()
         let password: String? = { if case .password(let value) = parameters { value } else { nil } }()
-        for output in current { try FileIntegrity.validate(output, password: password) }
+        for output in current { try await FileIntegrity.validateForPublication(output, password: password) }
         await progress("Verificando y publicando")
         let destination = try recipe.outputDirectory(for: inputs[0])
         try fm.createDirectory(at: destination, withIntermediateDirectories: true)

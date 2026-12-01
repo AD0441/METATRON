@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 /// Video and audio with AVFoundation and the built-in `afconvert`.
 public enum Media {
     public static func exportVideo(_ url: URL, to output: URL, format: OutputFormat, preset: String = AVAssetExportPresetHighestQuality, removeAudio: Bool = false) async throws {
+        let expected = MediaExpectation.preserving(try await MediaValidation.inspect(url), outputKind: format == .m4a ? .audio : .video, removeAudio: removeAudio, mayReduceDimensions: preset == AVAssetExportPresetHEVC1920x1080)
         let asset = AVURLAsset(url: url)
         var source: AVAsset = asset
         if removeAudio {
@@ -33,6 +34,7 @@ public enum Media {
         session.outputFileType = fileType
         session.shouldOptimizeForNetworkUse = true
         try await finishExport(session, output: output)
+        try await MediaValidation.verify(output, expected: expected)
     }
 
     /// Turns a clip into an animated GIF.
@@ -87,9 +89,10 @@ public enum Media {
     }
 
     public static func convertAudio(_ url: URL, to output: URL, format: OutputFormat) async throws {
+        let expected = MediaExpectation.preserving(try await MediaValidation.inspect(url), outputKind: .audio)
         let args: [String]
         switch format {
-        case .m4a: args = ["-f", "m4af", "-d", "aac", "-b", "256000"]
+        case .m4a: args = ["-f", "m4af", "-d", "aac"] // Let Core Audio choose a bitrate supported by the source sample rate.
         case .wav: args = ["-f", "WAVE", "-d", "LEI16"]
         case .aiff: args = ["-f", "AIFF", "-d", "BEI16"]
         case .flac: args = ["-f", "flac", "-d", "flac"]
@@ -97,6 +100,7 @@ public enum Media {
         default: throw MetatronError.unsupported(format.label)
         }
         try await run("/usr/bin/afconvert", args + [url.path, output.path])
+        try await MediaValidation.verify(output, expected: expected)
     }
 
     static func run(_ tool: String, _ arguments: [String]) async throws {

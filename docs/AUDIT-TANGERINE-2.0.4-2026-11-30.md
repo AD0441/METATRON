@@ -98,7 +98,7 @@ No es necesario añadir otra rueda, Markdown, carpetas favoritas o una bandeja b
 
 ## Seguimiento de implementación
 
-El 1 de diciembre comenzó el primer bloque A1/A3; sus correcciones y pruebas se documentan por separado en [el informe de fiabilidad](acceptance/AUDIT-A1-A3-2026-12-01/README.md). El segundo bloque A2 continúa con [Excel fiable](acceptance/AUDIT-A2-2026-12-01/README.md). Los hallazgos anteriores describen la base auditada, no una afirmación de que los fallos continúen en la rama corregida.
+El 1 de diciembre comenzó el primer bloque A1/A3; sus correcciones y pruebas se documentan por separado en [el informe de fiabilidad](acceptance/AUDIT-A1-A3-2026-12-01/README.md). El segundo bloque A2 continúa con [Excel fiable](acceptance/AUDIT-A2-2026-12-01/README.md). El tercer bloque A4/A5 está en [garantías y respuesta contextual](acceptance/AUDIT-A4-A5-2026-12-01/README.md). Los hallazgos anteriores describen la base auditada, no una afirmación de que los fallos continúen en la rama corregida.
 
 ## Orden de trabajo recomendado
 
