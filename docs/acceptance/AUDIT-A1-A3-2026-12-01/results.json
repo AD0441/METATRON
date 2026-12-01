@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-01",
+  "timezone": "America/Santiago",
+  "base_commit": "d0ba9ca83fe77b54097f097ddd9e249405eee9f5",
+  "branch": "codex/audit-reliability",
+  "toolchain": "Apple Swift 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+  "source_parity": {
+    "result": "passed",
+    "file_count": 115,
+    "sha256": "6229a268244ed69024d12bcd1fda6a734bcf94298223d8200f804f0800bc60b6"
+  },
+  "debug_full": {
+    "xctest": 50,
+    "swift_testing": 97,
+    "total_test_functions": 147,
+    "failures": 0,
+    "skips": 0
+  },
+  "release_directed": {
+    "test_functions": 14,
+    "suites": 4,
+    "failures": 0
+  },
+  "before_fix": {
+    "metadata_and_shelf": {
+      "test_functions": 7,
+      "issues": 47,
+      "notes": "Base plus panel-construction seam, before lifecycle/metadata changes; includes the size-cache failure."
+    },
+    "watcher_stamp": {
+      "test_functions": 2,
+      "issues": 6,
+      "notes": "Extracted identical sampler before invalidating URL cache: stale size/date and cached file type after symlink replacement."
+    },
+    "xmp_geometry_in_intermediate_candidate": "The first XMP-preserving candidate retained stale TIFF dimension aliases in PNG before explicit normalization; ImageIO omits those aliases for JPEG."
+  },
+  "release_cli": {
+    "result": "passed",
+    "input_unchanged": true,
+    "inspection": [
+      {
+        "comment": "METATRON_AUDIT_KEEP",
+        "file": "metadata.jpg",
+        "height": 128,
+        "width": 256
+      },
+      {
+        "comment": "METATRON_AUDIT_KEEP",
+        "file": "metadata-audit.jpg",
+        "height": 128,
+        "width": 256
+      }
+    ],
+    "executable_sha256": "920415cbab2993ff26ad8bbf54ba216d9a405af31e865bdfe4920226a5f1b3db"
+  },
+  "visual_ui_check": false,
+  "new_ram_profile": false,
+  "distribution": "Development branch only. Installed and published version remains 2.3.1 build 10."
+}

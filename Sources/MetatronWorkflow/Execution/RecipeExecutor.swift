@@ -58,11 +58,14 @@ public enum RecipeExecutor {
                     let image = loaded.image
                     let resized = try MetalImages.resize(image, longestEdge: Int(step.number))
                     let out = OutputPlanner.unique(folder.appendingPathComponent(url.deletingPathExtension().lastPathComponent + ".png"))
-                    try Images.write(resized, to: out, format: .png, quality: 1, properties: options.keepMetadata ? loaded.properties : nil)
+                    let tags = options.keepMetadata ? try metadata(sourceMetadata(url), matching: resized) : nil
+                    try Images.write(resized, to: out, format: .png, quality: 1,
+                                     properties: options.keepMetadata ? properties(loaded.properties, matching: resized) : nil,
+                                     metadata: tags)
                     return out
                 }
             } else if step.action == "targetSize" {
-                current = try current.map { try fitSize($0, kilobytes: step.number, directory: folder) }
+                current = try current.map { try fitSize($0, kilobytes: step.number, directory: folder, preserveMetadata: options.keepMetadata) }
             } else if step.action == "research" {
                 current = try current.map { try PDFWorkbench.research($0, into: folder.appendingPathComponent($0.deletingPathExtension().lastPathComponent, isDirectory: true)) }
                 warnings.append("La estructura se organiza por páginas; tablas y fórmulas necesitan revisión.")
@@ -141,21 +144,64 @@ public enum RecipeExecutor {
             throw error
         }
     }
-    private static func fitSize(_ source: URL, kilobytes: Double, directory: URL) throws -> URL {
+    private static func fitSize(_ source: URL, kilobytes: Double, directory: URL, preserveMetadata: Bool) throws -> URL {
         guard kilobytes.isFinite, kilobytes >= 1, kilobytes <= 1_000_000 else { throw WorkflowError.invalid("El límite de tamaño no es válido.") }
         let target = directory.appendingPathComponent(source.deletingPathExtension().lastPathComponent + ".jpg")
-        let original = try Images.load(source).image
-        var image = original
+        let loaded = try Images.load(source)
+        var image = loaded.image
+        let originalMetadata = preserveMetadata ? sourceMetadata(source) : nil
         let limit = Int64(kilobytes * 1000)
         for _ in 0..<5 {
+            let tags = preserveMetadata ? try metadata(originalMetadata, matching: image) : nil
+            let props = preserveMetadata ? properties(loaded.properties, matching: image) : nil
             for quality in [0.9, 0.75, 0.6, 0.45, 0.3] {
                 try Task.checkCancellation()
-                try Images.write(image, to: target, format: .jpg, quality: quality)
+                try Images.write(image, to: target, format: .jpg, quality: quality, properties: props, metadata: tags)
                 if FileIntegrity.bytes(target) <= limit { return target }
             }
             image = try MetalImages.resize(image, longestEdge: max(64, Int(Double(max(image.width, image.height)) * 0.75)))
         }
-        throw WorkflowError.invalid("No se alcanzó el límite. Aumenta los KB o reduce las dimensiones.")
+        let message = preserveMetadata
+            ? "No se alcanzó el límite conservando los metadatos. Aumenta los KB, reduce las dimensiones o desactiva «Conservar metadatos»."
+            : "No se alcanzó el límite. Aumenta los KB o reduce las dimensiones."
+        throw WorkflowError.invalid(message)
+    }
+
+    /// Images.load applies EXIF rotation. Only geometry changes; descriptive EXIF/GPS/XMP tags remain.
+    private static func properties(_ original: [CFString: Any], matching image: CGImage) -> [CFString: Any] {
+        var result = original
+        result[kCGImagePropertyPixelWidth] = image.width
+        result[kCGImagePropertyPixelHeight] = image.height
+        if var exif = result[kCGImagePropertyExifDictionary] as? [CFString: Any] {
+            exif[kCGImagePropertyExifPixelXDimension] = image.width
+            exif[kCGImagePropertyExifPixelYDimension] = image.height
+            result[kCGImagePropertyExifDictionary] = exif
+        }
+        return result
+    }
+
+    private static func sourceMetadata(_ url: URL) -> CGImageMetadata? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        return CGImageSourceCopyMetadataAtIndex(source, 0, nil)
+    }
+
+    private static func metadata(_ original: CGImageMetadata?, matching image: CGImage) throws -> CGImageMetadata? {
+        guard let original else { return nil }
+        guard let result = CGImageMetadataCreateMutableCopy(original),
+              CGImageMetadataSetValueMatchingImageProperty(result, kCGImagePropertyTIFFDictionary, kCGImagePropertyTIFFOrientation, 1 as CFNumber),
+              CGImageMetadataSetValueMatchingImageProperty(result, kCGImagePropertyExifDictionary, kCGImagePropertyExifPixelXDimension, image.width as CFNumber),
+              CGImageMetadataSetValueMatchingImageProperty(result, kCGImagePropertyExifDictionary, kCGImagePropertyExifPixelYDimension, image.height as CFNumber) else {
+            throw WorkflowError.invalid("No se pudieron actualizar los metadatos de la imagen.")
+        }
+        // Some XMP packets also carry TIFF dimensions independently of EXIF.
+        for (path, value) in [("tiff:ImageWidth", image.width), ("tiff:ImageLength", image.height)] {
+            if CGImageMetadataCopyTagWithPath(result, nil, path as CFString) != nil {
+                guard CGImageMetadataSetValueWithPath(result, nil, path as CFString, value as CFNumber) else {
+                    throw WorkflowError.invalid("No se pudieron actualizar las dimensiones XMP de la imagen.")
+                }
+            }
+        }
+        return result
     }
     @concurrent public static func undo(_ files: [PublishedFile], directory: URL) async throws {
         let fm = FileManager.default

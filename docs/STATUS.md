@@ -4,6 +4,10 @@
 
 La línea base anterior se conserva en [STATUS-2026-11-06.md](STATUS-2026-11-06.md) y REQUIREMENTS_REVIEW-2026-11-06.csv. Los informes M1/M2 y las notas de M3 conservan la fecha y alcance de su ejecución; sus referencias a PR abiertos o builds instaladas no describen el estado actual.
 
+## Trabajo posterior en desarrollo
+
+El primer bloque A1/A3 de la auditoría añade correcciones de metadatos, peso y muestreo de carpetas actualizados, y liberación de bandejas en la rama `codex/audit-reliability`. Ver [pruebas, alcance y siguientes bloques](acceptance/AUDIT-A1-A3-2026-12-01/README.md). Esta evidencia no cambia la identidad ni las cantidades de requisitos de la entrega 2.3.1 documentada abajo.
+
 ## Estado de la entrega
 
 - #1 se integró antes de #2 el 9 de noviembre; main tuvo CI correcto. El cierre posterior se reúne en [PR #3](https://github.com/AD0441/METATRON/pull/3).

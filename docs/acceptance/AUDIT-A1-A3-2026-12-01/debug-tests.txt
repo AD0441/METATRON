@@ -1,0 +1,205 @@
+Build complete! (4.45s)
+	 Executed 50 tests, with 0 failures (0 unexpected) in 12.452 (12.459) seconds
+	 Executed 50 tests, with 0 failures (0 unexpected) in 12.452 (12.464) seconds
+↳ Testing Library Version: 2403
+◇ Suite FloatingShelfTests started.
+◇ Suite TranscriptWorkflowTests started.
+◇ Suite ToolInvocationTests started.
+◇ Suite MetatronGeometryTests started.
+◇ Suite RecipeMetadataTests started.
+◇ Suite FolderWatcherTests started.
+◇ Suite ContextCompatibilityTests started.
+◇ Suite RecipeExecutionTests started.
+◇ Suite WorkspaceStabilityTests started.
+◇ Suite AppleSpeechTests started.
+◇ Suite ImageMarkupTests started.
+◇ Suite MoveTransactionTests started.
+◇ Suite RetentionTests started.
+◇ Suite BoundedPDFTests started.
+◇ Suite PDFWorkbenchTests started.
+◇ Suite InstanceLeaseTests started.
+◇ Suite MarkdownTests started.
+◇ Suite SimulationTests started.
+◇ Suite RecipeCompatibilityTests started.
+◇ Suite DocumentProcessingTests started.
+◇ Suite AdditionalIntegrityTests started.
+◇ Suite DocumentLayoutTests started.
+◇ Suite OrbitGeometryTests started.
+◇ Suite FileIntegrityTests started.
+◇ Suite OutputPreferenceTests started.
+◇ Suite ConversionStabilityTests started.
+◇ Test case passing 1 argument timeout → true to stopsTheProcessAndItsHelperEvenWhenTheyIgnoreTERM(timeout:) started.
+◇ Test case passing 1 argument timeout → false to stopsTheProcessAndItsHelperEvenWhenTheyIgnoreTERM(timeout:) started.
+◇ Test case passing 1 argument ext → "txt" to ringAndAllAlternativeMenusHideAudioRecipesForDocuments(_:) started.
+◇ Test case passing 1 argument ext → "xlsx" to ringAndAllAlternativeMenusHideAudioRecipesForDocuments(_:) started.
+◇ Test case passing 1 argument ext → "csv" to ringAndAllAlternativeMenusHideAudioRecipesForDocuments(_:) started.
+◇ Test case passing 1 argument days → 7 to retentionPreservesActiveAndRecent(days:) started.
+◇ Test case passing 1 argument days → 14 to retentionPreservesActiveAndRecent(days:) started.
+◇ Test case passing 1 argument days → 30 to retentionPreservesActiveAndRecent(days:) started.
+◇ Test case passing 2 arguments preserve → true, operation → "targetSize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → true, operation → "resize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → true, operation → "resizeThenLimit" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → false, operation → "targetSize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → false, operation → "resize" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 2 arguments preserve → false, operation → "resizeThenLimit" to imageRecipesHonorMetadataPreference(preserve:operation:) started.
+◇ Test case passing 1 argument suffix → "../escape" to "unsafe names are rejected" started.
+◇ Test case passing 1 argument suffix → "folder/name" to "unsafe names are rejected" started.
+◇ Test case passing 1 argument suffix → "bad:name" to "unsafe names are rejected" started.
+◇ Test case passing 1 argument suffix → "◇ Test case passing 1 argument action → "resize" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument action → "targetSize" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument action → "pdfTables" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument action → "tool.transcribeAudio" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument action → "trimVideo" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument action → "tool.removeBackground" to spreadsheetRejectsUnrelatedTools(_:) started.
+◇ Test case passing 1 argument ext → "txt" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "md" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "xlsx" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "csv" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "pdf" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "jpg" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument ext → "zip" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument count → 1 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument ext → "mp4" to audioPresetsNeverAppearForOtherTypes(_:) started.
+◇ Test case passing 1 argument count → 2 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 3 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 4 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 5 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 6 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 7 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 8 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 9 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 10 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 11 to bubblesSurroundFileWithSeparateTargets(count:) started.
+◇ Test case passing 1 argument count → 12 to bubblesSurroundFileWithSeparateTargets(count:) started.
+✔ Test thirteenDistinctCentersAndSeventyEightConnections() passed after 0.188 seconds.
+✔ Test everyActionHasASeparateReachableCircle() passed after 0.188 seconds.
+✔ Test stabilitySamplesRejectASymlinkReplacingACachedFile() passed after 0.188 seconds.
+◇ Test case passing 2 arguments mode → "same", receipt → true to destinationAndReceiptAreRespected(mode:receipt:) started.
+◇ Test case passing 2 arguments mode → "same", receipt → false to destinationAndReceiptAreRespected(mode:receipt:) started.
+✔ Test stabilitySamplesReflectChangesAtTheSameURL() passed after 0.234 seconds.
+◇ Test case passing 2 arguments mode → "subfolder", receipt → true to destinationAndReceiptAreRespected(mode:receipt:) started.
+◇ Test case passing 2 arguments mode → "subfolder", receipt → false to destinationAndReceiptAreRespected(mode:receipt:) started.
+◇ Test case passing 2 arguments mode → "fixed", receipt → true to destinationAndReceiptAreRespected(mode:receipt:) started.
+◇ Test case passing 2 arguments mode → "fixed", receipt → false to destinationAndReceiptAreRespected(mode:receipt:) started.
+✔ Test audioCatalogOffersTranscriptionOnlyWhenTheDeviceSupportsIt() passed after 0.270 seconds.
+✔ Test unavailableFolderReportsStartupFailure() passed after 0.270 seconds.
+✔ Test textAndMarkdownExportPreserveTranscriptAndEscapeTheTitle() passed after 0.274 seconds.
+◇ Test case passing 1 argument receipt → true to cancellationPreservesTheSourceWithoutPartialFiles(receipt:) started.
+◇ Test case passing 1 argument receipt → false to cancellationPreservesTheSourceWithoutPartialFiles(receipt:) started.
+✔ Test audioRecipeSimulationRespectsDeviceSupportAndPredictsTextWhenAvailable() passed after 0.285 seconds.
+✔ Test "unsupported steps never publish results" passed after 0.293 seconds.
+✔ Test oldRecipeOptionsDecodeWithoutASpeechLocale() passed after 0.293 seconds.
+✔ Test "undo refuses changed output without moving any other result" passed after 0.293 seconds.
+✔ Test "undo archives generated files and keeps the source" passed after 0.293 seconds.
+✔ Test retentionPreservesActiveAndRecent(days:) with 3 test cases passed after 0.293 seconds.
+✔ Test "raster redaction is baked into pixels and preserves the source" passed after 0.293 seconds.
+✔ Test "conversion validates output and preserves original" passed after 0.294 seconds.
+✔ Test explicitStrippingIsNotReversedByTargetSize() passed after 0.293 seconds.
+✔ Test "recipe JSON preserves step order and options" passed after 0.293 seconds.
+✔ Test "repeated conversions never overwrite a prior output" passed after 0.294 seconds.
+✔ Test missingAudioHasAClearFailureBeforeModelPreparation() passed after 0.294 seconds.
+✔ Test "move and undo preserve content and resolve collisions" passed after 0.294 seconds.
+✔ Test imageRecipesHonorMetadataPreference(preserve:operation:) with 6 test cases passed after 0.294 seconds.
+✔ Test "multi step recipe resizes and meets the byte limit" passed after 0.294 seconds.
+✔ Test impossibleBudgetDoesNotSilentlyDiscardMetadataOrPublish() passed after 0.294 seconds.
+✔ Test unavailablePathIsNotReportedAsAnotherInstance() passed after 0.294 seconds.
+✔ Test markdownEscapesTableSeparatorsAndPadsCells() passed after 0.294 seconds.
+✔ Test markdownIsOfferedForDocumentsImagesAndTables() passed after 0.294 seconds.
+✔ Test anInvalidChainIsRejectedBeforeTemporaryWorkOrPublication() passed after 0.294 seconds.
+✔ Test validatesOutputsBetweenStepsInsteadOfOnlyCheckingTheInput() passed after 0.294 seconds.
+✔ Test "unsafe names are rejected" with 4 test cases passed after 0.294 seconds.
+✔ Test "simulation does not create output folders or modify inputs" passed after 0.294 seconds.
+✔ Test directEngineRejectsAnIncompatibleOperationBeforeWriting() passed after 0.295 seconds.
+✔ Test "batch planning reserves duplicate names" passed after 0.295 seconds.
+✔ Test reencodingTheSameImageFormatIsAllowedInsideARecipe() passed after 0.295 seconds.
+✔ Test batchConversionIsAnIntersectionIndependentOfInputOrder() passed after 0.295 seconds.
+✔ Test nativeDocumentProcessingDoesNotAcceptAudioOrAnOfficeBinary() passed after 0.295 seconds.
+✔ Test onlyOneLeaseCanOwnTheInstanceLock() passed after 0.295 seconds.
+✔ Test destinationRoundTrip() passed after 0.295 seconds.
+✔ Test missingEnginesPreventRecipesFromBeingOffered() passed after 0.295 seconds.
+✔ Test declaredInputKindsSurviveRecipeExportAndOldJSONStillDecodes() passed after 0.295 seconds.
+✔ Test spreadsheetRejectsUnrelatedTools(_:) with 6 test cases passed after 0.295 seconds.
+✔ Test "invalid page order fails rather than dropping pages silently" passed after 0.296 seconds.
+✔ Test longImageUsesBudgetAndPreservesPageOrder() passed after 0.296 seconds.
+✔ Test pdfExportsPagesAndPreservesSource() passed after 0.295 seconds.
+✔ Test batchValidationChecksEveryFileAndOfficeSubtype() passed after 0.295 seconds.
+✔ Test mixedImageAndPDFKeepOnlySharedToolsAndPDFMerge() passed after 0.295 seconds.
+✔ Test customDocumentEnginePathsParticipateInCompatibility() passed after 0.295 seconds.
+✔ Test settingsKeepTheUnionOfFamilyCapabilities() passed after 0.295 seconds.
+✔ Test cubeHitsCirclesAndLeavesGapsTransparent() passed after 0.296 seconds.
+✔ Test embeddedRasterIsExportedSeparatelyFromPagePreviews() passed after 0.296 seconds.
+✔ Test editorOffersOnlyStepsThatAcceptThePreviousResult() passed after 0.296 seconds.
+✔ Test audioPresetsNeverAppearForOtherTypes(_:) with 8 test cases passed after 0.296 seconds.
+✔ Test aFolderOutputCannotBeTranscribedButCanBeZipped() passed after 0.302 seconds.
+✔ Test preflightReadsDimensionsAndPredictsResizeWithoutWritingOutputs() passed after 0.302 seconds.
+✔ Test bubblesSurroundFileWithSeparateTargets(count:) with 12 test cases passed after 0.302 seconds.
+✔ Test "password protection is validated without persisting the password" passed after 0.303 seconds.
+✔ Test missingExecutableDoesNotLeaveAContinuationOrTimer() passed after 0.303 seconds.
+✔ Test nativeAnalysisExportsMarkdownAndProvenance() passed after 0.303 seconds.
+✔ Test destinationAndReceiptAreRespected(mode:receipt:) with 6 test cases passed after 0.298 seconds.
+✔ Test mixedInputsBecomeOneVerifiedPDFWithoutChangingOriginals() passed after 0.303 seconds.
+✔ Test byteCountReflectsRewritesOfTheSameURL() passed after 0.298 seconds.
+✔ Test legacyRecipesKeepTheirOutputContract() passed after 0.290 seconds.
+✔ Test invalidSubfolderCannotEscapeTheInputDirectory() passed after 0.292 seconds.
+✔ Test capturesOutputEnvironmentAndWorkingDirectory() passed after 0.305 seconds.
+✔ Test reportsTheLastErrorLines() passed after 0.305 seconds.
+✔ Test disablingReceiptsPreservesJSONResults() passed after 0.237 seconds.
+✔ Test explicitRecipeDirectoryOverridesTheDefault() passed after 0.215 seconds.
+✔ Test corruptedImageCannotPublishOrModifyItsSource() passed after 0.161 seconds.
+✔ Suite MetatronGeometryTests passed after 0.343 seconds.
+✔ Test cancelledTranscriptionDoesNotOpenOrPrepareAnAudioFile() passed after 0.343 seconds.
+✔ Suite TranscriptWorkflowTests passed after 0.351 seconds.
+✔ Suite RecipeExecutionTests passed after 0.351 seconds.
+✔ Suite RetentionTests passed after 0.351 seconds.
+✔ Suite ImageMarkupTests passed after 0.351 seconds.
+✔ Suite MoveTransactionTests passed after 0.351 seconds.
+✔ Test cancellationAfterTargetSizePublishesNothing() passed after 0.351 seconds.
+✔ Suite InstanceLeaseTests passed after 0.351 seconds.
+✔ Suite MarkdownTests passed after 0.351 seconds.
+✔ Suite RecipeCompatibilityTests passed after 0.352 seconds.
+✔ Suite SimulationTests passed after 0.352 seconds.
+✔ Test "redacted PDF has no recoverable text layer and original remains intact" passed after 0.351 seconds.
+✔ Suite BoundedPDFTests passed after 0.352 seconds.
+✔ Suite OrbitGeometryTests passed after 0.352 seconds.
+✔ Suite FileIntegrityTests passed after 0.353 seconds.
+✔ Suite AppleSpeechTests passed after 0.354 seconds.
+✔ Test cancellationBeforeLaunchHasNoSideEffects() passed after 0.354 seconds.
+✔ Test cancellationPreservesTheSourceWithowarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.
+✔ Suite OutputPreferenceTests passed after 0.355 seconds.
+✔ Test cancellationAtPublicationLeavesNoPartialOutputOrReceipt() passed after 0.175 seconds.
+✔ Test invalidDestinationLeavesNoStagingDirectoryOrAlteredFiles() passed after 0.179 seconds.
+✔ Test reusedJobIdentifierDoesNotReplaceAnExistingReceipt() passed after 0.190 seconds.
+✔ Suite ConversionStabilityTests passed after 0.366 seconds.
+✔ Test "redaction paints the selected text region black" passed after 0.375 seconds.
+✔ Suite AdditionalIntegrityTests passed after 0.376 seconds.
+✔ Test dimensionReductionUpdatesRetainedMetadata() passed after 0.388 seconds.
+✔ Suite RecipeMetadataTests passed after 0.389 seconds.
+✔ Test burstProducesOneEventPerFile() passed after 0.419 seconds.
+✔ Test optionalAdapterRunsOnlyTheExplicitExecutable() passed after 0.426 seconds.
+✔ Suite DocumentProcessingTests passed after 0.427 seconds.
+✔ Test drainsLargeSimultaneousStreamsWithoutHanging() passed after 0.523 seconds.
+✔ Test "PDF comparison detects a changed page and identical pages" passed after 0.561 seconds.
+✔ Suite PDFWorkbenchTests passed after 0.562 seconds.
+✔ Test restartPreservesRecipesAndMarksInterruptedJobs() passed after 0.689 seconds.
+✔ Test recipesUseOutputPreferencesAndKeepTheirExplicitOverrides() passed after 0.690 seconds.
+✔ Test closingOneShelfDoesNotReleaseAnotherOpenShelf() passed after 0.690 seconds.
+✔ Test workbenchSelectsACompatibleRecipeWithoutChangingTheLibrarySelection() passed after 0.689 seconds.
+✔ Test closedShelvesReleaseTheirPanelsAndContent() passed after 0.690 seconds.
+✔ Suite FloatingShelfTests passed after 0.690 seconds.
+✔ Test reportsStableArrivalsOnceAndIgnoresExistingOrTemporaryFiles() passed after 0.690 seconds.
+✔ Test rejectingABatchCompletesEveryCallbackWithoutQueueingWork() passed after 0.691 seconds.
+✔ Test ringAndAllAlternativeMenusHideAudioRecipesForDocuments(_:) with 3 test cases passed after 0.693 seconds.
+✔ Suite ContextCompatibilityTests passed after 0.694 seconds.
+✔ Test unreadableSnapshotIsBackedUpBeforeAnySave() passed after 0.693 seconds.
+✔ Test shutdownCancelsActiveAndPendingWorkAndDrainsCallbacks() passed after 0.702 seconds.
+✔ Test cancellingCurrentJobContinuesTheIndependentQueue() passed after 0.712 seconds.
+✔ Test cancellingAnIntentOnlyCancelsItsOwnBatch() passed after 0.717 seconds.
+✔ Test failedImagePersistsTheTranslatedMessageAndTheNextImageCompletes() passed after 0.723 seconds.
+✔ Suite WorkspaceStabilityTests passed after 0.724 seconds.
+✔ Test stoppingInvalidatesChecksAndRestartDoesNotReplayPausedArrivals() passed after 0.744 seconds.
+✔ Suite FolderWatcherTests passed after 0.745 seconds.
+✔ Test wordPDFPreservesHeaderFooterTableAndPageDimensions() passed after 1.131 seconds.
+✔ Suite DocumentLayoutTests passed after 1.132 seconds.
+✔ Test stopsTheProcessAndItsHelperEvenWhenTheyIgnoreTERM(timeout:) with 2 test cases passed after 1.884 seconds.
+✔ Suite ToolInvocationTests passed after 1.884 seconds.
+✔ Test run with 97 tests in 26 suites passed after 1.885 seconds.

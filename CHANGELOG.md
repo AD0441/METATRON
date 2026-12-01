@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## En desarrollo · fiabilidad posterior a 2.3.1
+
+- «Limitar tamaño» respeta la conservación de metadatos. Redimensionar y limitar mantienen los campos EXIF/GPS/XMP compatibles, normalizando orientación y dimensiones. Un límite que no se alcanza conservándolos falla sin publicar, con una explicación.
+- El peso se consulta después de cada recodificación sin reutilizar el tamaño anterior de la caché de URL. Las muestras de carpetas también actualizan tipo, tamaño y fecha para reconocer cambios reales y rechazar sustituciones por enlaces simbólicos.
+- Las bandejas flotantes cerradas liberan su panel y contenido, conservando las bandejas abiertas.
+- Pruebas y alcance del primer bloque de la auditoría en [el informe](docs/acceptance/AUDIT-A1-A3-2026-12-01/README.md).
+
 ## 2.3.1 · 25 de noviembre de 2026
 
 - Build 10. PDF de documentos Office mediante la vista previa local de macOS: conserva el logo, los colores y el tamaño de página del formulario reproducido. Prueba sintética multipágina con tablas, encabezado y pie. La sustitución de fuentes y la paginación requieren revisión.

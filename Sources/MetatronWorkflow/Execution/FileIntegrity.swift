@@ -29,7 +29,9 @@ public enum FileIntegrity {
         if (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true {
             return ((try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)) ?? []).reduce(0) { $0 + bytes($1) }
         }
-        return Int64((try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+        // A reused URL can cache the size of a previous encoding at this path.
+        let attributes = try? FileManager.default.attributesOfItem(atPath: url.path)
+        return (attributes?[.size] as? NSNumber)?.int64Value ?? 0
     }
     public static func validate(_ url: URL, password: String? = nil) throws {
         guard FileManager.default.fileExists(atPath: url.path), bytes(url) > 0 else { throw WorkflowError.emptyResult }

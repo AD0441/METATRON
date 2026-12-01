@@ -60,7 +60,7 @@ public enum Images {
         return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 
-    public static func write(_ image: CGImage, to url: URL, format: OutputFormat, quality: Double, properties: [CFString: Any]? = nil) throws {
+    public static func write(_ image: CGImage, to url: URL, format: OutputFormat, quality: Double, properties: [CFString: Any]? = nil, metadata: CGImageMetadata? = nil) throws {
         if format == .pdf {
             try writePDF([image], to: url)
             return
@@ -77,7 +77,11 @@ public enum Images {
         }
         var props = properties ?? [:]
         props[kCGImageDestinationLossyCompressionQuality] = quality
-        CGImageDestinationAddImage(dest, image, props as CFDictionary)
+        if let metadata {
+            CGImageDestinationAddImageAndMetadata(dest, image, metadata, props as CFDictionary)
+        } else {
+            CGImageDestinationAddImage(dest, image, props as CFDictionary)
+        }
         guard CGImageDestinationFinalize(dest) else { throw MetatronError.writeFailed(url) }
     }
 
