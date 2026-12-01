@@ -1,5 +1,7 @@
 # Primer bloque de fiabilidad · A1 y A3
 
+> Corte histórico de este bloque: las referencias a 2.3.1 instalada corresponden al momento de sus pruebas. Los tres bloques se integran en [2.3.2 build 12](../../RELEASE-2.3.2.md); la comprobación final está en [A4/A5](../AUDIT-A4-A5-2026-12-01/README.md).
+
 **Fecha:** 1 de diciembre de 2026. **Base:** `d0ba9ca83fe77b54097f097ddd9e249405eee9f5` (2.3.1 build 10). **Rama:** `codex/audit-reliability`.
 
 Aplicación del primer bloque de la [auditoría](../../AUDIT-TANGERINE-2.0.4-2026-11-30.md): calidad de imágenes y ciclo de vida de las bandejas. Los cambios son propios de METATRON; no incorporan código distribuido de Tangerine ni nuevas dependencias.

@@ -14,6 +14,7 @@ Tres bloques: [metadatos y bandejas](acceptance/AUDIT-A1-A3-2026-12-01/README.md
 - Destino global, JSON opcional, Office a PDF y tratamiento visual del Cubo están implementados en 2.3.1. Los nuevos requisitos ORG-07 e INT-07 se incluyen aquí.
 - La confirmación manual del usuario cubre conversión, cambio de categoría y Escape en los seis accesos. Los 49 renders propios cubren apariencia; no sustituyen VoiceOver ni otras pantallas.
 - La firma sigue siendo local ad hoc. Firma Apple, notarización y ejecución de Atajos continúan aplazadas por decisión del usuario.
+- Los tres bloques 2.3.2 se revisan en [PR #4](https://github.com/AD0441/METATRON/pull/4), con su CI y paquete comprobados por separado.
 - La matriz distingue implementación, pruebas parciales y ampliaciones. «Implementado» acredita capacidad y evidencia acotada; no es certificación universal ni porcentaje de producto terminado.
 
 ## Resumen

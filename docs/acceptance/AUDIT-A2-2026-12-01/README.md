@@ -1,5 +1,7 @@
 # Excel fiable · segundo bloque A2
 
+> Corte histórico de este bloque: las referencias a 2.3.1 instalada corresponden al momento de sus pruebas. Los tres bloques se integran en [2.3.2 build 12](../../RELEASE-2.3.2.md); la comprobación final está en [A4/A5](../AUDIT-A4-A5-2026-12-01/README.md).
+
 **Fecha:** 1 de diciembre de 2026. **Base:** `7e7e710` (primer bloque A1/A3). **Rama:** `codex/audit-reliability`. Desarrollo posterior a la entrega 2.3.1 build 10.
 
 ## Resultado

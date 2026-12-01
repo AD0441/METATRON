@@ -26,7 +26,7 @@ Los tests son de lógica/coordinación y no automatizan vistas SwiftUI. La compr
 - Release: 13 funciones dirigidas a medios, datos y coordinación; parámetros adicionales para frecuencias, errores y estructura.
 - ZIP: firma estricta, arquitectura, recursos, App Intents, Excel por hojas, audio 16 kHz → M4A → WAV, hashes, carpetas vigiladas e interrupción.
 
-Resultados y huellas completos en [results.json](results.json). La app instalada coincide en hash con el ZIP verificado. Se conservó la copia privada de recuperación de 2.3.1 build 10.
+Resultados y huellas completos en [results.json](results.json); resúmenes de [debug](debug-tests.txt) y [release](release-tests.txt). La app instalada coincide en hash con el ZIP verificado. Se conservó la copia privada de recuperación de 2.3.1 build 10.
 
 ## Aperturas de la copia instalada
 
