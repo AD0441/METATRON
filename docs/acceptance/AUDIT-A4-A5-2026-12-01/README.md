@@ -47,3 +47,11 @@ Las 12 recetas y la biblioteca se conservaron. El perfil tenía retención de **
 La comprobación de medios acredita propiedades, presencia de pistas y una muestra inicial, no la decodificación completa ni la conservación de cada pista alternativa. La comparación geométrica admite 2 px; al comprimir exige dimensiones no mayores y diferencia de proporción ≤0,03. La duración admite un error máximo de `max(0.1, min(0.5, duración * 0.02))` segundos. JSON/PLIST se vuelven a analizar; la comprobación de tablas es básica, no un validador universal de dialectos.
 
 Los límites de firma, Atajos, compatibilidad y fidelidad se mantienen en [las notas 2.3.2](../../RELEASE-2.3.2.md). La revisión está dirigida a los cambios y dudas abiertas; no se repite como nuevo el ensayo de treinta minutos de la versión anterior.
+
+## Incidencia de CI y entorno
+
+El primer trabajo remoto (`46745389068`, macOS 26 ARM, Swift 6.3.3) compiló y completó los 50 XCTest; Swift Testing inició casos sin registrar finalizaciones y agotó 30 min. Un trabajo duplicado no obtuvo runner. Se conserva esta incidencia; no es un resultado correcto de la suite remota. El diagnóstico ARM posterior se identifica como `46765080421`.
+
+La CI ahora aísla primero `FloatingShelfTests`, ejecuta toda la suite sin paralelismo y captura procesos/stacks tras 90 s sin salida, conservando los diagnósticos aunque falle. No omite casos ni convierte errores en éxito. Los pushes de ramas con PR ya no duplican el trabajo. El runner habitual pasa a `macos-26-intel`, manteniendo la validación arm64 del paquete en el M1 local, por la falta de capacidad observada en ARM alojado.
+
+Se encontró además una selección local incoherente de herramientas: el compilador era Xcode pero SwiftPM usó el SDK de CLT, sin el plugin de macros SwiftUI. Los scripts fijan ahora `SDKROOT` desde el mismo `xcrun`. Con el SDK correcto, la suite local secuencial completó 50 XCTest + 145 Swift Testing sin fallos; el límite de inactividad se probó con un proceso que termina y otro que se detiene, incluida una salida grande. Estas correcciones son de infraestructura; los binarios instalados siguen siendo los del ZIP ya verificado, compilado con el SDK de Xcode.

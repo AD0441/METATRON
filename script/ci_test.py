@@ -38,8 +38,9 @@ def main():
                 log.write(chunk); log.flush()
                 sys.stdout.buffer.write(chunk); sys.stdout.buffer.flush()
                 last_output = time.monotonic()
-                tail = (tail + chunk)[-4096:]
-                testing |= b'Testing Library Version' in tail
+                combined = tail + chunk
+                testing |= b'Testing Library Version' in combined
+                tail = combined[-4096:]
             limit = args.idle_seconds if testing else args.build_idle_seconds
             if process.poll() is None and time.monotonic() - last_output > limit:
                 print('CI test runner stalled without output; collecting native stacks', flush=True)

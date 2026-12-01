@@ -19,6 +19,10 @@ Esta entrega reúne los tres bloques de revisión sobre 2.3.1: [metadatos y recu
 
 195 funciones de prueba sin fallos; 13 funciones dirigidas también en release. En M1, una ráfaga de 31 aperturas con 50 PNG recibió las 31 solicitudes en 14 entregas, con última presentación a 1,848 s y p95 de preparación de 62,19 ms. Es un ensayo sintético y no mide píxeles visibles. Detalles, paquete y huellas en el informe A4/A5. La suite incluye regresiones de los tres bloques y verificación del ZIP real: firma, arm64, recursos, tres App Intents, Excel, audio de 16 kHz, comprobantes y carpeta vigilada con Ctrl+C.
 
+## Validación continua
+
+La CI ejecuta las pruebas y el empaquetado en macOS 26 Intel; la distribución pública sigue siendo arm64 y se verifica en el M1 local. Se fijó el SDK correspondiente a Xcode y se añadió captura de stacks tras 90 s sin salida de Swift Testing. El primer ensayo paralelo en el runner ARM virtual quedó detenido hasta el timeout; otro trabajo ARM no obtuvo runner. No se presenta esa ejecución como validada. Los ensayos locales paralelo y secuencial completaron las 195 funciones.
+
 ## Límites que se mantienen
 
 - Firma ad hoc, sin notarización Apple. Las acciones nativas de Atajos siguen condicionadas a una identidad/Team ID Apple; no se anuncia su ejecución como validada.
