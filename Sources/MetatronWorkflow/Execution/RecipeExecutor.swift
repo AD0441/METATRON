@@ -69,7 +69,7 @@ public enum RecipeExecutor {
             } else if step.action == "targetSize" {
                 current = try current.map { try fitSize($0, kilobytes: step.number, directory: folder, preserveMetadata: options.keepMetadata) }
             } else if step.action == "research" {
-                current = try current.map { try PDFWorkbench.research($0, into: folder.appendingPathComponent($0.deletingPathExtension().lastPathComponent, isDirectory: true)) }
+                current = try current.map { try PDFWorkbench.research($0, into: OutputPlanner.unique(folder.appendingPathComponent($0.deletingPathExtension().lastPathComponent, isDirectory: true))) }
                 warnings.append("La estructura se organiza por páginas; tablas y fórmulas necesitan revisión.")
             } else if step.action == "pdfTables" {
                 current = try current.map { try PDFWorkbench.tableRows($0, into: folder) }
@@ -120,7 +120,7 @@ public enum RecipeExecutor {
                 // moveItem refuses to replace a file created after planning. Re-plan on that race.
                 while true {
                     do { try fm.moveItem(at: output, to: target); break }
-                    catch where fm.fileExists(atPath: target.path) { target = FileIntegrity.unique(proposed, reserved: &reserved) }
+                    catch where OutputPlanner.entryExists(target) { target = FileIntegrity.unique(proposed, reserved: &reserved) }
                 }
                 published.append(PublishedFile(url: target, digest: hash, bytes: FileIntegrity.bytes(target)))
             }
@@ -138,7 +138,7 @@ public enum RecipeExecutor {
                 while true {
                     try Task.checkCancellation()
                     do { try fm.moveItem(at: stagedReceipt, to: receipt); break }
-                    catch where fm.fileExists(atPath: receipt.path) { receipt = FileIntegrity.unique(proposed, reserved: &reserved) }
+                    catch where OutputPlanner.entryExists(receipt) { receipt = FileIntegrity.unique(proposed, reserved: &reserved) }
                 }
                 published.append(PublishedFile(url: receipt, digest: receiptHash, bytes: receiptBytes))
             }
@@ -152,7 +152,7 @@ public enum RecipeExecutor {
     }
     private static func fitSize(_ source: URL, kilobytes: Double, directory: URL, preserveMetadata: Bool) throws -> URL {
         guard kilobytes.isFinite, kilobytes >= 1, kilobytes <= 1_000_000 else { throw WorkflowError.invalid("El límite de tamaño no es válido.") }
-        let target = directory.appendingPathComponent(source.deletingPathExtension().lastPathComponent + ".jpg")
+        let target = OutputPlanner.unique(directory.appendingPathComponent(source.deletingPathExtension().lastPathComponent + ".jpg"))
         let loaded = try Images.load(source)
         var image = loaded.image
         let originalMetadata = preserveMetadata ? sourceMetadata(source) : nil

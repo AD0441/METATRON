@@ -77,6 +77,7 @@ struct StatusStrip: View {
             else { Image(systemName: "checkmark.circle").foregroundStyle(.green) }
             Text(store.activity).lineLimit(1)
             Spacer()
+            if AppProfile.current.isIsolated { Text("Revisión aislada").foregroundStyle(.secondary) }
             Text("\(store.completed) completados").foregroundStyle(.secondary)
         }.font(.caption).padding(.horizontal, 22).padding(.vertical, 10).background(.bar)
     }

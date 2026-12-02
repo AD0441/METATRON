@@ -41,6 +41,7 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
     @ObservationIgnored private var batches: [UUID: UUID] = [:]
     @ObservationIgnored private var unreadableSnapshot = false
     let directory: URL
+    @ObservationIgnored lazy var moveHistory = FileMoveHistory(directory: directory)
     @ObservationIgnored private var queueTask: Task<Void, Never>?
     @ObservationIgnored private var transientParameters: [UUID: ToolParameters] = [:]
     @ObservationIgnored private var completions: [UUID: (Result<RecipeResult, Error>) -> Void] = [:]
@@ -60,7 +61,7 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         configured.conversionOptions = options
         if let step = recipe.steps.first(where: { $0.action == "documentAdvanced" }),
            let engine = DocumentEngineID(rawValue: step.text), engine != .native,
-           let path = UserDefaults.standard.string(forKey: "documentEngine." + engine.rawValue), !path.isEmpty {
+           let path = AppProfile.current.defaults.string(forKey: "documentEngine." + engine.rawValue), !path.isEmpty {
             configured.documentEnginePath = path
         }
         return configured
@@ -74,10 +75,7 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         try await RecipeExecutor.execute(inputs: job.inputs, recipe: job.recipe, id: job.id, parameters: parameters, progress: progress)
     }) {
         self.executeJob = executeJob
-        if let directory { self.directory = directory }
-        else if let index = CommandLine.arguments.firstIndex(of: "--data-dir"), CommandLine.arguments.count > index + 1 {
-            self.directory = URL(fileURLWithPath: CommandLine.arguments[index + 1], isDirectory: true)
-        } else { self.directory = URL.applicationSupportDirectory.appendingPathComponent("METATRON", isDirectory: true) }
+        self.directory = directory ?? AppProfile.current.directory
         do {
             try LegacyMigration.workspace(to: self.directory)
             try FileManager.default.createDirectory(at: self.directory, withIntermediateDirectories: true)
@@ -160,7 +158,7 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         for group in groups {
             var configured=recipe
             var options = configured.conversionOptions ?? ConversionOptions()
-            if options.speechLocale == nil { options.speechLocale = UserDefaults.standard.string(forKey: "speech.locale") ?? "es-CL" }
+            if options.speechLocale == nil { options.speechLocale = AppProfile.current.defaults.string(forKey: "speech.locale") ?? "es-CL" }
             configured.conversionOptions = options
             let job = WorkJob(inputs: group, recipe: configured)
             ids.append(job.id)
@@ -173,7 +171,7 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         persist(); startQueue()
         return ids
     }
-    func runRecipe(inputs:[URL],recipe:Recipe) async throws ->[PublishedFile] {
+    func runRecipe(inputs:[URL],recipe:Recipe, parameters: ToolParameters = .none, progress: ((Int, Int) -> Void)? = nil) async throws ->[PublishedFile] {
         guard !inputs.isEmpty,!recipe.steps.isEmpty else {throw WorkflowError.invalid("Añade archivos y pasos.")}
         guard !isShuttingDown else { throw CancellationError() }
         try Task.checkCancellation()
@@ -183,15 +181,17 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         let result = try await withTaskCancellationHandler {
             try Task.checkCancellation()
             return try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<[PublishedFile], Error>) in
-                var remaining = recipe.groupsInputs ? 1 : inputs.count
+                let total = recipe.groupsInputs ? 1 : inputs.count
+                var remaining = total
                 var outputs: [PublishedFile] = []
                 var failure: Error?
-                enqueue(inputs: inputs, recipe: recipe, batch: batch) { result in
+                enqueue(inputs: inputs, recipe: recipe, parameters: parameters, batch: batch) { result in
                     switch result {
                     case .success(let value): outputs.append(contentsOf: value.files)
                     case .failure(let error): if failure == nil { failure = error }
                     }
                     remaining -= 1
+                    progress?(total - remaining, total)
                     if remaining == 0 {
                         if let failure { continuation.resume(throwing: failure) }
                         else { continuation.resume(returning: outputs) }

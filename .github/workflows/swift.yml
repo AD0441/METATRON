@@ -24,6 +24,8 @@ jobs:
           name: METATRON-test-diagnostics-${{ runner.arch }}
           path: dist/ci-diagnostics
           if-no-files-found: warn
+      - name: Local release retention policy
+        run: python3 script/test_archive_release.py
       - name: Build and verify the distributed app and CLI
         run: ./script/build_and_run.sh --build-only
       - name: Preserve candidate package

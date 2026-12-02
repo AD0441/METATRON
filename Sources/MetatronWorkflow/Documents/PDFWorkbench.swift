@@ -108,7 +108,7 @@ public enum PDFWorkbench {
                 csv += "\(index + 1),\(row + 1)," + values.map { "\"" + $0.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }.joined(separator: ",") + "\n"
             }
         }
-        let out = folder.appendingPathComponent(input.deletingPathExtension().lastPathComponent + ".csv")
+        let out = OutputPlanner.unique(folder.appendingPathComponent(input.deletingPathExtension().lastPathComponent + ".csv"))
         try Data(csv.utf8).write(to: out); return out
     }
     public static func reorder(_ input: URL, pages: String, into folder: URL) throws -> URL {
@@ -117,7 +117,7 @@ public enum PDFWorkbench {
         guard !indexes.isEmpty, indexes.count == pages.split(separator: ",").count, indexes.allSatisfy({ $0 > 0 && $0 <= document.pageCount }) else { throw WorkflowError.invalid("Indica páginas válidas separadas por comas; por ejemplo 3,1,2.") }
         let result = PDFDocument()
         for index in indexes { if let page = document.page(at: index - 1)?.copy() as? PDFPage { result.insert(page, at: result.pageCount) } }
-        let out = folder.appendingPathComponent(input.lastPathComponent)
+        let out = OutputPlanner.unique(folder.appendingPathComponent(input.lastPathComponent))
         guard result.write(to: out) else { throw WorkflowError.emptyResult }; return out
     }
     public static func redact(_ input: URL, terms: [String], into folder: URL) throws -> URL {
@@ -160,7 +160,7 @@ public enum PDFWorkbench {
         }
         guard matches > 0 else { throw WorkflowError.invalid("No se encontró el texto indicado. No se ha creado una copia anonimizada.") }
         result.documentAttributes = [:]
-        let out = folder.appendingPathComponent(input.lastPathComponent)
+        let out = OutputPlanner.unique(folder.appendingPathComponent(input.lastPathComponent))
         guard result.write(to: out) else { throw WorkflowError.emptyResult }; return out
     }
 }

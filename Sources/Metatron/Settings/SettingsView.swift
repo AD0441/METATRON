@@ -204,7 +204,7 @@ private struct GeneralPane: View {
             }
 
             Section(L("System")) {
-                Toggle(L("Open at login"), isOn: Binding(get: { settings.launchAtLogin }, set: { settings.launchAtLogin = $0 }))
+                Toggle(L("Open at login"), isOn: Binding(get: { settings.launchAtLogin }, set: { settings.launchAtLogin = $0 })).disabled(AppProfile.current.isIsolated)
                 Toggle(L("Show icon in the Dock"), isOn: $settings.showDockIcon)
                     .onChange(of: settings.showDockIcon) { _, show in
                         NSApp.setActivationPolicy(show ? .regular : .accessory)

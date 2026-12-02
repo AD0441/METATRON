@@ -90,20 +90,31 @@ public struct OutputPlanner: Sendable {
     }
 
     public static func unique(_ url: URL) -> URL {
-        let fm = FileManager.default
-        guard fm.fileExists(atPath: url.path) else { return url }
-        // "tar.gz" counts as one extension.
-        var ext = url.pathExtension
-        var base = url.deletingPathExtension().lastPathComponent
-        if base.lowercased().hasSuffix(".tar") { base = String(base.dropLast(4)); ext = "tar." + ext }
-        let dir = url.deletingLastPathComponent()
+        var reserved: Set<String> = []
+        return unique(url, reserved: &reserved)
+    }
+    public static func unique(_ url: URL, reserved: inout Set<String>) -> URL {
+        var candidate = url
+        var ext = url.hasDirectoryPath ? "" : url.pathExtension
+        var base = url.hasDirectoryPath ? url.lastPathComponent : url.deletingPathExtension().lastPathComponent
+        if !url.hasDirectoryPath && base.lowercased().hasSuffix(".tar") { base = String(base.dropLast(4)); ext = "tar." + ext }
         var n = 2
-        while true {
-            var candidate = dir.appendingPathComponent("\(base) \(n)", isDirectory: url.hasDirectoryPath)
+        while entryExists(candidate) || reserved.contains(collisionKey(candidate)) {
+            candidate = url.deletingLastPathComponent().appendingPathComponent("\(base) \(n)", isDirectory: url.hasDirectoryPath)
             if !ext.isEmpty { candidate = candidate.appendingPathExtension(ext) }
-            if !fm.fileExists(atPath: candidate.path) { return candidate }
             n += 1
         }
+        reserved.insert(collisionKey(candidate))
+        return candidate
+    }
+    /// Reservations remain safe when a ZIP is later extracted onto a case-insensitive volume.
+    public static func collisionKey(_ url: URL) -> String {
+        url.path.precomposedStringWithCanonicalMapping.lowercased()
+    }
+
+    /// Unlike fileExists, this also sees an occupied name whose symlink target is missing.
+    public static func entryExists(_ url: URL) -> Bool {
+        (try? FileManager.default.attributesOfItem(atPath: url.path)) != nil
     }
 
     public static let englishSuffix: @Sendable (ToolID) -> String = { tool in

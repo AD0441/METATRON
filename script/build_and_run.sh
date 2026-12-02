@@ -70,7 +70,9 @@ mkdir -p "$ROOT_DIR/dist"
 # in Launch Services / Shortcuts discovery after a local build.
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 "$LSREGISTER" -u "$ROOT_DIR/.build/xcode/Build/Products/$XCODE_CONFIGURATION/$APP_NAME.app" >/dev/null 2>&1 || true
-"$LSREGISTER" -f "$ROOT_DIR/dist/$APP_NAME.app" >/dev/null 2>&1 || true
+if [[ "${METATRON_REGISTER_BUILD:-1}" == 1 ]]; then
+  "$LSREGISTER" -f "$ROOT_DIR/dist/$APP_NAME.app" >/dev/null 2>&1 || true
+fi
 APP_BUNDLE="$ROOT_DIR/dist/$APP_NAME.app"
 /usr/bin/xattr -dr com.apple.FinderInfo "$APP_BUNDLE" 2>/dev/null || true
 /usr/bin/xattr -dr com.apple.ResourceFork "$APP_BUNDLE" 2>/dev/null || true

@@ -7,14 +7,49 @@ public enum Archives {
 
     /// Packs files and folders into one ZIP, skipping Finder clutter.
     public static func zip(_ items: [URL], to output: URL) async throws {
+        let prepared = try prepareZIPInputs(items)
+        defer { if let folder = prepared.namespace { try? FileManager.default.removeItem(at: folder) } }
         try? FileManager.default.removeItem(at: output)
-        for item in items {
+        for item in prepared.items {
             // Each item is added relative to its own folder, so the ZIP has no long paths.
-            try await Engines.run(zipTool, ["-r", "-y", "-q", "-X", output.path, item.lastPathComponent,
+            try await Engines.run(zipTool, ["-r", "-y", "-q", "-X", output.path, "./" + item.lastPathComponent,
                                             "-x", "*.DS_Store", "-x", "__MACOSX/*"],
                                   currentDirectory: item.deletingLastPathComponent())
         }
         guard FileManager.default.fileExists(atPath: output.path) else { throw MetatronError.writeFailed(output) }
+    }
+
+    /// ZIP updates a same-named member silently. Stage only collisions into distinct root names.
+    private static func prepareZIPInputs(_ items: [URL]) throws -> (items: [URL], namespace: URL?) {
+        let names = items.map { $0.lastPathComponent.precomposedStringWithCanonicalMapping.lowercased() }
+        guard Set(names).count != names.count else { return (items, nil) }
+        let fm = FileManager.default
+        let namespace = try temporaryFolder()
+        do {
+            let types = try items.map { try fm.attributesOfItem(atPath: $0.path)[.type] as? FileAttributeType }
+            let roots = Swift.zip(items, types).map { namespace.appendingPathComponent($0.0.lastPathComponent, isDirectory: $0.1 == .typeDirectory) }
+            // Reserve every original name before choosing alternatives for duplicates.
+            var reserved = Set(roots.map(OutputPlanner.collisionKey))
+            var encountered: Set<String> = []
+            var staged: [URL] = []
+            for (index, item) in items.enumerated() {
+                try Task.checkCancellation()
+                let root = roots[index]
+                if encountered.insert(OutputPlanner.collisionKey(root)).inserted {
+                    staged.append(item)
+                    continue
+                }
+                let target = OutputPlanner.unique(root, reserved: &reserved)
+                if types[index] == .typeRegular, (try? fm.linkItem(at: item, to: target)) != nil {
+                    // zip only reads the temporary link; the original path is never moved.
+                } else { try fm.copyItem(at: item, to: target) }
+                staged.append(target)
+            }
+            return (staged, namespace)
+        } catch {
+            try? fm.removeItem(at: namespace)
+            throw error
+        }
     }
 
     public static func tarGz(folder: URL, to output: URL) async throws {

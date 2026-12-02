@@ -1,12 +1,16 @@
-# METATRON · Estado de requisitos de 2.3.2
+# METATRON · Estado de requisitos de 2.3.3
 
-**Actualización:** 1 de diciembre de 2026. **Entrega:** 2.3.2 build 12, Apple Silicon. [Especificación](REQUIREMENTS.md) · [CSV](REQUIREMENTS_REVIEW.csv) · [Notas y límites](RELEASE-2.3.2.md).
+**Actualización:** 2 de diciembre de 2026. **Entrega:** 2.3.3 build 14, Apple Silicon. [Especificación](REQUIREMENTS.md) · [CSV](REQUIREMENTS_REVIEW.csv) · [Notas y límites](RELEASE-2.3.3.md).
 
 La línea base anterior se conserva en [STATUS-2026-11-06.md](STATUS-2026-11-06.md) y REQUIREMENTS_REVIEW-2026-11-06.csv. Los informes M1/M2 y las notas de M3 conservan la fecha y alcance de su ejecución; sus referencias a PR abiertos o builds instaladas no describen el estado actual.
 
 ## Revisión de fiabilidad 2.3.2
 
 Tres bloques: [metadatos y bandejas](acceptance/AUDIT-A1-A3-2026-12-01/README.md), [Excel](acceptance/AUDIT-A2-2026-12-01/README.md) y [verificación/respuesta](acceptance/AUDIT-A4-A5-2026-12-01/README.md). La matriz conserva estados parciales cuando queda aceptación pendiente; no se declara un cierre universal. El corte anterior se conserva en [STATUS-2026-11-25.md](STATUS-2026-11-25.md).
+
+## Revisión de calidad 2.3.3
+
+La [revisión](QUALITY-REVIEW.md) conserva los hallazgos, 216 funciones completas, 38 dirigidas y pruebas del paquete. Se corrigen lotes/Papelera, recuperación, homónimos, ZIP, ejecutables importados y perfiles. La autorización de promoción no se presenta como una nueva inspección visual ni certificación de Atajos. Se conservan los estados parciales de la matriz y las evidencias históricas.
 
 ## Estado de la entrega
 

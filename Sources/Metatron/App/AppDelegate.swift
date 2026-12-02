@@ -13,6 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var duplicateLaunch = false
     private var startupFailure: String?
     private var terminating = false
+    private var relaunchRequested = false
     private var reopenObserver: NSObjectProtocol?
     private var statusItem: NSStatusItem?
     private var cancellables: Set<AnyCancellable> = []
@@ -25,16 +26,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationWillFinishLaunching(_ notification:Notification) {
         Self.current=self
+        startupFailure = AppProfile.current.startupFailure
         claimInstance()
     }
     private func claimInstance() {
         guard instanceLease == nil, !duplicateLaunch, startupFailure == nil else { return }
-        do { instanceLease=try InstanceLease(url:URL.applicationSupportDirectory.appendingPathComponent("METATRON/instance.lock")) }
+        do { instanceLease=try InstanceLease(url:AppProfile.current.lockURL) }
         catch InstanceLeaseError.alreadyRunning {
             duplicateLaunch=true
-            DistributedNotificationCenter.default().postNotificationName(.init("local.metatron.reopen"),object:nil,userInfo:nil,deliverImmediately:true)
-            NSRunningApplication.runningApplications(withBundleIdentifier:Bundle.main.bundleIdentifier ?? "local.metatron.app")
-                .first { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }?.activate()
+            DistributedNotificationCenter.default().postNotificationName(AppProfile.current.reopenNotification,object:nil,userInfo:nil,deliverImmediately:true)
+            if !AppProfile.current.isIsolated {
+                NSRunningApplication.runningApplications(withBundleIdentifier:Bundle.main.bundleIdentifier ?? "local.metatron.app")
+                    .first { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }?.activate()
+            }
             NSApp.terminate(nil)
         } catch {
             startupFailure = "No se pudo obtener el bloqueo de inicio en Soporte de aplicaciones. Revisa los permisos y el espacio disponible.\n\n" + error.localizedDescription
@@ -59,7 +63,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return .terminateLater
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool {false}
-    func applicationWillTerminate(_ notification:Notification) {if instanceLease != nil {WorkspaceStore.shared.persist()}}
+    func requestRelaunch() {
+        relaunchRequested = true
+        NSApp.terminate(nil)
+    }
+    func applicationWillTerminate(_ notification: Notification) {
+        if instanceLease != nil { WorkspaceStore.shared.persist() }
+        // Relaunch only after shutdown drained jobs, persisted state and released the lease.
+        instanceLease = nil
+        if relaunchRequested {
+            let configuration = NSWorkspace.OpenConfiguration()
+            configuration.createsNewApplicationInstance = true
+            configuration.arguments = AppProfile.current.launchArguments
+            NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: configuration) { _, _ in }
+        }
+    }
     func menuNeedsUpdate(_ menu:NSMenu) {
         guard menu === statusItem?.menu else{return}
         let current=makeMenu()
@@ -78,14 +96,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             NSApp.terminate(nil); return
         }
         NSApp.setActivationPolicy(settings.showDockIcon ? .regular : .accessory)
-        reopenObserver=DistributedNotificationCenter.default().addObserver(forName:.init("local.metatron.reopen"),object:nil,queue:.main) { _ in MainActor.assumeIsolated { WorkbenchPresentation.show() } }
+        reopenObserver=DistributedNotificationCenter.default().addObserver(forName:AppProfile.current.reopenNotification,object:nil,queue:.main) { _ in MainActor.assumeIsolated { WorkbenchPresentation.show() } }
         // Look for optional engines early, off the main thread.
         DispatchQueue.global(qos: .utility).async { _ = Engines.current }
         setUpStatusItem()
         setUpMonitor()
-        NSApp.servicesProvider = self
-        NSUpdateDynamicServices()
-        if #available(macOS 15, *) {MetatronShortcuts.updateAppShortcutParameters()}
+        if !AppProfile.current.isIsolated {
+            NSApp.servicesProvider = self
+            NSUpdateDynamicServices()
+            if #available(macOS 15, *) { MetatronShortcuts.updateAppShortcutParameters() }
+        }
 
         WatchService.shared.start()
         RingController.shared.prepare()
@@ -107,7 +127,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// "Open With → Metatron" and drops on the Dock icon show the ring in click mode.
     func application(_ application: NSApplication, open urls: [URL]) {
-        guard !terminating else { return }
+        guard !terminating, startupFailure == nil else { return }
         openRequests.submit(urls)
     }
 
