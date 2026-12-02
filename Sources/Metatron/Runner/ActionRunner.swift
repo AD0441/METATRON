@@ -5,6 +5,24 @@ import MetatronWorkflow
 /// Runs a ring action: opens an editor first if the tool needs one, then reports progress in a toast.
 final class ActionRunner {
     static let shared = ActionRunner()
+    enum Feedback {
+        case started(String, Int)
+        case finished(ActionOutcome, KQAction, [URL])
+        case failed(Error)
+    }
+    private let workspace: WorkspaceStore
+    private let feedback: ((Feedback) -> Void)?
+    init(workspace: WorkspaceStore = .shared, feedback: ((Feedback) -> Void)? = nil) {
+        self.workspace = workspace; self.feedback = feedback
+    }
+    private func report(_ event: Feedback) {
+        if let feedback { feedback(event); return }
+        switch event {
+        case .started(let title, let total): ToastCenter.shared.showProgress(title: title, total: total)
+        case .finished(let outcome, let action, let files): finish(outcome, action: action, files: files)
+        case .failed(let error): ToastCenter.shared.showFailure(L("Couldn't finish"), detail: Self.message(for: error))
+        }
+    }
 
     func start(_ action: KQAction, files: [URL], progress: ((Double) -> Void)? = nil, completion: ((Bool) -> Void)? = nil) {
         guard !files.isEmpty else { return }
@@ -20,20 +38,23 @@ final class ActionRunner {
     func run(_ action: KQAction, files: [URL], parameters: ToolParameters,
              progress onProgress: ((Double) -> Void)? = nil, completion: ((Bool) -> Void)? = nil) {
         let settings = SettingsStore.shared
-        _ = ToastCenter.shared.showProgress(title: action.progressTitle, total: files.count)
+        report(.started(action.progressTitle, files.count))
 
         var recipe = MetatronWorkflow.Recipe(name: action.progressTitle, steps: [.init(action: action.id)], quality: settings.imageQuality, preserveMetadata: settings.keepMetadata)
         recipe.conversionOptions = settings.conversionOptions
-        WorkspaceStore.shared.enqueue(inputs: files, recipe: recipe, parameters: parameters) { result in
-            switch result {
-            case .success(let result):
-                let outcome = ActionOutcome(outputs: result.files.filter { !$0.url.lastPathComponent.hasPrefix("metatron-") }.map(\.url), inputBytes: files.reduce(0) { $0 + MetatronWorkflow.FileIntegrity.bytes($1) }, outputBytes: result.files.reduce(0) { $0 + $1.bytes })
+        let inputBytes = files.reduce(Int64(0)) { $0 + FileIntegrity.bytes($1) }
+        Task {
+            do {
+                let outputs = try await workspace.runRecipe(inputs: files, recipe: recipe, parameters: parameters) { done, total in
+                    onProgress?(Double(done) / Double(total))
+                }
+                let outcome = ActionOutcome(outputs: outputs.filter { !$0.url.lastPathComponent.hasPrefix("metatron-") }.map(\.url), inputBytes: inputBytes, outputBytes: outputs.reduce(0) { $0 + $1.bytes })
+                // Cleanup is allowed only after every input has a verified result.
+                self.report(.finished(outcome, action, files))
                 completion?(true)
-                onProgress?(1)
-                self.finish(outcome, action: action, files: files)
-            case .failure(let error):
+            } catch {
+                self.report(.failed(error))
                 completion?(false)
-                ToastCenter.shared.showFailure(L("Couldn't finish"), detail: Self.message(for: error))
             }
         }
     }
@@ -43,23 +64,18 @@ final class ActionRunner {
         let settings = SettingsStore.shared
         if settings.playSound { NSSound(named: "Pop")?.play() }
         if settings.revealInFinder { NSWorkspace.shared.activateFileViewerSelecting(outcome.outputs) }
-        var trashed: [URL] = []
+        var trashed: [TrashedOriginal] = []
         let isAudioTranscript: Bool
         if case .convert(let format) = action {
             isAudioTranscript = [.txt, .md].contains(format) && files.allSatisfy { FileKind.of($0) == .audio }
         } else { isAudioTranscript = false }
         // A transcript loses voice/timing information and never replaces a recording.
         if settings.trashOriginal, !isAudioTranscript, case .convert = action {
-            for url in files {
-                var result: NSURL?
-                if (try? FileManager.default.trashItem(at: url, resultingItemURL: &result)) != nil, let r = result as URL? {
-                    trashed.append(r)
-                }
-            }
+            trashed = OriginalTrash.move(files)
         }
         settings.addRecents(outcome.outputs)
         ToastCenter.shared.showSuccess(outcome, detail: summary(outcome, action: action, files: files),
-                                       originals: files, trashedOriginals: trashed)
+                                       trashedOriginals: trashed)
     }
 
     /// The second line of the notification, tailored to what was done.
@@ -122,10 +138,10 @@ final class ActionRunner {
     }
 
     /// Moves the results to the Trash and puts back originals that were trashed.
-    func undo(outputs: [URL], originals: [URL], trashed: [URL]) {
+    func undo(outputs: [URL], originals: [TrashedOriginal]) {
         for url in outputs { try? FileManager.default.trashItem(at: url, resultingItemURL: nil) }
-        for (original, inTrash) in zip(originals, trashed) {
-            try? FileManager.default.moveItem(at: inTrash, to: original)
+        for item in originals {
+            try? FileManager.default.moveItem(at: item.location, to: item.original)
         }
     }
 }

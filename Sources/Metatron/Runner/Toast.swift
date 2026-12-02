@@ -15,8 +15,7 @@ final class ToastModel: ObservableObject, @unchecked Sendable {
     @Published var thumbnail: NSImage?
     @Published var outputs: [URL] = []
     @Published var visible = false
-    var originals: [URL] = []
-    var trashed: [URL] = []
+    var trashed: [TrashedOriginal] = []
     /// An optional button on info toasts, e.g. "Update Now".
     @Published var actionTitle: String?
     var action: (() -> Void)?
@@ -51,11 +50,10 @@ final class ToastCenter {
         return model
     }
 
-    func showSuccess(_ outcome: ActionOutcome, detail: String, originals: [URL], trashedOriginals: [URL]) {
+    func showSuccess(_ outcome: ActionOutcome, detail: String, trashedOriginals: [TrashedOriginal]) {
         model.kind = .success
         model.actionTitle = nil
         model.outputs = outcome.outputs
-        model.originals = originals
         model.trashed = trashedOriginals
         model.done = model.total
         if outcome.outputs.count == 1, let out = outcome.outputs.first {
@@ -269,7 +267,7 @@ struct ToastView: View {
                 }
             }
             pill(L("Undo"), theme) {
-                ActionRunner.shared.undo(outputs: model.outputs, originals: model.originals, trashed: model.trashed)
+                ActionRunner.shared.undo(outputs: model.outputs, originals: model.trashed)
                 center.dismiss()
             }
         }

@@ -173,7 +173,7 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         persist(); startQueue()
         return ids
     }
-    func runRecipe(inputs:[URL],recipe:Recipe) async throws ->[PublishedFile] {
+    func runRecipe(inputs:[URL],recipe:Recipe, parameters: ToolParameters = .none, progress: ((Int, Int) -> Void)? = nil) async throws ->[PublishedFile] {
         guard !inputs.isEmpty,!recipe.steps.isEmpty else {throw WorkflowError.invalid("Añade archivos y pasos.")}
         guard !isShuttingDown else { throw CancellationError() }
         try Task.checkCancellation()
@@ -183,15 +183,17 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         let result = try await withTaskCancellationHandler {
             try Task.checkCancellation()
             return try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<[PublishedFile], Error>) in
-                var remaining = recipe.groupsInputs ? 1 : inputs.count
+                let total = recipe.groupsInputs ? 1 : inputs.count
+                var remaining = total
                 var outputs: [PublishedFile] = []
                 var failure: Error?
-                enqueue(inputs: inputs, recipe: recipe, batch: batch) { result in
+                enqueue(inputs: inputs, recipe: recipe, parameters: parameters, batch: batch) { result in
                     switch result {
                     case .success(let value): outputs.append(contentsOf: value.files)
                     case .failure(let error): if failure == nil { failure = error }
                     }
                     remaining -= 1
+                    progress?(total - remaining, total)
                     if remaining == 0 {
                         if let failure { continuation.resume(throwing: failure) }
                         else { continuation.resume(returning: outputs) }
