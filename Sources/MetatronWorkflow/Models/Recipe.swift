@@ -44,7 +44,12 @@ public struct Recipe: Codable, Hashable, Identifiable, Sendable {
     public var preserveMetadata: Bool
     public var folderPath: String?
     public var conversionOptions: ConversionOptions? = nil
+    /// Runtime-only: executable paths come from local settings or an explicit CLI flag.
     public var documentEnginePath: String? = nil
+    private enum CodingKeys: String, CodingKey {
+        case id, name, steps, suffix, quality, preserveMetadata, folderPath
+        case conversionOptions, inputKinds, outputLocation, writeReceipt
+    }
     /// Optional restriction for workflows with a specific intent, e.g. audio -> Markdown.
     public var inputKinds: Set<FileKind>? = nil
     /// Nil uses the caller's defaults. Explicit recipe folders take precedence.

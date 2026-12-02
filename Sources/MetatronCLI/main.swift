@@ -64,7 +64,7 @@ import MetatronWorkflow
             }
             guard !paths.isEmpty else {throw WorkflowError.invalid("Añade uno o más archivos.")}
             if let output=option("-o") {recipe.folderPath=output}
-            recipe.documentEnginePath=option("--engine-path") ?? recipe.documentEnginePath
+            recipe.documentEnginePath=option("--engine-path")
             if let locale = option("--locale") { var options = recipe.conversionOptions ?? ConversionOptions(); options.speechLocale = locale; recipe.conversionOptions = options }
             if let sheetSelection { var options = recipe.conversionOptions ?? ConversionOptions(); options.spreadsheetSelection = sheetSelection; recipe.conversionOptions = options }
             let result=try await RecipeExecutor.execute(inputs:paths,recipe:recipe)
