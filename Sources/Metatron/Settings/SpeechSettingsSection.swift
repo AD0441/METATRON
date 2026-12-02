@@ -2,7 +2,7 @@ import SwiftUI
 import MetatronCore
 
 struct SpeechSettingsSection: View {
-    @AppStorage("speech.locale") private var locale = "es-CL"
+    @AppStorage("speech.locale", store: AppProfile.current.defaults) private var locale = "es-CL"
     @State private var languages: [String] = []
     @State private var status: SpeechLanguageStatus?
     @State private var installation: Task<Void, Never>?

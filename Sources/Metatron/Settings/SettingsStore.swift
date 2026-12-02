@@ -8,13 +8,13 @@ import SwiftUI
 /// Reads and writes Codable values in UserDefaults.
 enum Defaults {
     static func load<Value: Codable>(_ key: String, _ fallback: Value) -> Value {
-        guard let data = UserDefaults.standard.data(forKey: key),
+        guard let data = AppProfile.current.defaults.data(forKey: key),
               let value = try? JSONDecoder().decode(Value.self, from: data) else { return fallback }
         return value
     }
 
     static func save<Value: Codable>(_ key: String, _ value: Value) {
-        if let data = try? JSONEncoder().encode(value) { UserDefaults.standard.set(data, forKey: key) }
+        if let data = try? JSONEncoder().encode(value) { AppProfile.current.defaults.set(data, forKey: key) }
     }
 }
 
@@ -134,7 +134,7 @@ final class SettingsStore: ObservableObject {
     // General
     @Published var triggerKey: TriggerKey = Defaults.load("triggerKey", TriggerKey.shift) { didSet { Defaults.save("triggerKey", triggerKey) } }
     @Published var triggerMode: TriggerMode = Defaults.load("triggerMode", TriggerMode.tap) { didSet { Defaults.save("triggerMode", triggerMode) } }
-    @Published var paused: Bool = Defaults.load("paused", false) { didSet { Defaults.save("paused", paused) } }
+    @Published var paused: Bool = Defaults.load("paused", AppProfile.current.isIsolated) { didSet { Defaults.save("paused", paused) } }
     @Published var showDockIcon: Bool = Defaults.load("showDockIcon", true) { didSet { Defaults.save("showDockIcon", showDockIcon) } }
     @Published var language: AppLanguage = Defaults.load("language", AppLanguage.es) { didSet { Defaults.save("language", language) } }
     /// Set once Metatron has turned on "Open at login" for a new install, so it never overrides the user's choice again.
@@ -190,7 +190,7 @@ final class SettingsStore: ObservableObject {
 
     // Automation
     @Published var watchRules: [WatchRule] = Defaults.load("watchRules", [WatchRule]()) { didSet { Defaults.save("watchRules", watchRules) } }
-    @Published var hotkeyEnabled: Bool = Defaults.load("hotkeyEnabled", true) { didSet { Defaults.save("hotkeyEnabled", hotkeyEnabled); Hotkey.shared.setEnabled(hotkeyEnabled) } }
+    @Published var hotkeyEnabled: Bool = Defaults.load("hotkeyEnabled", !AppProfile.current.isIsolated) { didSet { Defaults.save("hotkeyEnabled", hotkeyEnabled); Hotkey.shared.setEnabled(hotkeyEnabled) } }
     @Published var checkForUpdates: Bool = Defaults.load("checkForUpdates", false) { didSet { Defaults.save("checkForUpdates", checkForUpdates); UpdateChecker.shared.startAutomaticChecks() } }
     @Published var progressInRing: Bool = Defaults.load("progressInRing", true) { didSet { Defaults.save("progressInRing", progressInRing) } }
     @Published var recents: [String] = Defaults.load("recents", [String]()) { didSet { Defaults.save("recents", recents) } }
@@ -238,7 +238,7 @@ final class SettingsStore: ObservableObject {
         o.pdfCompression = pdfCompression
         o.preferLibreOffice = preferLibreOffice
         o.spreadsheetSelection = spreadsheetSelection
-        o.speechLocale = UserDefaults.standard.string(forKey: "speech.locale") ?? "es-CL"
+        o.speechLocale = AppProfile.current.defaults.string(forKey: "speech.locale") ?? "es-CL"
         return o
     }
 
@@ -287,7 +287,7 @@ final class SettingsStore: ObservableObject {
 
     /// Turns "Open at login" on the first time Metatron runs from an Applications folder.
     func applyLoginDefaultIfNeeded() {
-        guard !didApplyLoginDefault else { return }
+        guard !AppProfile.current.isIsolated, !didApplyLoginDefault else { return }
         let path = Bundle.main.bundlePath
         guard path.hasPrefix("/Applications/") || path.hasPrefix(NSHomeDirectory() + "/Applications/") else { return }
         didApplyLoginDefault = true
@@ -295,8 +295,9 @@ final class SettingsStore: ObservableObject {
     }
 
     var launchAtLogin: Bool {
-        get { SMAppService.mainApp.status == .enabled }
+        get { !AppProfile.current.isIsolated && SMAppService.mainApp.status == .enabled }
         set {
+            guard !AppProfile.current.isIsolated else { return }
             objectWillChange.send()
             do {
                 if newValue { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
@@ -308,14 +309,10 @@ final class SettingsStore: ObservableObject {
 
     /// Clears every preference and relaunches so all windows start fresh.
     func resetAll() {
-        guard let id = Bundle.main.bundleIdentifier else { return }
-        UserDefaults.standard.removePersistentDomain(forName: id)
+        guard let id = AppProfile.current.preferencesDomain else { return }
+        AppProfile.current.defaults.removePersistentDomain(forName: id)
         Defaults.save("didOnboard", true)
-        UserDefaults.standard.synchronize()
-        let config = NSWorkspace.OpenConfiguration()
-        config.createsNewApplicationInstance = true
-        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: config) { _, _ in
-            DispatchQueue.main.async { NSApp.terminate(nil) }
-        }
+        AppProfile.current.defaults.synchronize()
+        AppDelegate.current?.requestRelaunch()
     }
 }

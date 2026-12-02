@@ -3,8 +3,8 @@ import AppKit
 import MetatronWorkflow
 
 struct DocumentEnginesPane:View {
-    @AppStorage("documentEngine.markitdown") private var markitdown=""
-    @AppStorage("documentEngine.docling") private var docling=""
+    @AppStorage("documentEngine.markitdown", store: AppProfile.current.defaults) private var markitdown=""
+    @AppStorage("documentEngine.docling", store: AppProfile.current.defaults) private var docling=""
     var body:some View {
         Form {
             Section("Procesamiento local") {

@@ -61,7 +61,7 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         configured.conversionOptions = options
         if let step = recipe.steps.first(where: { $0.action == "documentAdvanced" }),
            let engine = DocumentEngineID(rawValue: step.text), engine != .native,
-           let path = UserDefaults.standard.string(forKey: "documentEngine." + engine.rawValue), !path.isEmpty {
+           let path = AppProfile.current.defaults.string(forKey: "documentEngine." + engine.rawValue), !path.isEmpty {
             configured.documentEnginePath = path
         }
         return configured
@@ -75,10 +75,7 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         try await RecipeExecutor.execute(inputs: job.inputs, recipe: job.recipe, id: job.id, parameters: parameters, progress: progress)
     }) {
         self.executeJob = executeJob
-        if let directory { self.directory = directory }
-        else if let index = CommandLine.arguments.firstIndex(of: "--data-dir"), CommandLine.arguments.count > index + 1 {
-            self.directory = URL(fileURLWithPath: CommandLine.arguments[index + 1], isDirectory: true)
-        } else { self.directory = URL.applicationSupportDirectory.appendingPathComponent("METATRON", isDirectory: true) }
+        self.directory = directory ?? AppProfile.current.directory
         do {
             try LegacyMigration.workspace(to: self.directory)
             try FileManager.default.createDirectory(at: self.directory, withIntermediateDirectories: true)
@@ -161,7 +158,7 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
         for group in groups {
             var configured=recipe
             var options = configured.conversionOptions ?? ConversionOptions()
-            if options.speechLocale == nil { options.speechLocale = UserDefaults.standard.string(forKey: "speech.locale") ?? "es-CL" }
+            if options.speechLocale == nil { options.speechLocale = AppProfile.current.defaults.string(forKey: "speech.locale") ?? "es-CL" }
             configured.conversionOptions = options
             let job = WorkJob(inputs: group, recipe: configured)
             ids.append(job.id)

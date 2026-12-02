@@ -7,7 +7,7 @@ import MetatronWorkflow
     @State private var workspace = WorkspaceStore.shared
     @State private var settingsSelection = SettingsSelection()
     var body: some Scene {
-        Window("METATRON", id: "workbench") {
+        Window(AppProfile.current.isIsolated ? "METATRON · Revisión" : "METATRON", id: "workbench") {
             WorkspaceView(store: workspace)
                 .frame(minWidth: 1000, minHeight: 680)
                 .tint(preferences.interfaceAccent)
