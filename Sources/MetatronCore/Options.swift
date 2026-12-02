@@ -94,7 +94,7 @@ public struct OutputPlanner: Sendable {
         // Directory dots belong to the name; archives keep their compound extension.
         var ext = url.hasDirectoryPath ? "" : url.pathExtension
         var base = url.hasDirectoryPath ? url.lastPathComponent : url.deletingPathExtension().lastPathComponent
-        if base.lowercased().hasSuffix(".tar") { base = String(base.dropLast(4)); ext = "tar." + ext }
+        if !url.hasDirectoryPath && base.lowercased().hasSuffix(".tar") { base = String(base.dropLast(4)); ext = "tar." + ext }
         let dir = url.deletingLastPathComponent()
         var n = 2
         while true {

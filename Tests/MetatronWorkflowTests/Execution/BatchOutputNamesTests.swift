@@ -37,15 +37,15 @@ struct BatchOutputNamesTests {
         #expect(result.files[0].url != link)
         #expect(try FileManager.default.destinationOfSymbolicLink(atPath: link.path) == "missing-target")
     }
-    @Test func plannerCountsDanglingLinksAndKeepsDirectoryNamesWithDots() throws {
+    @Test(arguments: ["report.v1", "report.tar"]) func plannerCountsDanglingLinksAndKeepsDirectoryNamesWithDots(_ folderName: String) throws {
         let fixture = try Fixtures(); defer { fixture.clean() }
         let link = fixture.directory.appendingPathComponent("occupied.txt")
         try FileManager.default.createSymbolicLink(atPath: link.path, withDestinationPath: "missing")
         #expect(OutputPlanner.unique(link).lastPathComponent == "occupied 2.txt")
-        let folder = fixture.directory.appendingPathComponent("report.v1", isDirectory: true)
+        let folder = fixture.directory.appendingPathComponent(folderName, isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let next = OutputPlanner.unique(folder)
-        #expect(next.lastPathComponent == "report.v1 2")
+        #expect(next.lastPathComponent == folderName + " 2")
         #expect(next.hasDirectoryPath)
     }
 }

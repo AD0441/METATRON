@@ -5,8 +5,8 @@ import MetatronCore
 @testable import Metatron
 
 @MainActor struct ActionRunnerBatchTests {
-    @Test(arguments: [false, true])
-    func completionAndOriginalCleanupWaitForTheWholeBatch(secondFails: Bool) async throws {
+    @Test(arguments: ["success", "failure", "cancelled"])
+    func completionAndOriginalCleanupWaitForTheWholeBatch(outcome: String) async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -16,7 +16,8 @@ import MetatronCore
         let store = WorkspaceStore(directory: directory) { job, _, _ in
             if job.inputs == [inputs[1]] {
                 await gate.wait()
-                if secondFails { throw WorkflowError.invalid("Second input failed") }
+                if outcome == "failure" { throw WorkflowError.invalid("Second input failed") }
+                if outcome == "cancelled" { throw CancellationError() }
             }
             return RecipeResult(files: [PublishedFile(url: job.inputs[0].appendingPathExtension("jpg"), digest: "fixture", bytes: 1)], inputBytes: 7, elapsed: 0.01, warnings: [])
         }
@@ -36,9 +37,9 @@ import MetatronCore
         #expect(completions.isEmpty)
         await gate.release()
         try await waitUntil { !store.isRunning && !completions.isEmpty }
-        #expect(completions == [!secondFails])
-        #expect(eligibleForCleanup == (secondFails ? [] : [inputs]))
-        #expect(failures == (secondFails ? 1 : 0))
+        #expect(completions == [outcome == "success"])
+        #expect(eligibleForCleanup == (outcome == "success" ? [inputs] : []))
+        #expect(failures == (outcome == "success" ? 0 : 1))
         #expect(inputs.allSatisfy { FileManager.default.fileExists(atPath: $0.path) })
     }
     private func waitUntil(_ condition: () -> Bool) async throws {
