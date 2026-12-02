@@ -19,7 +19,7 @@
 
 **Creado por Sebastián Pastén F.** Construido sobre [Kumquat](https://github.com/iandifilippo/Kumquat), bajo MIT, e inspirado en el flujo de trabajo de Tangerine. Se conserva la atribución de la base en [UPSTREAM.md](UPSTREAM.md).
 
-> Nuevo en 2.3.3: [Excel por hojas](docs/acceptance/AUDIT-A2-2026-12-01/README.md), verificación de resultados y respuesta contextual mejorada. [Cambios y límites](docs/RELEASE-2.3.3.md).
+> Nuevo en 2.3.3: integridad de lotes, originales protegidos, Deshacer fiable y archivos homónimos completos. [Revisión y pruebas](docs/QUALITY-REVIEW.md) · [Notas de entrega](docs/RELEASE-2.3.3.md).
 
 ## Simplicidad con impacto
 
