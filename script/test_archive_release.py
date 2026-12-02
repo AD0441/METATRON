@@ -42,6 +42,18 @@ class ReleaseRetentionTests(unittest.TestCase):
             self.assertEqual((root / '1.0.0/notes.txt').read_text(), 'user notes')
             self.assertTrue((root / '1.0.0/METATRON.zip').exists())
 
+    def test_unreadable_foreign_version_does_not_abort_retention(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            foreign = root / '1.0.0'
+            foreign.mkdir()
+            foreign.chmod(0)
+            try:
+                self.assertEqual(retain_latest(root), {'kept': [], 'removed': []})
+            finally:
+                foreign.chmod(0o700)
+            self.assertTrue(foreign.is_dir())
+
     def test_changed_archive_is_not_authorized_for_deletion(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

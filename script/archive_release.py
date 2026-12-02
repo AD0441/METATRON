@@ -27,16 +27,16 @@ def digest(path):
 def managed_versions(root):
     versions = []
     for folder in root.iterdir():
-        if folder.is_symlink() or not folder.is_dir() or not VERSION.fullmatch(folder.name):
-            continue
-        entries = list(folder.iterdir())
-        allowed = {MARKER, 'METATRON.zip', 'SHA256SUMS.txt', 'PROVENANCE.json'}
-        if any(p.name not in allowed or p.is_symlink() or not p.is_file() for p in entries):
-            continue
-        marker, archive = folder / MARKER, folder / 'METATRON.zip'
-        if not marker.is_file() or not archive.is_file():
-            continue
         try:
+            if folder.is_symlink() or not folder.is_dir() or not VERSION.fullmatch(folder.name):
+                continue
+            entries = list(folder.iterdir())
+            allowed = {MARKER, 'METATRON.zip', 'SHA256SUMS.txt', 'PROVENANCE.json'}
+            if any(p.name not in allowed or p.is_symlink() or not p.is_file() for p in entries):
+                continue
+            marker, archive = folder / MARKER, folder / 'METATRON.zip'
+            if not marker.is_file() or not archive.is_file():
+                continue
             record = json.loads(marker.read_text())
             if (isinstance(record, dict) and record.get('identifier') == IDENTIFIER and record.get('version') == folder.name
                     and record.get('sha256') == digest(archive)):
