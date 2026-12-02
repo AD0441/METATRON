@@ -38,7 +38,7 @@ public enum ExtendedMedia {
                 let asset = AVURLAsset(url: url)
                 let duration = try await asset.load(.duration).seconds
                 guard parts[1] <= duration else { throw MetatronError.badData("El final excede la duración del vídeo.") }
-                let out = directory.appendingPathComponent(url.deletingPathExtension().lastPathComponent + ".mp4")
+                let out = OutputPlanner.unique(directory.appendingPathComponent(url.deletingPathExtension().lastPathComponent + ".mp4"))
                 try await export(asset, output: out, range: CMTimeRange(start: CMTime(seconds: parts[0], preferredTimescale: 600), duration: CMTime(seconds: parts[1] - parts[0], preferredTimescale: 600)))
                 let original = try await MediaValidation.inspect(url)
                 var expected = MediaExpectation(duration: parts[1] - parts[0], video: true, audio: original.audioTracks > 0 ? .required : .absent)
@@ -47,7 +47,7 @@ public enum ExtendedMedia {
                 outputs.append(out)
             } else {
                 guard let ffmpeg = Engines.current.ffmpeg else { throw MetatronError.needsEngine("FFmpeg") }
-                let out = directory.appendingPathComponent(url.deletingPathExtension().lastPathComponent + ".m4a")
+                let out = OutputPlanner.unique(directory.appendingPathComponent(url.deletingPathExtension().lastPathComponent + ".m4a"))
                 var args = ["-nostdin", "-n", "-i", url.path, "-vn"]
                 if operation == "normalizeAudio" { args += ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11"] }
                 else { args += ["-ac", "1"] }

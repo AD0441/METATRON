@@ -75,7 +75,7 @@ public enum FileIntegrity {
     public static func unique(_ proposed: URL, reserved: inout Set<String>) -> URL {
         var candidate = proposed
         var n = 2
-        while FileManager.default.fileExists(atPath: candidate.path) || reserved.contains(candidate.path.lowercased()) {
+        while OutputPlanner.entryExists(candidate) || reserved.contains(candidate.path.lowercased()) {
             candidate = proposed.deletingLastPathComponent().appendingPathComponent(proposed.deletingPathExtension().lastPathComponent + " \(n)")
             if !proposed.pathExtension.isEmpty { candidate.appendPathExtension(proposed.pathExtension) }
             n += 1
