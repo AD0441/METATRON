@@ -1,4 +1,5 @@
 import AppKit
+import MetatronCore
 
 struct TrashedOriginal: Equatable {
     let original: URL
@@ -6,6 +7,13 @@ struct TrashedOriginal: Equatable {
 }
 
 enum OriginalTrash {
+    static func eligible(_ files: [URL], after action: KQAction) -> [URL] {
+        guard case .convert(let format) = action else { return [] }
+        // A transcript never replaces its recording, including mixed selections.
+        if [.txt, .md].contains(format) { return files.filter { FileKind.of($0) != .audio } }
+        return files
+    }
+
     static func move(_ files: [URL], using move: (URL) throws -> URL? = { url in
         var location: NSURL?
         try FileManager.default.trashItem(at: url, resultingItemURL: &location)

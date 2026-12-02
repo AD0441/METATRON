@@ -65,13 +65,8 @@ final class ActionRunner {
         if settings.playSound { NSSound(named: "Pop")?.play() }
         if settings.revealInFinder { NSWorkspace.shared.activateFileViewerSelecting(outcome.outputs) }
         var trashed: [TrashedOriginal] = []
-        let isAudioTranscript: Bool
-        if case .convert(let format) = action {
-            isAudioTranscript = [.txt, .md].contains(format) && files.allSatisfy { FileKind.of($0) == .audio }
-        } else { isAudioTranscript = false }
-        // A transcript loses voice/timing information and never replaces a recording.
-        if settings.trashOriginal, !isAudioTranscript, case .convert = action {
-            trashed = OriginalTrash.move(files)
+        if settings.trashOriginal {
+            trashed = OriginalTrash.move(OriginalTrash.eligible(files, after: action))
         }
         settings.addRecents(outcome.outputs)
         ToastCenter.shared.showSuccess(outcome, detail: summary(outcome, action: action, files: files),

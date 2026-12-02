@@ -62,6 +62,16 @@ private actor BatchGate {
 }
 
 @MainActor struct OriginalTrashTests {
+    @Test(arguments: [OutputFormat.txt, .md])
+    func transcriptsPreserveAudioInMixedSelections(_ format: OutputFormat) {
+        let audio = URL(fileURLWithPath: "/tmp/recording.m4a")
+        let document = URL(fileURLWithPath: "/tmp/document.pdf")
+        #expect(OriginalTrash.eligible([audio, document], after: .convert(format)) == [document])
+        #expect(OriginalTrash.eligible([audio], after: .convert(format)).isEmpty)
+        #expect(OriginalTrash.eligible([audio], after: .convert(.wav)) == [audio])
+        #expect(OriginalTrash.eligible([document], after: .tool(.extractPDFText)).isEmpty)
+    }
+
     @Test func failedTrashDoesNotShiftTheIdentityOfALaterOriginal() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
