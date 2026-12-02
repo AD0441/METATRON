@@ -69,3 +69,7 @@ Se reprodujo un problema del directorio coordinado: la app adquiría com.apple.F
 ## Promoción autorizada
 
 El 2 de diciembre de 2026 el usuario autorizó actualizar Aplicaciones y GitHub, retirar la candidata y mantener las dos últimas versiones en CODEX. Se genera el bundle normal, conservando la evidencia y los límites visuales anteriores; no se interpreta esa autorización como una nueva prueba visual.
+
+## Paquete normal de promoción · build 14
+
+La comprobación en GitHub reprodujo un alias de perfil con destino todavía inexistente en una instalación limpia. Se añadió una regresión específica y el control de cada componente del enlace. El código `c8c8786` pasó localmente **50 XCTest + 166 Swift Testing = 216 funciones**, y **38 dirigidas en release**, sin fallos ni omisiones. El paquete normal conserva identidad `local.metatron.app`; se verificaron firma estricta, tres App Intents declarados, CLI, hojas XLSX, audio de 16 kHz y vigilancia con Ctrl+C. La evidencia de la candidata build 13 anterior conserva sus recuentos históricos.

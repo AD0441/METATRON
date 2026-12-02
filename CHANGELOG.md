@@ -7,7 +7,7 @@
 - Salidas homónimas separadas en imágenes, PDF y medios; ZIP conserva todos los miembros y admite nombres con guion. Se respetan enlaces colgantes y nombres de carpetas con puntos.
 - Las recetas JSON no seleccionan ejecutables; siguen disponibles los motores configurados localmente y `--engine-path`.
 - Perfiles de revisión separados, restauración de ajustes con relanzamiento seguro y rechazo del perfil estable.
-- 215 funciones completas, 37 dirigidas en release y transcripción local sintética verificadas. Se mantienen firma ad hoc y límites de comprobación visual.
+- 216 funciones completas, 38 dirigidas en release y transcripción local sintética verificadas. Se mantienen firma ad hoc y límites de comprobación visual.
 - Política local: conservar las dos últimas distribuciones verificadas en `Versiones/`.
 
 ## 2.3.2 · 1 de diciembre de 2026
