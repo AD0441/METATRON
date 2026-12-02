@@ -27,6 +27,21 @@ class ReleaseRetentionTests(unittest.TestCase):
             self.assertTrue(alias.is_symlink())
             self.assertTrue((root / '2.3.10/METATRON.zip').exists())
 
+    def test_notes_inside_an_old_version_and_invalid_markers_are_preserved(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for version in ['1.0.0', '2.0.0', '3.0.0', '4.0.0']:
+                path = root / version
+                path.mkdir()
+                data = version.encode()
+                (path / 'METATRON.zip').write_bytes(data)
+                (path / MARKER).write_text(json.dumps({'identifier': IDENTIFIER, 'version': version, 'sha256': hashlib.sha256(data).hexdigest()}))
+            (root / '1.0.0/notes.txt').write_text('user notes')
+            (root / '2.0.0' / MARKER).write_text('[]')
+            self.assertEqual(retain_latest(root), {'kept': ['3.0.0', '4.0.0'], 'removed': []})
+            self.assertEqual((root / '1.0.0/notes.txt').read_text(), 'user notes')
+            self.assertTrue((root / '1.0.0/METATRON.zip').exists())
+
     def test_changed_archive_is_not_authorized_for_deletion(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
