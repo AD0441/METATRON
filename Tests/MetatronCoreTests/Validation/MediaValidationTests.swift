@@ -78,6 +78,40 @@ struct MediaValidationTests {
         await #expect(throws: MetatronError.self) { try await MediaValidation.verify(trimmed[0], expected: .preserving(original, outputKind: .video)) }
         await #expect(throws: MetatronError.self) { try await MediaValidation.verify(muted, expected: .preserving(original, outputKind: .video)) }
     }
+    @Test func homonymousClipsKeepDistinctTrimmedOutputs() async throws {
+        let fixture = try MediaFixture(); defer { fixture.clean() }
+        let source = try await fixture.video()
+        var inputs: [URL] = []
+        for name in ["left", "right"] {
+            let folder = fixture.directory.appendingPathComponent(name, isDirectory: true)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let clip = folder.appendingPathComponent("same.mp4")
+            try FileManager.default.copyItem(at: source, to: clip); inputs.append(clip)
+        }
+        let output = fixture.directory.appendingPathComponent("trimmed", isDirectory: true)
+        try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+        let results = try await ExtendedMedia.run("trimVideo", inputs: inputs, value: 0, text: "0,0.5", directory: output)
+        #expect(Set(results).count == 2)
+        for url in results { #expect(abs(try await MediaValidation.inspect(url).duration - 0.5) < 0.1) }
+    }
+    @Test(.enabled(if: Engines.current.ffmpeg != nil, "FFmpeg is optional"), arguments: ["normalizeAudio", "monoAudio"])
+    func homonymousAudioInputsKeepSeparateOutputs(_ operation: String) async throws {
+        let fixture = try MediaFixture(); defer { fixture.clean() }
+        let source = try fixture.audio(rate: 44_100)
+        var inputs: [URL] = []
+        for name in ["left", "right"] {
+            let folder = fixture.directory.appendingPathComponent(name, isDirectory: true)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let audio = folder.appendingPathComponent("same.wav")
+            try FileManager.default.copyItem(at: source, to: audio); inputs.append(audio)
+        }
+        let output = fixture.directory.appendingPathComponent("converted", isDirectory: true)
+        try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+        let results = try await ExtendedMedia.run(operation, inputs: inputs, value: 0, text: "", directory: output)
+        #expect(Set(results).count == 2)
+        for url in results { #expect(try await MediaValidation.inspect(url).audioTracks > 0) }
+    }
+
 }
 
 private struct MediaFixture {
