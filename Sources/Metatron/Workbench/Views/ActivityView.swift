@@ -36,7 +36,7 @@ struct ActivityView: View {
         }.navigationTitle("Actividad")
         .searchable(text: $query, prompt: "Buscar archivo o receta")
         .toolbar {
-            Button("Deshacer movimiento", systemImage: "arrow.uturn.backward") { undoMove() }
+            Button("Deshacer movimiento", systemImage: "arrow.uturn.backward") { FileActions.undoMove(in: store) }
             Menu {
                 Button("Exportar historial…", systemImage: "square.and.arrow.up") { store.exportActivity() }.disabled(store.jobs.isEmpty)
                 Button("Borrar todo el historial…", systemImage: "trash", role: .destructive) { confirmClear = true }.disabled(!store.jobs.contains { !ActivityRetention.isActive($0) })
@@ -50,17 +50,7 @@ struct ActivityView: View {
         .task { store.applyRetention() }
         .onChange(of: preferences.activityRetentionDays) { _, _ in store.applyRetention() }
     }
-    private func undoMove() {
-        Task {
-            do {
-                let path = store.directory.appendingPathComponent("last-move.json")
-                let records = try JSONDecoder().decode([MovedFile].self, from: Data(contentsOf: path))
-                try await FileMoveTransaction.undo(records)
-                try FileManager.default.removeItem(at: path)
-                store.activity = "Movimiento deshecho"
-            } catch { store.notice = error.localizedDescription }
-        }
-    }
+
 }
 struct JobRow: View {
     let job: WorkJob

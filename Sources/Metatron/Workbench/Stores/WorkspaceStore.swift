@@ -41,6 +41,7 @@ extension Notification.Name { static let metatronShowWorkbench = Notification.Na
     @ObservationIgnored private var batches: [UUID: UUID] = [:]
     @ObservationIgnored private var unreadableSnapshot = false
     let directory: URL
+    @ObservationIgnored lazy var moveHistory = FileMoveHistory(directory: directory)
     @ObservationIgnored private var queueTask: Task<Void, Never>?
     @ObservationIgnored private var transientParameters: [UUID: ToolParameters] = [:]
     @ObservationIgnored private var completions: [UUID: (Result<RecipeResult, Error>) -> Void] = [:]

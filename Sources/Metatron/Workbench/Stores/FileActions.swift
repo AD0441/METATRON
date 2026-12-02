@@ -29,22 +29,23 @@ enum FileActionID: String, CaseIterable, Identifiable {
     }
 }
 enum FileActions {
-    private static var moving = false
     static func move(_ files: [URL], to destination: URL) {
         guard !files.isEmpty else { return }
-        guard !moving else { WorkspaceStore.shared.notice = "Espera a que termine el movimiento actual."; return }
-        moving = true
+        let store = WorkspaceStore.shared
         Task {
-            defer { moving = false }
             do {
-                let records = try await FileMoveTransaction.move(files, into: destination)
-                let store = WorkspaceStore.shared
-                let path = store.directory.appendingPathComponent("last-move.json")
-                do { try JSONEncoder().encode(records).write(to: path, options: .atomic) }
-                catch { try await FileMoveTransaction.undo(records); throw error }
+                try await store.moveHistory.move(files, to: destination)
                 store.files.removeAll { files.contains($0) }; store.simulation = []
                 store.activity = "Movido a \(destination.lastPathComponent) · Deshacer movimiento en Actividad"
-            } catch { WorkspaceStore.shared.notice = error.localizedDescription }
+            } catch { store.notice = error.localizedDescription }
+        }
+    }
+    static func undoMove(in store: WorkspaceStore) {
+        Task {
+            do {
+                try await store.moveHistory.undo()
+                store.activity = "Movimiento deshecho"
+            } catch { store.notice = error.localizedDescription }
         }
     }
 }
