@@ -35,8 +35,11 @@ public enum Archives {
             for (index, item) in items.enumerated() {
                 try Task.checkCancellation()
                 let root = roots[index]
-                let target = encountered.insert(OutputPlanner.collisionKey(root)).inserted
-                    ? root : OutputPlanner.unique(root, reserved: &reserved)
+                if encountered.insert(OutputPlanner.collisionKey(root)).inserted {
+                    staged.append(item)
+                    continue
+                }
+                let target = OutputPlanner.unique(root, reserved: &reserved)
                 if types[index] == .typeRegular, (try? fm.linkItem(at: item, to: target)) != nil {
                     // zip only reads the temporary link; the original path is never moved.
                 } else { try fm.copyItem(at: item, to: target) }
