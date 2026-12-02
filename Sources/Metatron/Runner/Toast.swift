@@ -267,8 +267,8 @@ struct ToastView: View {
                 }
             }
             pill(L("Undo"), theme) {
-                ActionRunner.shared.undo(outputs: model.outputs, originals: model.trashed)
                 center.dismiss()
+                ActionRunner.shared.undo(outputs: model.outputs, originals: model.trashed)
             }
         }
     }

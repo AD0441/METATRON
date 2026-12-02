@@ -72,6 +72,19 @@ private actor BatchGate {
         #expect(OriginalTrash.eligible([document], after: .tool(.extractPDFText)).isEmpty)
     }
 
+    @Test func undoReportsAConflictingOriginalWithoutOverwritingEitherFile() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let original = directory.appendingPathComponent("original.txt"), location = directory.appendingPathComponent("saved-original.txt")
+        try Data("new content".utf8).write(to: original); try Data("old content".utf8).write(to: location)
+        var failures = 0
+        let runner = ActionRunner(workspace: WorkspaceStore(directory: directory)) { if case .failed = $0 { failures += 1 } }
+        runner.undo(outputs: [], originals: [TrashedOriginal(original: original, location: location)])
+        #expect(failures == 1)
+        #expect(try String(contentsOf: original, encoding: .utf8) == "new content")
+        #expect(try String(contentsOf: location, encoding: .utf8) == "old content")
+    }
     @Test func failedTrashDoesNotShiftTheIdentityOfALaterOriginal() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

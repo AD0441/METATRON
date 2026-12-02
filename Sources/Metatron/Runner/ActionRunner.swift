@@ -134,10 +134,16 @@ final class ActionRunner {
 
     /// Moves the results to the Trash and puts back originals that were trashed.
     func undo(outputs: [URL], originals: [TrashedOriginal]) {
-        for url in outputs { try? FileManager.default.trashItem(at: url, resultingItemURL: nil) }
-        for item in originals {
-            try? FileManager.default.moveItem(at: item.location, to: item.original)
+        var failure: Error?
+        for url in outputs {
+            do { try FileManager.default.trashItem(at: url, resultingItemURL: nil) }
+            catch { failure = failure ?? error }
         }
+        for item in originals {
+            do { try FileManager.default.moveItem(at: item.location, to: item.original) }
+            catch { failure = failure ?? error }
+        }
+        if let failure { report(.failed(failure)) }
     }
 }
 
