@@ -90,19 +90,26 @@ public struct OutputPlanner: Sendable {
     }
 
     public static func unique(_ url: URL) -> URL {
-        guard entryExists(url) else { return url }
-        // Directory dots belong to the name; archives keep their compound extension.
+        var reserved: Set<String> = []
+        return unique(url, reserved: &reserved)
+    }
+    public static func unique(_ url: URL, reserved: inout Set<String>) -> URL {
+        var candidate = url
         var ext = url.hasDirectoryPath ? "" : url.pathExtension
         var base = url.hasDirectoryPath ? url.lastPathComponent : url.deletingPathExtension().lastPathComponent
         if !url.hasDirectoryPath && base.lowercased().hasSuffix(".tar") { base = String(base.dropLast(4)); ext = "tar." + ext }
-        let dir = url.deletingLastPathComponent()
         var n = 2
-        while true {
-            var candidate = dir.appendingPathComponent("\(base) \(n)", isDirectory: url.hasDirectoryPath)
+        while entryExists(candidate) || reserved.contains(collisionKey(candidate)) {
+            candidate = url.deletingLastPathComponent().appendingPathComponent("\(base) \(n)", isDirectory: url.hasDirectoryPath)
             if !ext.isEmpty { candidate = candidate.appendingPathExtension(ext) }
-            if !entryExists(candidate) { return candidate }
             n += 1
         }
+        reserved.insert(collisionKey(candidate))
+        return candidate
+    }
+    /// Reservations remain safe when a ZIP is later extracted onto a case-insensitive volume.
+    public static func collisionKey(_ url: URL) -> String {
+        url.path.precomposedStringWithCanonicalMapping.lowercased()
     }
 
     /// Unlike fileExists, this also sees an occupied name whose symlink target is missing.
