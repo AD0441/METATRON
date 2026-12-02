@@ -42,6 +42,12 @@ assert not (app/'Contents/Resources/Metadata.appintents').exists()
 print('Review ZIP: isolated identity; no system services, file associations or Shortcuts registration')
 PY
 mv "$REVIEW_STAGE/METATRON Revisión.app" "$REVIEW_APP"
+# Clear the bundle root explicitly after recursive cleanup in its final folder.
+/usr/bin/xattr -dr com.apple.FinderInfo "$REVIEW_APP" 2>/dev/null || true
+/usr/bin/xattr -dr com.apple.ResourceFork "$REVIEW_APP" 2>/dev/null || true
+/usr/bin/xattr -d com.apple.FinderInfo "$REVIEW_APP" 2>/dev/null || true
+/usr/bin/xattr -d com.apple.ResourceFork "$REVIEW_APP" 2>/dev/null || true
+/usr/bin/codesign --verify --deep --strict "$REVIEW_APP"
 python3 - "$ROOT_DIR" "$REVIEW_DIR" <<'PY'
 from pathlib import Path
 import hashlib,json,plistlib,subprocess,sys
