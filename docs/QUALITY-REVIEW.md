@@ -55,3 +55,13 @@ La herramienta visual no arranca por la configuración de una raíz de trabajo c
 La candidata no registra Finder, asociaciones, inicio de sesión ni Atajos, para no interferir con la instalada. Las integraciones nativas de Atajos y notarización siguen condicionadas a una identidad Apple; se mantiene la decisión de firma local. Transferencia entre dos dispositivos, versiones anteriores de macOS y un corpus amplio de documentos y audios reales conservan sus límites previos. La transcripción es automática y requiere revisar nombres y cifras; las verificaciones multimedia no decodifican todo el contenido ni certifican fidelidad perceptual.
 
 **Dictamen técnico:** reparaciones comprobadas y candidata preparada para validación manual separada. **No promover todavía** a Aplicaciones/GitHub hasta completar esa comprobación, según la solicitud de mantenerla aparte. No se declara que todo formato o integración esté certificado universalmente.
+
+## Comprobación final del artefacto
+
+El CLI empaquetado conservó dos imágenes homónimas con dimensiones 1600×1200 y 400×300 y todos sus bytes dentro del ZIP. Una receta con un ejecutable embebido no reemplazó el motor confiable del entorno; --engine-path explícito siguió funcionando. La voz sintética local produjo TXT/Markdown y se canceló sin alterar el audio.
+
+La candidata arrancó con identidad local.metatron.review y perfil propio. Una segunda apertura dejó el mismo PID único; cinco solicitudes explícitas llegaron en dos entregas (2 + 3). El extremo medido es recepción/preparación, no pantalla: preparación inicial del Cubo 301,17 ms, reutilización 1,38 ms. En una observación de 2 s, la CPU acumulada quedó en 1,38 s y el RSS pasó de 80.720 a 71.040 KiB. Es una muestra corta, no un ensayo prolongado ni una comparación universal de rendimiento.
+
+Los hashes del ejecutable y CLI de Aplicaciones y del workspace estable permanecieron iguales. Las asociaciones de archivos y servicios de la candidata están ausentes; no se publicaron cambios remotos.
+
+Se reprodujo un problema del directorio coordinado: la app adquiría com.apple.FinderInfo al abrirla y la firma estricta rechazaba esos metadatos, aunque el ZIP limpio era válido. Se conservó un respaldo y se extrajo el mismo ZIP a una carpeta local independiente de Soporte de aplicaciones. CODEX mantiene accesos a esa app y a su Perfil; firma y código se verificaron después de arrancar. No se retiraron cuarentena, procedencia ni atributos del sistema, ni se modificó la configuración de Codex. El script de revisión reproduce esa ubicación local para futuras candidatas.

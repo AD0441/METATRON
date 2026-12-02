@@ -3,11 +3,18 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REVIEW_DIR="${METATRON_REVIEW_DESTINATION:-$ROOT_DIR/../Candidata}"
 REVIEW_APP="$REVIEW_DIR/METATRON Revisión.app"
-if [[ -e "$REVIEW_APP" ]]; then
+REVIEW_VERSION="$(python3 - "$ROOT_DIR/Resources/Info.plist" <<'PYVERSION'
+import plistlib,sys
+p=plistlib.load(open(sys.argv[1],'rb'));print(p['CFBundleShortVersionString']+'-b'+p['CFBundleVersion'])
+PYVERSION
+)"
+LOCAL_REVIEW_DIR="${METATRON_REVIEW_APP_DIRECTORY:-$HOME/Library/Application Support/METATRON-Revision-Calidad/$REVIEW_VERSION}"
+LOCAL_REVIEW_APP="$LOCAL_REVIEW_DIR/METATRON Revisión.app"
+if [[ -e "$REVIEW_APP" || -L "$REVIEW_APP" || -e "$LOCAL_REVIEW_APP" || -L "$LOCAL_REVIEW_APP" || -e "$REVIEW_DIR/Perfil" || -L "$REVIEW_DIR/Perfil" ]]; then
   echo "La candidata ya existe. Consérvala o elige otro METATRON_REVIEW_DESTINATION." >&2
   exit 2
 fi
-mkdir -p "$REVIEW_DIR"
+mkdir -p "$REVIEW_DIR" "$LOCAL_REVIEW_DIR"
 # Compile and verify the normal bundle without registering it or stopping any app.
 METATRON_REGISTER_BUILD=0 "$ROOT_DIR/script/build_and_run.sh" --build-only
 REVIEW_STAGE="$(mktemp -d "$REVIEW_DIR/.review-stage.XXXXXX")"
@@ -41,18 +48,22 @@ assert not any(k in p for k in ('NSServices','CFBundleDocumentTypes','CFBundleUR
 assert not (app/'Contents/Resources/Metadata.appintents').exists()
 print('Review ZIP: isolated identity; no system services, file associations or Shortcuts registration')
 PY
-mv "$REVIEW_STAGE/METATRON Revisión.app" "$REVIEW_APP"
-# Clear the bundle root explicitly after recursive cleanup in its final folder.
-/usr/bin/xattr -dr com.apple.FinderInfo "$REVIEW_APP" 2>/dev/null || true
-/usr/bin/xattr -dr com.apple.ResourceFork "$REVIEW_APP" 2>/dev/null || true
-/usr/bin/xattr -d com.apple.FinderInfo "$REVIEW_APP" 2>/dev/null || true
-/usr/bin/xattr -d com.apple.ResourceFork "$REVIEW_APP" 2>/dev/null || true
-/usr/bin/codesign --verify --deep --strict "$REVIEW_APP"
+# Coordinated folders can reattach Finder metadata on launch. Keep the executable local
+# and leave access links with the sources/ZIP instead of weakening signature checks.
+mv "$REVIEW_STAGE/METATRON Revisión.app" "$LOCAL_REVIEW_APP"
+/usr/bin/xattr -dr com.apple.FinderInfo "$LOCAL_REVIEW_APP" 2>/dev/null || true
+/usr/bin/xattr -dr com.apple.ResourceFork "$LOCAL_REVIEW_APP" 2>/dev/null || true
+/usr/bin/xattr -d com.apple.FinderInfo "$LOCAL_REVIEW_APP" 2>/dev/null || true
+/usr/bin/xattr -d com.apple.ResourceFork "$LOCAL_REVIEW_APP" 2>/dev/null || true
+/usr/bin/codesign --verify --deep --strict "$LOCAL_REVIEW_APP"
+mkdir -p "$LOCAL_REVIEW_DIR/Perfil"
+ln -s "$LOCAL_REVIEW_APP" "$REVIEW_APP"
+ln -s "$LOCAL_REVIEW_DIR/Perfil" "$REVIEW_DIR/Perfil"
 python3 - "$ROOT_DIR" "$REVIEW_DIR" <<'PY'
 from pathlib import Path
 import hashlib,json,plistlib,subprocess,sys
 root,out=map(Path,sys.argv[1:]); app=out/'METATRON Revisión.app'; info=plistlib.loads((app/'Contents/Info.plist').read_bytes())
-record={'base':'4b75e3ede27b20a490d59fa167d2afea58b8e25d','source_commit':subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),'version':info['CFBundleShortVersionString'],'build':info['CFBundleVersion'],'bundle_id':info['CFBundleIdentifier'],'signing':'ad hoc','profile':'Perfil beside the review app; isolated preferences keyed by canonical path','system_integrations':'services, file associations, login and App Intents registration disabled for review','binaries':{name:hashlib.sha256((app/'Contents/MacOS'/name).read_bytes()).hexdigest() for name in ('METATRON','metatron-cli')}}
+record={'app_location':str(app.resolve()),'profile_directory':str(app.resolve().parent/'Perfil'),'base':'4b75e3ede27b20a490d59fa167d2afea58b8e25d','source_commit':subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip(),'version':info['CFBundleShortVersionString'],'build':info['CFBundleVersion'],'bundle_id':info['CFBundleIdentifier'],'signing':'ad hoc','profile':'Perfil beside the review app; isolated preferences keyed by canonical path','system_integrations':'services, file associations, login and App Intents registration disabled for review','binaries':{name:hashlib.sha256((app/'Contents/MacOS'/name).read_bytes()).hexdigest() for name in ('METATRON','metatron-cli')}}
 (out/'PROVENANCE.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
 (out/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256((out/name).read_bytes()).hexdigest()+'  '+name+'\n' for name in ('METATRON-candidata.zip','PROVENANCE.json')))
 print(app)
