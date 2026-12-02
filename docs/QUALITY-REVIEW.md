@@ -65,3 +65,7 @@ La candidata arrancó con identidad local.metatron.review y perfil propio. Una s
 Los hashes del ejecutable y CLI de Aplicaciones y del workspace estable permanecieron iguales. Las asociaciones de archivos y servicios de la candidata están ausentes; no se publicaron cambios remotos.
 
 Se reprodujo un problema del directorio coordinado: la app adquiría com.apple.FinderInfo al abrirla y la firma estricta rechazaba esos metadatos, aunque el ZIP limpio era válido. Se conservó un respaldo y se extrajo el mismo ZIP a una carpeta local independiente de Soporte de aplicaciones. CODEX mantiene accesos a esa app y a su Perfil; firma y código se verificaron después de arrancar. No se retiraron cuarentena, procedencia ni atributos del sistema, ni se modificó la configuración de Codex. El script de revisión reproduce esa ubicación local para futuras candidatas.
+
+## Promoción autorizada
+
+El 2 de diciembre de 2026 el usuario autorizó actualizar Aplicaciones y GitHub, retirar la candidata y mantener las dos últimas versiones en CODEX. Se genera el bundle normal, conservando la evidencia y los límites visuales anteriores; no se interpreta esa autorización como una nueva prueba visual.

@@ -1,0 +1,42 @@
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from archive_release import IDENTIFIER, MARKER, retain_latest
+
+
+class ReleaseRetentionTests(unittest.TestCase):
+    def test_keeps_two_newest_managed_versions_and_preserves_foreign_content(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for version in ['2.3.2', '2.3.3', '2.3.10']:
+                path = root / version
+                path.mkdir()
+                data = ('package-' + version).encode()
+                (path / 'METATRON.zip').write_bytes(data)
+                (path / MARKER).write_text(json.dumps({'identifier': IDENTIFIER, 'version': version, 'sha256': hashlib.sha256(data).hexdigest()}))
+            foreign = root / '1.0.0'
+            foreign.mkdir()
+            (foreign / 'notes.txt').write_text('keep')
+            alias = root / '9.9.9'
+            alias.symlink_to(root / '2.3.10', target_is_directory=True)
+            result = retain_latest(root)
+            self.assertEqual(result, {'kept': ['2.3.3', '2.3.10'], 'removed': ['2.3.2']})
+            self.assertTrue((foreign / 'notes.txt').exists())
+            self.assertTrue(alias.is_symlink())
+            self.assertTrue((root / '2.3.10/METATRON.zip').exists())
+
+    def test_changed_archive_is_not_authorized_for_deletion(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / '1.0.0'
+            path.mkdir()
+            (path / 'METATRON.zip').write_bytes(b'changed')
+            (path / MARKER).write_text(json.dumps({'identifier': IDENTIFIER, 'version': '1.0.0', 'sha256': 'incorrect'}))
+            self.assertEqual(retain_latest(root), {'kept': [], 'removed': []})
+            self.assertTrue((path / 'METATRON.zip').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

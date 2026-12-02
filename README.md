@@ -6,9 +6,9 @@
   <p>
     <img alt="macOS 14 o posterior" src="https://img.shields.io/badge/macOS-14%2B-183B4A?style=flat-square&amp;logo=apple&amp;logoColor=white">
     <img alt="Apple Silicon" src="https://img.shields.io/badge/Apple_Silicon-arm64-365D72?style=flat-square">
-    <img alt="Versión 2.3.2" src="https://img.shields.io/badge/versi%C3%B3n-2.3.2-58616B?style=flat-square">
+    <img alt="Versión 2.3.3" src="https://img.shields.io/badge/versi%C3%B3n-2.3.3-58616B?style=flat-square">
   </p>
-  <p><a href="https://github.com/AD0441/METATRON/releases/tag/v2.3.2">Descargar 2.3.2</a> · <a href="#qué-nos-diferencia">Ventajas</a> · <a href="#en-uso">En uso</a> · <a href="#empezar">Empezar</a> · <a href="docs/FEATURES.md">Alcance</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Apoyar</a></p>
+  <p><a href="https://github.com/AD0441/METATRON/releases/tag/v2.3.3">Descargar 2.3.3</a> · <a href="#qué-nos-diferencia">Ventajas</a> · <a href="#en-uso">En uso</a> · <a href="#empezar">Empezar</a> · <a href="docs/FEATURES.md">Alcance</a> · <a href="https://ko-fi.com/C0C51WQ1T0">Apoyar</a></p>
 </div>
 
 ![METATRON: cubo de acciones sobre un archivo del escritorio, logo sobre el nombre y eslogan. Simplicidad con impacto.](docs/assets/promo/photographic-cover.png)
@@ -19,7 +19,7 @@
 
 **Creado por Sebastián Pastén F.** Construido sobre [Kumquat](https://github.com/iandifilippo/Kumquat), bajo MIT, e inspirado en el flujo de trabajo de Tangerine. Se conserva la atribución de la base en [UPSTREAM.md](UPSTREAM.md).
 
-> Nuevo en 2.3.2: [Excel por hojas](docs/acceptance/AUDIT-A2-2026-12-01/README.md), verificación de resultados y respuesta contextual mejorada. [Cambios y límites](docs/RELEASE-2.3.2.md).
+> Nuevo en 2.3.3: [Excel por hojas](docs/acceptance/AUDIT-A2-2026-12-01/README.md), verificación de resultados y respuesta contextual mejorada. [Cambios y límites](docs/RELEASE-2.3.3.md).
 
 ## Simplicidad con impacto
 
@@ -43,7 +43,7 @@ METATRON amplía la base MIT de Kumquat con un espacio de trabajo, recetas encad
 
 La [comparativa con Kumquat, Tangerine y las versiones anteriores](docs/COMPARISON.md) distingue funciones heredadas, mejoras propias y limitaciones. El procesamiento local, OCR y Markdown no se presentan como novedades exclusivas.
 
-**Versión: [METATRON 2.3.2](https://github.com/AD0441/METATRON/releases/tag/v2.3.2), build 12, para Apple Silicon.** Añade Excel por hojas, comprobaciones de salida y respuesta contextual más rápida, junto con correcciones de metadatos y bandejas. Conserva transcripción local, destino configurable y comprobante JSON opcional. La firma sigue siendo local ad hoc. Consulta las [notas y límites de la entrega](docs/RELEASE-2.3.2.md).
+**Versión: [METATRON 2.3.3](https://github.com/AD0441/METATRON/releases/tag/v2.3.3), build 13, para Apple Silicon.** Añade Excel por hojas, comprobaciones de salida y respuesta contextual más rápida, junto con correcciones de metadatos y bandejas. Conserva transcripción local, destino configurable y comprobante JSON opcional. La firma sigue siendo local ad hoc. Consulta las [notas y límites de la entrega](docs/RELEASE-2.3.3.md).
 
 ## Audio a texto · Apple local
 

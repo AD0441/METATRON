@@ -1,5 +1,15 @@
 # Historial de cambios
 
+## 2.3.3 · 2 de diciembre de 2026
+
+- Finalización única de lotes; la Papelera solo se usa tras éxito completo. Las transcripciones conservan cada grabación incluso en selecciones mixtas.
+- Deshacer conserva parejas de originales y ubicaciones, informa conflictos y comparte coordinación con los movimientos.
+- Salidas homónimas separadas en imágenes, PDF y medios; ZIP conserva todos los miembros y admite nombres con guion. Se respetan enlaces colgantes y nombres de carpetas con puntos.
+- Las recetas JSON no seleccionan ejecutables; siguen disponibles los motores configurados localmente y `--engine-path`.
+- Perfiles de revisión separados, restauración de ajustes con relanzamiento seguro y rechazo del perfil estable.
+- 215 funciones completas, 37 dirigidas en release y transcripción local sintética verificadas. Se mantienen firma ad hoc y límites de comprobación visual.
+- Política local: conservar las dos últimas distribuciones verificadas en `Versiones/`.
+
 ## 2.3.2 · 1 de diciembre de 2026
 
 - Build 11. Verificación multimedia por duración, pistas, geometría e intención; datos estructurados revisados antes de publicar. AAC nativo admite audio de baja frecuencia sin imponer 256 kb/s. Aperturas agrupadas, catálogo visible idéntico reutilizado y callbacks protegidos por generación.
