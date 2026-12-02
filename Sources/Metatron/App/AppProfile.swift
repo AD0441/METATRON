@@ -30,6 +30,9 @@ struct AppProfile {
         isIsolated = requested != nil || reviewBuild || hasDirectoryFlag
         var chosen = requested.map { URL(fileURLWithPath: $0, isDirectory: true) }
             ?? (reviewBuild ? bundleURL.deletingLastPathComponent().appendingPathComponent("Perfil", isDirectory: true) : Self.productionDirectory)
+        if isIsolated && Self.hasDanglingSymlink(chosen) {
+            invalid = "El perfil de revisión no admite enlaces con un destino inexistente o inaccesible."
+        }
         chosen = chosen.resolvingSymlinksInPath().standardizedFileURL
         let production = Self.productionDirectory.resolvingSymlinksInPath().standardizedFileURL.path
         if isIsolated && (chosen.path == production || chosen.path.hasPrefix(production + "/")) {
@@ -55,4 +58,15 @@ struct AppProfile {
             reopenNotification = Notification.Name("local.metatron.reopen")
         }
     }
+    private static func hasDanglingSymlink(_ url: URL) -> Bool {
+        var component = url.standardizedFileURL
+        let files = FileManager.default
+        while component.path != "/" {
+            if (try? files.destinationOfSymbolicLink(atPath: component.path)) != nil,
+               !files.fileExists(atPath: component.path) { return true }
+            component = component.deletingLastPathComponent()
+        }
+        return false
+    }
+
 }

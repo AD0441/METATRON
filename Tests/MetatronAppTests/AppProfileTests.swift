@@ -57,4 +57,19 @@ import Testing
         }
     }
 
+    @Test func danglingProfileAliasesCannotBecomeWritableAfterValidation() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let missing = root.appendingPathComponent("not-created", isDirectory: true)
+        let alias = root.appendingPathComponent("alias")
+        try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: missing)
+        for path in [alias, alias.appendingPathComponent("child")] {
+            let profile = AppProfile(arguments: ["METATRON", "--data-dir", path.path], reviewBuild: true)
+            #expect(profile.startupFailure != nil)
+            #expect(profile.directory != path.standardizedFileURL)
+        }
+        #expect(AppProfile(arguments: ["METATRON", "--data-dir", missing.path]).startupFailure == nil)
+    }
+
 }

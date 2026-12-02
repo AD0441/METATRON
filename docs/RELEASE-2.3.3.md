@@ -1,6 +1,6 @@
 # METATRON 2.3.3 · integridad de lotes y recuperación
 
-**Build 13 · Apple Silicon · firma local ad hoc.**
+**Build 14 · Apple Silicon · firma local ad hoc.**
 
 La revisión corrige el retiro prematuro de originales en lotes, las asociaciones de Deshacer, colisiones entre archivos homónimos y la pérdida silenciosa de miembros ZIP. Las selecciones mixtas que transcriben audio conservan las grabaciones. Mover y deshacer comparten la protección de su registro de recuperación.
 

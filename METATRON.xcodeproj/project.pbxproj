@@ -658,7 +658,7 @@
 "ENABLE_APP_SANDBOX" = "NO";
 "SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 "MARKETING_VERSION" = "2.3.3";
-"CURRENT_PROJECT_VERSION" = "13";
+"CURRENT_PROJECT_VERSION" = "14";
 "LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)","@executable_path/../Frameworks");
 };
 "name" = "Debug";
@@ -689,7 +689,7 @@
 "ENABLE_APP_SANDBOX" = "NO";
 "SWIFT_OPTIMIZATION_LEVEL" = "-O";
 "MARKETING_VERSION" = "2.3.3";
-"CURRENT_PROJECT_VERSION" = "13";
+"CURRENT_PROJECT_VERSION" = "14";
 "LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)","@executable_path/../Frameworks");
 };
 "name" = "Release";
