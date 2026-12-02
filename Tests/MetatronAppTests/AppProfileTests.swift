@@ -36,4 +36,25 @@ import Testing
         #expect(ordinary.launchArguments.isEmpty)
         #expect(ordinary.preferencesDomain == "local.metatron.app")
     }
+    @Test(arguments: [["METATRON", "--data-dir"], ["METATRON", "--data-dir", ""], ["METATRON", "--data-dir", "--other"]])
+    func invalidProfileArgumentsCannotFallBackToTheInstalledProfile(_ arguments: [String]) {
+        let profile = AppProfile(arguments: arguments)
+        #expect(profile.startupFailure != nil)
+        #expect(profile.isIsolated)
+        #expect(profile.directory != AppProfile.productionDirectory)
+    }
+    @Test func reviewRejectsTheProductionDirectoryItsChildrenAndAliases() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let alias = root.appendingPathComponent("stable-alias")
+        try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: AppProfile.productionDirectory)
+        for path in [AppProfile.productionDirectory, AppProfile.productionDirectory.appendingPathComponent("review"), alias] {
+            let profile = AppProfile(arguments: ["METATRON", "--data-dir", path.path], reviewBuild: true)
+            #expect(profile.startupFailure != nil)
+            #expect(profile.directory != path.resolvingSymlinksInPath().standardizedFileURL)
+            #expect(profile.lockURL != AppProfile.productionDirectory.appendingPathComponent("instance.lock"))
+        }
+    }
+
 }

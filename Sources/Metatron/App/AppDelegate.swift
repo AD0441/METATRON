@@ -26,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationWillFinishLaunching(_ notification:Notification) {
         Self.current=self
+        startupFailure = AppProfile.current.startupFailure
         claimInstance()
     }
     private func claimInstance() {
@@ -126,7 +127,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// "Open With → Metatron" and drops on the Dock icon show the ring in click mode.
     func application(_ application: NSApplication, open urls: [URL]) {
-        guard !terminating else { return }
+        guard !terminating, startupFailure == nil else { return }
         openRequests.submit(urls)
     }
 
