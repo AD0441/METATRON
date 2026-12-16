@@ -1,6 +1,6 @@
 # Validación de la ayuda integrada · METATRON 2.4.0 build 15
 
-**Código de la integración:** `3792099bd42689d7e3c90d5be05cdc583d19f7e7`. Los manuales canónicos se incorporaron en `6cd7aca`. La app normal con identidad `local.metatron.app` quedó instalada en Aplicaciones. Esta tarea prepara una entrega local; no publica una release nueva en GitHub.
+**Código de la integración:** `3792099bd42689d7e3c90d5be05cdc583d19f7e7`. Los manuales canónicos se incorporaron en `6cd7aca`. La app normal con identidad `local.metatron.app` quedó instalada en Aplicaciones. La integración se verificó primero como entrega local. El usuario autorizó posteriormente subir la actualización a GitHub; se conserva este informe con sus límites de comprobación visual.
 
 ## Contenido y acceso
 

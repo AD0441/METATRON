@@ -1,6 +1,6 @@
 # Historial de cambios
 
-## 2.4.0 · Ayuda integrada (sin publicación de release)
+## 2.4.0 · Ayuda integrada
 
 - Ayuda local en español e inglés, con búsqueda, enlaces entre temas y glosario, desde el menú Ayuda, la barra superior y Ajustes.
 - Guías por tarea y CSV sintético para empezar; requisitos, permisos, motores opcionales y límites explicados con las etiquetas reales de la interfaz.

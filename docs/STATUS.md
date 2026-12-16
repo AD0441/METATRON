@@ -1,8 +1,12 @@
-# METATRON · Estado de requisitos de 2.3.3
+# METATRON · Estado de requisitos de 2.4.0
 
-**Actualización:** 2 de diciembre de 2026. **Entrega:** 2.3.3 build 14, Apple Silicon. [Especificación](REQUIREMENTS.md) · [CSV](REQUIREMENTS_REVIEW.csv) · [Notas y límites](RELEASE-2.3.3.md).
+**Actualización:** 16 de diciembre de 2026. **Entrega:** 2.4.0 build 15, Apple Silicon. [Especificación](REQUIREMENTS.md) · [CSV](REQUIREMENTS_REVIEW.csv) · [Notas y límites](RELEASE-2.4.0.md).
 
 La línea base anterior se conserva en [STATUS-2026-11-06.md](STATUS-2026-11-06.md) y REQUIREMENTS_REVIEW-2026-11-06.csv. Los informes M1/M2 y las notas de M3 conservan la fecha y alcance de su ejecución; sus referencias a PR abiertos o builds instaladas no describen el estado actual.
+
+## Ayuda integrada 2.4.0
+
+Ayuda local en español e inglés: 21 temas, 26 términos, búsqueda y ejemplo CSV. Se abre desde Ayuda/Help, icono superior y botones contextuales. [Manuales y mantenimiento](help/README.md) · [Pruebas y límites visuales](help/VALIDATION.md). La suite local completa pasó 221 funciones; la ayuda no amplía las garantías de fidelidad documental, modelos, Atajos ni versiones de macOS de la matriz existente.
 
 ## Revisión de fiabilidad 2.3.2
 
