@@ -52,6 +52,7 @@ struct WorkspaceView: View {
         .background(WorkbenchWindowCapture().frame(width:0,height:0))
         .toolbar {
             ToolbarItemGroup {
+                HelpButton(topic: HelpCatalog.workspaceTopic(store.selectedSection))
                 Button { RingController.shared.show(files: store.files, at: NSEvent.mouseLocation, mode: .click) } label: { Label("Acciones", systemImage: "slider.horizontal.3") }.disabled(store.files.isEmpty)
                 Button { store.pasteFiles() } label: { Label("Portapapeles", systemImage: "doc.on.clipboard") }
                 Button { store.chooseFiles() } label: { Label("Añadir archivos", systemImage: "plus") }

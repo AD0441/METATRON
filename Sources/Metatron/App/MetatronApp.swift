@@ -21,6 +21,12 @@ import MetatronWorkflow
             CommandGroup(after:.appVisibility) {
                 Button("Controles de la barra de menús…") {AppDelegate.current?.showStatusMenu()}.keyboardShortcut("m",modifiers:[.command,.control,.option])
             }
+            CommandGroup(replacing: .help) {
+                Button(L("METATRON Help")) { HelpWindowController.shared.show() }.keyboardShortcut("?", modifiers: .command)
+                Button(L("Getting started")) { HelpWindowController.shared.show("start") }
+                Button(L("Troubleshooting")) { HelpWindowController.shared.show("troubleshooting") }
+                Button(L("Glossary")) { HelpWindowController.shared.show("glossary") }
+            }
             CommandGroup(after: .help) {
                 if DemoCapture.directory != nil { Button("Guardar captura de demostración") { DemoCapture.take() }.keyboardShortcut("s", modifiers: [.command,.shift,.option]) }
             }

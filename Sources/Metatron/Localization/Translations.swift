@@ -2,6 +2,19 @@
 /// translate the values and add a case to `AppLanguage`.
 enum Translations {
     static let es: [String: String] = [
+        "Save demo CSV…": "Guardar CSV de ejemplo…",
+        "Only new matching files are processed. Choose a subfolder or a different output folder; existing files are kept.": "Solo se procesan archivos nuevos compatibles. Elige una subcarpeta u otra carpeta de salida; los archivos existentes se conservan.",
+        "Local Office conversions; review fonts, tables and page breaks.": "Conversiones locales de Office; revisa fuentes, tablas y saltos de página.",
+        "Help": "Ayuda",
+        "METATRON Help": "Ayuda de METATRON",
+        "Getting started": "Primeros pasos",
+        "Troubleshooting": "Problemas frecuentes",
+        "Glossary": "Glosario",
+        "Search help": "Buscar en la ayuda",
+        "Open help for this section": "Abrir ayuda de esta sección",
+        "No topics found. Try a file format, a button label or a symptom.": "No se encontraron temas. Prueba con un formato, una etiqueta o un síntoma.",
+        "Help is unavailable": "La ayuda no está disponible",
+        "The help files are missing. Reinstall the complete METATRON application.": "Faltan los archivos de ayuda. Reinstala la aplicación METATRON completa.",
         "Audio to Text · Apple local": "Audio a texto · Apple local",
         "Transcribe locally with Apple Speech · macOS 26+": "Transcribe localmente con Apple Speech · macOS 26+",
         // Ring and actions

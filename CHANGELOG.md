@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 2.4.0 · Ayuda integrada (sin publicación de release)
+
+- Ayuda local en español e inglés, con búsqueda, enlaces entre temas y glosario, desde el menú Ayuda, la barra superior y Ajustes.
+- Guías por tarea y CSV sintético para empezar; requisitos, permisos, motores opcionales y límites explicados con las etiquetas reales de la interfaz.
+- Aclaraciones de vigilancia de carpetas y conversión Office para evitar prometer destinos o fidelidad que el motor no garantiza.
+- El paquete incluye ambos manuales y el ejemplo; las comprobaciones detectan recursos faltantes, enlaces rotos y divergencias de la documentación exportada.
+
 ## 2.3.3 · 2 de diciembre de 2026
 
 - Finalización única de lotes; la Papelera solo se usa tras éxito completo. Las transcripciones conservan cada grabación incluso en selecciones mixtas.

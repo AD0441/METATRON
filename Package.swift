@@ -6,7 +6,7 @@ let package = Package(
     targets: [
         .target(name: "MetatronCore", swiftSettings: [.swiftLanguageMode(.v5)]),
         .target(name: "MetatronWorkflow", dependencies: ["MetatronCore"], swiftSettings: [.swiftLanguageMode(.v6), .enableUpcomingFeature("NonisolatedNonsendingByDefault")]),
-        .executableTarget(name: "Metatron", dependencies: ["MetatronCore", "MetatronWorkflow"], swiftSettings: [.swiftLanguageMode(.v6), .defaultIsolation(MainActor.self), .enableUpcomingFeature("NonisolatedNonsendingByDefault")]),
+        .executableTarget(name: "Metatron", dependencies: ["MetatronCore", "MetatronWorkflow"], resources: [.copy("Help/HelpContent")], swiftSettings: [.swiftLanguageMode(.v6), .defaultIsolation(MainActor.self), .enableUpcomingFeature("NonisolatedNonsendingByDefault")]),
         .executableTarget(name: "MetatronCLI", dependencies: ["MetatronCore", "MetatronWorkflow"], swiftSettings: [.swiftLanguageMode(.v6)]),
         .testTarget(name: "MetatronCLITests", dependencies: ["MetatronCLI", "MetatronCore", "MetatronWorkflow"], swiftSettings: [.swiftLanguageMode(.v6)]),
         .testTarget(name: "MetatronAppTests", dependencies: ["Metatron", "MetatronCore", "MetatronWorkflow"], swiftSettings: [.swiftLanguageMode(.v6)]),

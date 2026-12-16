@@ -45,6 +45,12 @@ La [comparativa con Kumquat, Tangerine y las versiones anteriores](docs/COMPARIS
 
 **Versión: [METATRON 2.3.3](https://github.com/AD0441/METATRON/releases/tag/v2.3.3), build 14, para Apple Silicon.** Añade Excel por hojas, comprobaciones de salida y respuesta contextual más rápida, junto con correcciones de metadatos y bandejas. Conserva transcripción local, destino configurable y comprobante JSON opcional. La firma sigue siendo local ad hoc. Consulta las [notas y límites de la entrega](docs/RELEASE-2.3.3.md).
 
+## Ayuda de uso · español e inglés
+
+La ayuda de la próxima entrega se abre en **Ayuda → Ayuda de METATRON / Help → METATRON Help**, desde el icono superior o con el signo de interrogación de la barra y de Ajustes. Incluye búsqueda, guías por tarea, glosario y resolución de problemas; funciona sin conexión y sigue el idioma elegido en la app (español/inglés; otros idiomas usan inglés).
+
+[Manual en español](docs/help/es.md) · [English manual](docs/help/en.md) · [Mantenimiento y validación](docs/help/README.md). Las guías conservan las etiquetas españolas que algunas pantallas todavía muestran con la interfaz inglesa.
+
 ## Audio a texto · Apple local
 
 Transcribe archivos de audio a **TXT o Markdown** con Apple Speech local. Requiere macOS 26 y un Mac compatible; el idioma se elige en **Ajustes → Documentos → Audio a texto**. La descarga del modelo es explícita. Conserva el audio original e integra recetas, carpetas vigiladas y CLI. No genera resumen. [Guía y validación](docs/AUDIO-TRANSCRIPTION.md).

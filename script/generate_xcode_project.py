@@ -13,7 +13,7 @@ sources=[];resources=[];children=[]
 for path in sorted((root/"Sources/Metatron").rglob("*.swift")):
  name=str(path.relative_to(root));file=ref(name,"sourcecode.swift");children.append(file)
  sources.append(add("build:"+name,"PBXBuildFile",fileRef=file))
-for name,kind in [("Resources/AppIcon.icns","image.icns"),("LICENSE","text")]:
+for name,kind in [("Resources/AppIcon.icns","image.icns"),("LICENSE","text"),("Sources/Metatron/Help/HelpContent","folder")]:
  file=ref(name,kind);children.append(file);resources.append(add("build:"+name,"PBXBuildFile",fileRef=file))
 product=add("product","PBXFileReference",explicitFileType="wrapper.application",includeInIndex="0",path="METATRON.app",sourceTree="BUILT_PRODUCTS_DIR")
 products=add("products","PBXGroup",children=[product],name="Products",sourceTree="<group>")
