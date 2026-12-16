@@ -82,9 +82,12 @@ struct SettingsView: View {
             // The title stays put and each pane's Form does its own (lazy) scrolling.
             // Wrapping Forms in a ScrollView made SwiftUI lay out every row at once, which lagged.
             VStack(alignment: .leading, spacing: 0) {
-                Text(selection.pane.title)
-                    .font(.system(size: 22, weight: .semibold))
-                    .padding(.horizontal, 28).padding(.top, 34).padding(.bottom, 4)
+                HStack {
+                    Text(selection.pane.title).font(.system(size: 22, weight: .semibold))
+                    Spacer()
+                    HelpButton(topic: HelpCatalog.settingsTopic(selection.pane)).labelStyle(.iconOnly)
+                }
+                .padding(.horizontal, 28).padding(.top, 34).padding(.bottom, 4)
                 Group {
                     switch selection.pane {
                     case .general: GeneralPane()
@@ -686,7 +689,7 @@ private struct AutomationPane: View {
             } header: {
                 Text(L("Watch folders"))
             } footer: {
-                Text(L("Only files that fit the action are converted; results are saved next to them."))
+                Text(L("Only new matching files are processed. Choose a subfolder or a different output folder; existing files are kept."))
                     .foregroundStyle(.secondary)
             }
 
@@ -784,7 +787,7 @@ private struct EnginesPane: View {
             Section {
                 row("FFmpeg", installed: engines.ffmpeg, adds: L("WebM, MKV, AVI, FLV and other video; MP3, OGG, OPUS; frames and GIFs from any video"),
                     command: "brew install ffmpeg", link: "https://ffmpeg.org")
-                row("LibreOffice", installed: engines.soffice, adds: L("Excel, PowerPoint, Keynote, Numbers and Pages to PDF; Word to PDF with exact layout"),
+                row("LibreOffice", installed: engines.soffice, adds: L("Local Office conversions; review fonts, tables and page breaks."),
                     command: nil, link: "https://www.libreoffice.org/download/download-libreoffice/")
                 row("Ghostscript", installed: engines.ghostscript, adds: L("Much better PDF compression that keeps text selectable"),
                     command: "brew install ghostscript", link: "https://ghostscript.com")

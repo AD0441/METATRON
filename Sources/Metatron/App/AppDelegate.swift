@@ -222,6 +222,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(item(settings.showDockIcon ? "Ocultar icono del Dock" : "Mostrar icono en el Dock",#selector(toggleDock),""))
         menu.addItem(item(L("Settings…"), #selector(openSettings), ","))
         menu.addItem(item(L("Welcome Screen"), #selector(openWelcome), ""))
+        menu.addItem(item(L("METATRON Help"), #selector(openHelp), ""))
         menu.addItem(item("Ver versiones de METATRON…", #selector(checkUpdates), ""))
         menu.addItem(.separator())
         menu.addItem(item("Salir METATRON completamente", #selector(quit), "q"))
@@ -253,6 +254,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         DispatchQueue.main.async {menu.popUp(positioning:nil,at:point,in:nil)}
     }
 
+    @objc private func openHelp() { HelpWindowController.shared.show() }
     @objc private func openWorkbench() { WorkbenchPresentation.show() }
     @objc private func openRecipes() { WorkbenchPresentation.show(section:"recipes") }
     @objc private func openActivity() { WorkbenchPresentation.show(section:"activity") }

@@ -13,6 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Toolchain
         run: swift --version
+      - name: Keep bundled and Markdown help in sync
+        run: python3 script/export_help.py --check
       - name: Isolate native panel lifecycle
         run: python3 script/ci_test.py --diagnostics dist/ci-diagnostics/panels -- ./script/test.sh --filter FloatingShelfTests
       - name: All Core, Workflow and application regression tests

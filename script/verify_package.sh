@@ -15,8 +15,12 @@ from pathlib import Path
 app=Path(sys.argv[1]);expected=plistlib.loads(Path(sys.argv[2]).read_bytes());info=plistlib.loads((app/'Contents/Info.plist').read_bytes())
 for key in ('CFBundleIdentifier','CFBundleShortVersionString','CFBundleVersion','LSMinimumSystemVersion','LSMultipleInstancesProhibited'):
     if info.get(key)!=expected.get(key):raise SystemExit('Package metadata mismatch: '+key)
-for name in ('AppIcon.icns','LICENSE'):
+for name in ('AppIcon.icns','LICENSE','HelpContent/es.json','HelpContent/en.json','HelpContent/demostracion.csv'):
     if not (app/'Contents/Resources'/name).is_file():raise SystemExit('Missing resource: '+name)
+for code in ('es', 'en'):
+    book=json.loads((app/'Contents/Resources/HelpContent'/ (code+'.json')).read_text())
+    if book.get('language') != code or len(book.get('articles', [])) < 21:
+        raise SystemExit('Incomplete help resource: '+code)
 metadata=app/'Contents/Resources/Metadata.appintents/extract.actionsdata'
 if not metadata.is_file():raise SystemExit('Missing extracted App Intents metadata')
 actions=json.loads(metadata.read_text()).get('actions',{})
