@@ -1,0 +1,959 @@
+{
+  "language": "es",
+  "title": "Ayuda de METATRON",
+  "notice": "La ayuda funciona sin conexión. Varias pantallas conservan etiquetas en español aunque elijas English: las guías usan el texto que verás. Para cambiar el idioma: Ajustes → General → Idioma; elige Español o English.",
+  "groups": [
+    {
+      "id": "start",
+      "title": "Primeros pasos"
+    },
+    {
+      "id": "tasks",
+      "title": "Cómo se usa"
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Problemas frecuentes"
+    },
+    {
+      "id": "requirements",
+      "title": "Datos y requisitos"
+    },
+    {
+      "id": "glossary",
+      "title": "Glosario"
+    }
+  ],
+  "articles": [
+    {
+      "id": "start",
+      "group": "start",
+      "title": "Conseguir tu primer resultado",
+      "summary": "METATRON convierte y transforma archivos, ejecuta recetas de varios pasos y permite mover archivos a carpetas guardadas. Empieza con una tabla pequeña; no necesitas usar la rueda ni instalar motores adicionales.",
+      "keywords": [
+        "CSV",
+        "Markdown",
+        "primer resultado",
+        "first result",
+        "inicio",
+        "start"
+      ],
+      "sections": [
+        {
+          "id": "first-result",
+          "title": "De un CSV a Markdown",
+          "steps": [
+            "Pulsa **Guardar CSV de ejemplo…** en esta ayuda. Guarda **demostracion.csv** en una carpeta de prueba que puedas encontrar, por ejemplo Documentos/Prueba METATRON. Contiene dos cursos ficticios: Fisica, 24; Quimica, 18.",
+            "Abre la ventana principal. Si solo ves el icono superior de METATRON, haz clic en él y elige **Abrir METATRON**. En la barra lateral entra a **Convertir**. Si ya hay archivos preparados, pulsa **Quitar todos** antes de añadir el CSV: las selecciones se acumulan.",
+            "Pulsa **Elegir archivos…** y selecciona demostracion.csv. En **Qué quieres hacer**, abre el selector de receta y elige **Documento a Markdown**.",
+            "Revisa **Destino**. Si quieres cambiarlo, pulsa **Cambiar…** y sigue [Elegir dónde guardar](metatron-help://saving). La carpeta indicada en una receta tiene prioridad sobre Ajustes.",
+            "Pulsa **Simular**. Revisa la ruta en **Simulación · sin modificar archivos**. La simulación no genera el archivo ni predice su peso final.",
+            "Pulsa **Ejecutar receta**. Entra a **Actividad**; al completar, pulsa **Mostrar resultados**. Abre el archivo .md con un editor de texto y comprueba que aparecen Fisica, Quimica, 24 y 18."
+          ]
+        },
+        {
+          "id": "result",
+          "title": "Qué deberías obtener",
+          "body": "Con los ajustes iniciales, obtendrás **demostracion-metatron.md** junto al CSV. Un nombre ocupado recibe un número. Puede aparecer también metatron-<UUID>.json si está activado el comprobante. El CSV se conserva en este flujo. [Markdown](metatron-help://glossary#markdown), [comprobante](metatron-help://glossary#receipt) y [salida verificada](metatron-help://glossary#verification) se explican en el glosario."
+        },
+        {
+          "id": "find-help",
+          "title": "Volver a encontrar instrucciones",
+          "body": "Abre **Ayuda de METATRON** en el menú **Ayuda** de macOS o en el menú del icono superior. El botón de signo de interrogación de la barra abre la guía de la pantalla actual; Ajustes tiene otro junto al título. Usa **Buscar en la ayuda**: puedes escribir un formato, una etiqueta o un síntoma, como JSON, Simular o audio. Los enlaces de la ayuda abren otros temas y términos. Si eliges un idioma distinto de español o inglés, la ayuda se muestra en inglés."
+        }
+      ]
+    },
+    {
+      "id": "convert",
+      "group": "tasks",
+      "title": "Convertir archivos y revisar la salida",
+      "summary": "Prepara archivos en Convertir y elige una acción rápida o una receta. Las opciones se filtran según la selección y los pasos anteriores.",
+      "keywords": [
+        "batch",
+        "lote",
+        "JPG",
+        "PNG",
+        "CSV",
+        "Markdown",
+        "portapapeles",
+        "clipboard"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Convertir con una receta",
+          "steps": [
+            "En **Convertir**, pulsa **Elegir archivos…** o **Añadir archivos** (⌘O). Puedes arrastrar archivos desde Finder. **Quitar todos** limpia la selección, no borra los archivos.",
+            "Elige una receta compatible en **Qué quieres hacer**. Para nuestro CSV, usa **Documento a Markdown**; para imágenes, **Preparar para la web** ajusta a 1600 px, quita metadatos y convierte a WebP.",
+            "Revisa los pasos y **Destino**. **Editar esta receta** abre su configuración. Activa **Copiar resultado al terminar** si quieres copiar el primer resultado al portapapeles.",
+            "Pulsa **Simular** (⇧⌘R) y revisa las advertencias. Luego pulsa **Ejecutar receta** (⌘↩). Abre **Actividad** para ver el progreso, los errores y **Mostrar resultados**."
+          ]
+        },
+        {
+          "id": "quick",
+          "title": "Hacer una sola operación",
+          "body": "Con archivos preparados, abre **Conversión o herramienta rápida** y elige un formato, por ejemplo **Markdown**, o una herramienta. También puedes pulsar **Acciones** o ⌘K para abrir la presentación contextual. El menú rápido y la rueda no son el editor de recetas. [Ver presentaciones y gestos](metatron-help://context)."
+        },
+        {
+          "id": "result",
+          "title": "Interpretar el resultado",
+          "body": "Actividad muestra duración en segundos, peso de entrada/salida y cantidad de resultados; un comprobante puede contarse como resultado adicional. **Salida verificada** comprueba aspectos de lectura, estructura e integridad, no fidelidad visual. Abre el documento, imagen o audio antes de compartirlo. Un lote puede tener trabajos correctos y fallidos; revisa cada fila. [Recuperación y cancelación](metatron-help://activity)."
+        },
+        {
+          "id": "clipboard",
+          "title": "Añadir archivos desde el portapapeles",
+          "body": "**Portapapeles** o **Añadir del portapapeles** (⇧⌘V) acepta archivos copiados en Finder o una imagen; no texto arbitrario. Una imagen se guarda como TIFF en Clipboard/Captura-<identificador>.tiff dentro del perfil local. **Restaurar portapapeles** solo funciona si METATRON guardó un contenido anterior al copiar un resultado."
+        }
+      ]
+    },
+    {
+      "id": "saving",
+      "group": "tasks",
+      "title": "Elegir carpeta de salida y comprobantes",
+      "summary": "Puedes guardar junto al original, en una subcarpeta o en una carpeta elegida. El comprobante JSON es opcional.",
+      "keywords": [
+        "JSON",
+        "carpeta",
+        "folder",
+        "destino",
+        "output",
+        "receipt",
+        "comprobante"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Configurar el destino general",
+          "steps": [
+            "Abre **Ajustes… → Guardado**. Desde Convertir también puedes usar **Destino → Cambiar…**.",
+            "En **Guardar resultados**, elige **Junto al original**, **En una subcarpeta** o **En una carpeta que yo elija**. Para subcarpeta, indica **Nombre de la subcarpeta** (por defecto METATRON); para carpeta fija, usa **Elegir…**.",
+            "En **Comprobante de conversión**, activa o desactiva **Guardar comprobante JSON junto al resultado**. El cambio se guarda automáticamente.",
+            "Vuelve a Convertir. Revisa **Destino** y ejecuta **Simular** otra vez antes de convertir."
+          ]
+        },
+        {
+          "id": "priority",
+          "title": "Si una receta guarda en otra carpeta",
+          "body": "En **Recetas → Salida → Carpeta**, una carpeta elegida expresamente tiene prioridad sobre el destino general. Pulsa **Restablecer** allí para volver a usar Ajustes. Si la carpeta no permite escritura o el disco está lleno, el trabajo fallará; elige una carpeta de prueba accesible y reintenta. Un nombre ocupado recibe un número para evitar sobrescribir."
+        },
+        {
+          "id": "json",
+          "title": "Qué archivos JSON son opcionales",
+          "body": "El comprobante **metatron-<UUID>.json** registra la operación y hashes de salida. Desactivarlo no borra comprobantes previos ni impide la verificación de Actividad. Los paquetes documentales siguen creando archivos de contenido y **procedencia.json**, y una comparación PDF crea **comparacion.json**: forman parte de esos resultados, no del comprobante opcional."
+        },
+        {
+          "id": "originals",
+          "title": "Conservar los originales",
+          "body": "Para empezar, deja desactivado **Mover el original a la Papelera**. Esta preferencia se aplica a acciones rápidas tras completarse todo el lote correctamente, no es una regla universal de todas las recetas. Los errores o la cancelación mantienen originales del lote; la transcripción protege las grabaciones. Mover a favoritos sí mueve el original. [Distinguir los tipos de Deshacer](metatron-help://activity#undo)."
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "group": "tasks",
+      "title": "Usar el Cubo, la ruleta y el menú superior",
+      "summary": "Las seis presentaciones comparten las acciones compatibles; elige la que te resulte más fácil de apuntar o buscar.",
+      "keywords": [
+        "ruleta",
+        "wheel",
+        "cubo",
+        "bubbles",
+        "burbujas",
+        "Finder",
+        "Dock",
+        "pausa",
+        "trigger",
+        "Escape"
+      ],
+      "sections": [
+        {
+          "id": "presentation",
+          "title": "Elegir una presentación",
+          "steps": [
+            "Abre **Ajustes… → General → Presentación**. Elige **Cubo de Metatrón**, **Ruleta clásica**, **Menú compacto**, **Panel flotante**, **Paleta de comandos** o **Burbujas**.",
+            "En Convertir, prepara un archivo y pulsa **Acciones** o ⌘K. Haz clic en una acción. En Paleta de comandos puedes buscar, elegir con ↑/↓ y ejecutar con ↩.",
+            "En rueda, Cubo o Burbujas, pulsa el centro para cambiar de categoría. Las categorías son **Convertir**, **Herramientas**, **Acciones**, **Destinos**, **Recetas** y **Documentos**. Pulsa Escape para cerrar."
+          ]
+        },
+        {
+          "id": "finder",
+          "title": "Arrastrar desde Finder o usar su selección",
+          "body": "Con METATRON activa, arrastra un archivo un poco y, sin soltarlo, pulsa la tecla de activación; por defecto **⇧**. Suéltalo sobre una acción. Pulsar otra vez la tecla al arrastrar cambia de categoría. La tecla se configura en **General → Tecla de activación**. Para archivos seleccionados en Finder usa **⌃⌥K** si habilitaste el atajo; requiere permiso para controlar Finder. ⌘K pertenece a la ventana principal y no es ese atajo. Si un formato no aparece, [revisa compatibilidad](metatron-help://troubleshooting#missing-action). La rueda limita a 12 elementos por categoría; usa Menú, Panel o Paleta para consultar listas más largas."
+        },
+        {
+          "id": "background",
+          "title": "Cerrar una ventana, pausar o salir",
+          "body": "Cerrar la ventana principal mantiene METATRON en segundo plano. En el icono superior, **Abrir METATRON** la recupera; **Pausar automatizaciones** detiene la vigilancia/activación y **Reanudar automatizaciones** las reanuda. **Dejar en segundo plano (ocultar Dock)** oculta el Dock y las ventanas. **Mostrar icono en el Dock** lo recupera. Para terminar el proceso, usa **Salir METATRON completamente**. Una segunda apertura utiliza la instancia existente. Los archivos que llegan a carpetas vigiladas durante una pausa no se recuperan automáticamente al reanudar."
+        }
+      ]
+    },
+    {
+      "id": "recipes",
+      "group": "tasks",
+      "title": "Crear y reutilizar una receta",
+      "summary": "Una receta encadena pasos en orden. Puedes guardar una secuencia para repetirla sin elegir cada operación de nuevo.",
+      "keywords": [
+        "recipe",
+        "receta",
+        "paso",
+        "step",
+        "chain",
+        "1600",
+        "JPG"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Crear una receta a partir de pasos",
+          "steps": [
+            "Antes de editar, vuelve a **Convertir**; si ya hay archivos preparados, pulsa **Quitar todos**. Prepara solo una imagen de prueba. Entra a **Recetas** y pulsa **Nueva receta**. Escribe Imagen para correo en **Nombre de la receta**.",
+            "La receta nueva empieza con **Convertir a JPG**. Conserva o quita ese paso con **Quitar paso**. En **Archivos de entrada** puedes limitar los tipos admitidos.",
+            "En **Pasos · se ejecutan en este orden**, usa **Añadir paso** y **Añadir**. Para una imagen, añade **Redimensionar · 1920 px** y establece **Lado mayor (px)** en 1600. Usa **Subir paso** para ponerlo antes de Convertir a JPG.",
+            "Ajusta **Salida → Sufijo**, **Calidad**, metadatos y carpeta si corresponde. Los cambios se guardan automáticamente; no hay un botón Guardar.",
+            "Vuelve a **Convertir**, comprueba que solo está la imagen de prueba, elige tu receta, pulsa **Simular** y después **Ejecutar receta**. Comprueba el archivo desde Actividad."
+          ]
+        },
+        {
+          "id": "reuse",
+          "title": "Importar, exportar y elegir pasos",
+          "body": "Los botones de importar/exportar de Recetas usan archivos **.metatron.json**. Revisa una receta importada antes de ejecutarla, especialmente sus pasos y carpeta de salida. Las rutas de motores ejecutables importadas no se confían ni se aplican: los motores se configuran localmente en Ajustes. La lista de pasos cambia según los archivos preparados y la salida del paso anterior; no todos se pueden combinar. Para pasos interactivos como recortar, inicia la herramienta desde las acciones contextuales."
+        },
+        {
+          "id": "result",
+          "title": "Resultados de una cadena",
+          "body": "La salida de cada paso alimenta al siguiente; se publican los resultados finales. Una tarea pesada se procesa a la vez. Si hay errores, revisa cada trabajo antes de reintentar: los trabajos anteriores del lote pueden haber terminado. **Limitar tamaño** intenta cumplir un máximo en KB decimales y puede fallar si no puede alcanzarlo; no garantiza mantener la calidad inicial. [Entender los límites y unidades](metatron-help://glossary#size)."
+        }
+      ]
+    },
+    {
+      "id": "images",
+      "group": "tasks",
+      "title": "Preparar imágenes, comprimir y anotar",
+      "summary": "Convierte imágenes, cambia dimensiones, quita metadatos o guarda una copia anotada. Revisa transparencia y legibilidad antes de compartir.",
+      "keywords": [
+        "image",
+        "imagen",
+        "WebP",
+        "PNG",
+        "JPG",
+        "EXIF",
+        "anotar",
+        "redact",
+        "Metal"
+      ],
+      "sections": [
+        {
+          "id": "web",
+          "title": "Preparar una imagen para la web",
+          "steps": [
+            "Añade una imagen a **Convertir** y elige **Preparar para la web**. Revisa los pasos: 1600 px de lado mayor, quitar metadatos y WebP.",
+            "Si WebP no está disponible en el equipo, revisa **Rendimiento y motores**. Puedes crear otra receta con PNG o JPG en lugar de WebP.",
+            "Pulsa **Simular** y **Ejecutar receta**. En Actividad usa **Mostrar resultados**; abre la imagen y compara dimensiones, peso y aspecto con el original."
+          ]
+        },
+        {
+          "id": "markup",
+          "title": "Guardar una copia anotada",
+          "steps": [
+            "Prepara una sola imagen y abre **Acciones** (⌘K). En la categoría **Acciones**, elige **Anotar imagen**.",
+            "En **Herramienta**, elige **Lápiz**, **Rectángulo**, **Ocultar región** o **Texto**. Dibuja o arrastra sobre la imagen; para Texto, completa **Texto de la anotación**. **Deshacer trazo** retira el último trazo.",
+            "Pulsa **Guardar copia**. El mensaje **Copia añadida a Actividad. Revisa la salida antes de compartir.** confirma que se añadió el trabajo. Revisa la nueva PNG en Actividad y asegúrate de que toda información sensible está cubierta."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Elegir calidad y formato",
+          "body": "**Ajustes → Calidad** controla calidad, dimensiones y metadatos generales; una receta puede tener sus propios valores. JPG y BMP aplanan la transparencia sobre blanco. Pasar GIF, TIFF multipágina o imágenes animadas a un formato estático puede conservar solo una imagen. Quitar EXIF no garantiza anonimizar lo visible, el nombre o todo metadato de cualquier formato. Vision permite OCR y recorte de sujetos localmente cuando el equipo lo admite; no necesita el asistente generativo. [EXIF](metatron-help://glossary#metadata) · [Transparencia](metatron-help://glossary#alpha) · [Calidad](metatron-help://glossary#quality)."
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "group": "tasks",
+      "title": "Extraer texto y preparar documentos",
+      "summary": "Elige texto, Markdown, PDF o un paquete documental según lo que necesites conservar. La conversión no garantiza copiar exactamente el diseño.",
+      "keywords": [
+        "Word",
+        "PDF",
+        "OCR",
+        "Markdown",
+        "DOCX",
+        "LibreOffice",
+        "Docling",
+        "MarkItDown",
+        "tables",
+        "tablas"
+      ],
+      "sections": [
+        {
+          "id": "text",
+          "title": "Obtener Markdown o texto de un PDF",
+          "steps": [
+            "En **Convertir**, añade un PDF desbloqueado o una imagen con texto. Elige **PDF a texto editable** para un PDF; para Markdown usa **Documento a Markdown** o **Documento para análisis**.",
+            "**Documento para análisis** usa el paso **Documento estructurado · native**. En **Recetas**, puedes cambiar **Motor documental** a un motor local instalado; no hace falta para el modo nativo.",
+            "Pulsa **Simular**, ejecuta y abre el resultado desde Actividad. Revisa nombres, cifras, columnas y orden de lectura contra el original: OCR y tablas inferidas pueden equivocarse."
+          ]
+        },
+        {
+          "id": "packages",
+          "title": "Qué contiene un paquete documental",
+          "body": "El motor nativo de Documento para análisis genera **documento.md** y **procedencia.json**. Para PDF e imágenes añade **estructura.json**; para PDF añade vistas de páginas y puede extraer imágenes raster incrustadas compatibles. Las tablas CSV no se extraen automáticamente: usa por separado el paso **Extraer tablas a CSV**. Esta extracción infiere columnas por posiciones y necesita revisión; no garantiza reconocimiento estructural. **Paquete de investigación** también reúne extracción documental según sus pasos. El modo documental estructurado limita la entrada a **50 MB (50.000.000 bytes)** y los PDF a **40 páginas**, desbloqueados. Divide archivos mayores. Sus archivos internos permanecen aunque desactives el comprobante opcional. [OCR](metatron-help://glossary#ocr) · [Procedencia](metatron-help://glossary#provenance)."
+        },
+        {
+          "id": "word",
+          "title": "Convertir Word a PDF o combinar documentos",
+          "body": "Para Word → PDF, elige **PDF** en **Conversión o herramienta rápida** o una receta **Convertir a PDF** compatible. El motor nativo usa la vista previa local de macOS; LibreOffice es opcional. La preferencia **Usar LibreOffice para Word → PDF si está instalado** está en Calidad. Revisa logos, fuentes, tablas y saltos de página con cualquiera de los motores, también con LibreOffice. Para unir formatos admitidos, prepara varios archivos y usa **Combinar documentos en un PDF**; publica un PDF combinado con el sufijo de la receta; consulta **Mostrar resultados** para su nombre y ruta. PDF bloqueados o archivos dañados requieren solución previa."
+        },
+        {
+          "id": "compression",
+          "title": "Comprimir y anonimizar con cuidado",
+          "body": "En **Calidad → Comprimir PDF**, **Máximo: las páginas se vuelven imágenes** rasteriza las páginas y pierde texto seleccionable y estructura, incluso con Ghostscript. **Equilibrado: el texto se puede seleccionar** intenta preservar el texto; comprueba la salida. **Anonimizar texto en PDF** también cambia la representación para retirar texto encontrado; revisa todas las páginas y las coincidencias antes de compartir. El OCR nativo usa español/inglés; encabezados y avisos generados pueden permanecer en español con interfaz inglesa."
+        }
+      ]
+    },
+    {
+      "id": "spreadsheets",
+      "group": "tasks",
+      "title": "Convertir hojas de Excel y tablas",
+      "summary": "Las conversiones tabulares conservan datos básicos; no sustituyen un libro Excel con fórmulas, macros, gráficos y diseño.",
+      "keywords": [
+        "Excel",
+        "XLSX",
+        "CSV",
+        "JSON",
+        "hojas",
+        "sheets",
+        "formula"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Elegir hojas y convertir",
+          "steps": [
+            "Añade un **XLSX** a Convertir. Elige **Documento a Markdown**, **Tabla para Excel** cuando corresponda, o una acción rápida CSV/JSON/HTML compatible.",
+            "Abre **Ajustes → Calidad → Excel · conversiones tabulares** para la selección general de hojas. Una receta puede definir su selección en **Excel · conversiones tabulares nativas** y prevalece sobre el valor general.",
+            "En **Hoja a exportar**, elige **Primera hoja visible**, **Hoja activa**, **Por nombre** o **Todas las hojas**. Para Por nombre, completa **Nombre exacto de la hoja**. Todas las hojas incluye las ocultas. Revisa la selección en **Simular** antes de ejecutar.",
+            "Ejecuta y abre todos los resultados desde Actividad. Para formatos de una sola tabla, varias hojas pueden generar archivos separados. Verifica nombres, orden, filas, tildes y valores."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Interpretar los valores exportados",
+          "body": "El modo nativo de XLSX usa valores almacenados y no recalcula fórmulas; un valor calculado desactualizado puede seguir desactualizado. No conserva macros, gráficos ni todo el formato. XLS antiguo y otros formatos Office pueden requerir LibreOffice. La selección de hojas XLSX requiere el motor **Nativo (Vision/PDFKit)** cuando usas Documento estructurado; otro motor no respeta esa selección y se rechaza. [CSV](metatron-help://glossary#csv) · [JSON](metatron-help://glossary#json). Se leen como máximo un millón de celdas seleccionadas; las fechas pueden aparecer como valores internos y las fórmulas sin un resultado guardado pueden quedar vacías."
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "group": "tasks",
+      "title": "Transcribir audio a texto o Markdown",
+      "summary": "La transcripción usa Apple Speech en el equipo. Produce texto, sin resumen ni separación garantizada de hablantes.",
+      "keywords": [
+        "audio",
+        "speech",
+        "TXT",
+        "Markdown",
+        "transcribir",
+        "transcribe",
+        "es-CL",
+        "modelo",
+        "model"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Preparar el idioma y transcribir",
+          "steps": [
+            "Abre **Ajustes → Documentos → Audio a texto · Apple local**. Necesitas macOS 26 o posterior, hardware compatible con SpeechTranscriber y un idioma admitido.",
+            "Elige **Idioma del audio** (inicialmente es-CL). Espera la comprobación. Si falta el modelo, pulsa **Descargar idioma desde Apple…**; esta acción sí requiere Internet y es explícita.",
+            "Añade un audio a Convertir. Elige **Audio a texto · Apple local** o **Audio a Markdown · Apple local**. También puedes elegir TXT/Markdown en acciones rápidas o **Audio a texto · Apple local** en Herramientas.",
+            "Ejecuta la receta y sigue el progreso en Actividad. Si necesitas detenerla, pulsa **Cancelar trabajo**. Abre el TXT o .md desde **Mostrar resultados** y compara nombres, cifras y puntuación con la grabación."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Requisitos, privacidad y límites",
+          "body": "Una vez instalado el modelo, la transcripción funciona localmente y no descarga modelos automáticamente al convertir. No graba micrófono ni sonido del sistema, ni solicita Accesibilidad para transcribir archivos. El audio original se conserva aun si activaste enviarlo a la Papelera. Cada archivo admite hasta **4 horas** y **1.000.000 de caracteres** reconocidos; los excesos se rechazan. Formatos que AVFoundation no puede leer requieren FFmpeg para preparar un WAV temporal local. Una cancelación antes de confirmar no publica texto parcial. Para otro idioma, configura una receta con **Idioma del audio (vacío = Ajustes; ej. es-CL)**; no hay detección multilingüe garantizada."
+        }
+      ]
+    },
+    {
+      "id": "organize",
+      "group": "tasks",
+      "title": "Mover archivos a carpetas favoritas",
+      "summary": "Guarda destinos y mueve los originales con un clic. Este flujo cambia su ubicación; no crea una copia de conversión.",
+      "keywords": [
+        "destino",
+        "favorite",
+        "move",
+        "mover",
+        "directory",
+        "carpeta"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Guardar un destino y mover",
+          "steps": [
+            "Abre **Ajustes → Organización → Añadir carpeta…**. Selecciona una o varias carpetas y confirma **Guardar destinos**.",
+            "Edita **Nombre del destino** para reconocer cada carpeta. Las flechas cambian su orden; **Quitar favorito; conserva la carpeta** retira solo el acceso.",
+            "En **Convertir**, prepara un archivo de prueba. En **Mover a favoritos**, pulsa el nombre del destino. También aparece en la categoría **Destinos** de las acciones contextuales.",
+            "Comprueba que el archivo está en la carpeta elegida. Para revertir el último movimiento, abre **Actividad → Deshacer movimiento** y verifica que volvió a su ubicación inicial."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Alcance de Deshacer movimiento",
+          "body": "Solo se conserva el registro del último movimiento; el siguiente lo reemplaza. Deshacer no sobrescribe un archivo ajeno que ahora ocupe la ubicación original. Antes de mover archivos importantes, prueba con uno sintético y comprueba destino y permisos. [Diferencias con Deshacer una conversión](metatron-help://activity#undo)."
+        }
+      ]
+    },
+    {
+      "id": "automation",
+      "group": "tasks",
+      "title": "Procesar archivos nuevos de una carpeta",
+      "summary": "Una regla aplica una receta a archivos nuevos mientras METATRON está abierta y la automatización está activa.",
+      "keywords": [
+        "watch",
+        "folder",
+        "carpeta",
+        "automatización",
+        "CLI",
+        "Atajos",
+        "Shortcuts",
+        "PATH"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Crear una regla y probarla",
+          "steps": [
+            "Crea una carpeta de entrada vacía para la prueba. En **Ajustes → Guardado**, elige una subcarpeta o una carpeta fija fuera de todas las entradas vigiladas. La salida no puede ser la propia carpeta vigilada.",
+            "En **Recetas**, selecciona **Documento a Markdown**. Entra a **Automatización** y comprueba **Receta elegida** antes de pulsar **Elegir carpeta de entrada…**. La regla se añade habilitada.",
+            "Copia un CSV nuevo a esa carpeta después de crear la regla. Espera unos segundos para que tamaño y fecha se estabilicen. Revisa Actividad y abre el resultado.",
+            "Desactiva el interruptor de la regla para detenerla o usa **Quitar regla** para retirarla. También existen reglas de acción rápida en **Ajustes → Automatización → Carpetas vigiladas**; no las dupliques sobre la misma entrada sin necesidad."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Qué se procesa automáticamente",
+          "body": "La vigilancia no recorre subcarpetas ni enlaces simbólicos. Ignora archivos existentes al activar la regla, ocultos y temporales como .tmp o .part. Espera tres muestras estables, aproximadamente 3 segundos; un archivo que nunca se estabiliza se abandona tras unos 10 minutos. Los originales se conservan. Los archivos recibidos mientras la regla o la app estaban pausadas/cerradas no se procesan retroactivamente: vuelve a copiarlos con nombre nuevo cuando la regla esté activa. Usa una subcarpeta u otra carpeta para evitar realimentación."
+        },
+        {
+          "id": "shortcuts",
+          "title": "CLI y Atajos de macOS",
+          "body": "La CLI incluida permite automatizar desde Terminal. Usa la ruta completa, por ejemplo: `\"/Applications/METATRON.app/Contents/MacOS/metatron-cli\" convert demostracion.csv --to md -o salida`. Ejecuta ese ejemplo desde la carpeta donde guardaste demostracion.csv; crea la subcarpeta salida. Para instalar el enlace **metatron**, abre **Ajustes → Automatización → Línea de comandos → Instalar el comando metatron**. El mensaje confirma la ruta elegida; abre Terminal otra vez o añade esa carpeta a PATH si hace falta. Después puedes usar `metatron help` y `metatron convert demostracion.csv --to md -o salida`. Las acciones nativas de **Atajos de macOS** están implementadas, pero esta distribución ad hoc no puede ejecutar las acciones de archivos sin una identidad Apple válida. Usa la CLI como alternativa; que una acción aparezca en Atajos no significa que esté lista para ejecutarse. [Motores y permisos](metatron-help://requirements)."
+        }
+      ]
+    },
+    {
+      "id": "activity",
+      "group": "tasks",
+      "title": "Revisar trabajos, cancelar y deshacer",
+      "summary": "Actividad reúne resultados, errores y recuperación. Eliminar un registro y deshacer una operación tienen efectos distintos.",
+      "keywords": [
+        "historial",
+        "history",
+        "cancel",
+        "undo",
+        "deshacer",
+        "Papelera",
+        "Trash",
+        "exportar",
+        "export"
+      ],
+      "sections": [
+        {
+          "id": "jobs",
+          "title": "Revisar o reintentar un trabajo",
+          "steps": [
+            "Entra a **Actividad**. Usa **Mostrar** para filtrar **Todos**, **Completados**, **Fallidos** o **Pendientes**, o busca con **Buscar archivo o receta**.",
+            "En un trabajo correcto, **Mostrar resultados** abre su ubicación en Finder. **Copiar** copia el primer resultado; **Compartir…** abre las opciones del sistema.",
+            "Si necesitas detener el trabajo actual, pulsa **Cancelar trabajo**. La cola puede seguir con el siguiente trabajo; cancelar uno no cancela toda la cola.",
+            "En un trabajo fallido, cancelado, interrumpido o deshecho, revisa el mensaje y usa **Reintentar** después de resolver el problema. Las operaciones que necesitan parámetros deben iniciarse desde la rueda cuando el mensaje así lo indique."
+          ]
+        },
+        {
+          "id": "undo",
+          "title": "Elegir el Deshacer correcto",
+          "bullets": [
+            "**Deshacer en Actividad:** retira salidas verificadas al archivo local de recuperación, en ~/Library/Application Support/METATRON/Undo/<id>/. No restaura universalmente los originales enviados a la Papelera. Si la salida cambió desde que se creó, la operación puede rechazarse para proteger el archivo.",
+            "**Deshacer en la notificación rápida:** envía los resultados de esa acción a la Papelera y recupera los originales que esa misma acción retiró. Revisa si el destino original fue ocupado por otro archivo; no se debe sobrescribir.",
+            "**Deshacer movimiento:** recupera el último movimiento a favoritos; un nuevo movimiento reemplaza ese registro. Ninguno de estos mecanismos sustituye un respaldo de tus archivos."
+          ]
+        },
+        {
+          "id": "history",
+          "title": "Exportar, conservar o borrar registros",
+          "steps": [
+            "En **Historial**, elige **Conservar todo**, **Conservar 7 días**, **Conservar 14 días** o **Conservar 30 días**. La misma preferencia está en **Organización → Retención del historial**.",
+            "Para guardar un informe, abre **Gestionar historial → Exportar historial…** y elige una carpeta. Se propone **Metatron-actividad.json**.",
+            "Para limpiar la lista, usa **Gestionar historial → Borrar todo el historial…** y confirma **Borrar registros**. Se retiran registros terminados y sus accesos a Deshacer; se conservan los archivos originales, los generados y la cola pendiente."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "group": "tasks",
+      "title": "Comparar dos PDF",
+      "summary": "Obtén imágenes con diferencias visuales y un informe por página. El porcentaje no mide cambios de significado.",
+      "keywords": [
+        "PDF",
+        "comparar",
+        "compare",
+        "porcentaje",
+        "difference",
+        "píxeles"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Guardar una comparación",
+          "steps": [
+            "Abre **Comparar PDF**. Pulsa **Elegir PDF original…** y **Elegir PDF revisado…**. Ambos deben estar desbloqueados.",
+            "Pulsa **Comparar**. En **Elige dónde guardar la comparación**, elige una carpeta.",
+            "Revisa las tarjetas **Página n** y **Abrir imagen**. La carpeta **Comparación-<identificador>** contiene pagina-001.png, las demás páginas y **comparacion.json**."
+          ]
+        },
+        {
+          "id": "interpret",
+          "title": "Interpretar el porcentaje",
+          "body": "Las páginas se rasterizan a 90 dpi y se reducen a un lado máximo de 1500 px. El porcentaje cuenta píxeles con una diferencia superior a 12/255; una página ausente en un PDF se marca 100 %. Un cambio de fuente, escala o posición puede afectar muchos píxeles sin cambiar el texto. Un porcentaje bajo tampoco garantiza equivalencia semántica. Revisa los documentos completos. [Diferencia visual](metatron-help://glossary#difference)."
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "group": "tasks",
+      "title": "Buscar dentro de documentos",
+      "summary": "La Biblioteca guarda un índice local de texto para buscar por contenido, nombre o etiqueta.",
+      "keywords": [
+        "buscar",
+        "search",
+        "index",
+        "índice",
+        "biblioteca",
+        "library",
+        "etiqueta",
+        "tag"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Indexar y buscar",
+          "steps": [
+            "En **Convertir**, prepara PDF, imágenes, documentos o tablas compatibles. Pulsa **Indexar para buscar**. Si hay audio, conviértelo primero a TXT o Markdown.",
+            "Al terminar, entra a **Biblioteca** y escribe en **Nombre, etiqueta o texto del documento**.",
+            "Selecciona una fila. Lee el texto y usa **Abrir original** o **Mostrar en Finder** para comprobarlo contra el archivo real."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Qué contiene el índice",
+          "body": "El índice conserva como máximo los primeros 100.000 caracteres por documento. PDF e imágenes pueden usar OCR cuando no hay capa de texto; revisa errores de reconocimiento. Reindexar la misma URL reemplaza su entrada. Una etiqueta como Investigación o Informe se sugiere por palabras clave, no certifica el contenido ni usa necesariamente IA generativa. El texto indexado se guarda en el perfil local; borrar un registro de Actividad no borra este índice ni el original."
+        }
+      ]
+    },
+    {
+      "id": "assistant",
+      "group": "tasks",
+      "title": "Pedir una sugerencia al asistente local",
+      "summary": "El asistente opcional sugiere recetas a partir de lo que escribas. No convierte archivos ni ejecuta una receta por sí solo.",
+      "keywords": [
+        "IA",
+        "AI",
+        "Apple Intelligence",
+        "Foundation Models",
+        "assistant",
+        "asistente",
+        "M1"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Pedir y revisar una sugerencia",
+          "steps": [
+            "Abre **Asistente local** y lee su estado de disponibilidad. Requiere macOS 26 o posterior, un equipo compatible y Apple Intelligence activado y preparado.",
+            "Escribe un objetivo breve, por ejemplo Preparar una imagen para enviarla por correo. Pulsa **Pedir sugerencia**.",
+            "Lee la respuesta y decide qué pasos aplicar. Para convertir, crea o elige una receta en **Recetas** y ejecútala desde **Convertir**; la sugerencia no crea trabajos automáticamente."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Disponibilidad y alcance",
+          "body": "Solo se envía al modelo local el texto escrito; no se adjuntan tus archivos. Se usan como máximo 6.000 caracteres del mensaje. Esta implementación pide al modelo responder en español incluso cuando la interfaz está en inglés. Las respuestas pueden ser incorrectas o proponer algo no disponible: contrástalas con esta ayuda y con las acciones que realmente aparecen. Si el modelo no está preparado o el botón está deshabilitado, puedes seguir usando conversiones nativas, recetas y OCR sin el asistente. No se fuerza ni se garantiza el Neural Engine para todas las operaciones."
+        }
+      ]
+    },
+    {
+      "id": "sharing",
+      "group": "tasks",
+      "title": "Compartir un resultado o enviarlo por LAN",
+      "summary": "Puedes compartir con las opciones de macOS o activar temporalmente un enlace en una red local de confianza.",
+      "keywords": [
+        "LAN",
+        "HTTP",
+        "share",
+        "compartir",
+        "red",
+        "network",
+        "transferencia"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Compartir desde Actividad",
+          "steps": [
+            "En un trabajo completado de **Actividad**, usa **Compartir…** para abrir el panel de compartir de macOS.",
+            "Para la red local, pulsa **Enviar por LAN**, luego **Activar enlace de este archivo** y **Copiar enlace**. Este flujo selecciona solo el primer resultado individual; comprime una carpeta como ZIP si necesitas enviarla.",
+            "Abre el enlace en otro dispositivo de la misma red. El archivo descargado se llama metatron.<extensión>. Comprueba que se abre correctamente; el enlace caduca a los 10 minutos.",
+            "Pulsa **Detener transferencia** o cierra la hoja para dejar de servir el archivo."
+          ]
+        },
+        {
+          "id": "privacy",
+          "title": "Red y confidencialidad",
+          "body": "La transferencia es **HTTP sin cifrar** y sirve el archivo elegido a quien tenga el enlace dentro de una red accesible. Úsala solo en una red de confianza y con archivos de prueba antes de enviar información sensible. Puede requerir permiso de Red local o del firewall de macOS. Si falla, comprueba misma red y permiso; no abras puertos del router ni desactives todas las protecciones. Es una función disponible pero la compatibilidad entre tus dos dispositivos debe probarse en tu red. [LAN y HTTP](metatron-help://glossary#lan)."
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "group": "tasks",
+      "title": "Convertir vídeo o extraer audio",
+      "summary": "Elige un formato compatible y comprueba reproducción, duración y sonido; una conversión puede perder calidad.",
+      "keywords": [
+        "vídeo",
+        "video",
+        "MP4",
+        "MP3",
+        "WAV",
+        "M4A",
+        "GIF",
+        "FPS"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Obtener una copia en otro formato",
+          "steps": [
+            "En Convertir pulsa **Quitar todos** y añade solo un vídeo o audio de prueba. Para vídeo, selecciona **Compartir vídeo** o abre **Conversión o herramienta rápida** y elige MP4 u otro formato ofrecido.",
+            "Para extraer audio de vídeo, elige un formato de audio compatible, por ejemplo M4A; MP3 si FFmpeg está disponible. MP3 y otros formatos/pasos pueden necesitar FFmpeg; consulta Rendimiento y motores si no aparecen.",
+            "Revisa Destino, ejecuta y abre la salida desde Actividad. Reproduce el inicio, un tramo intermedio y el final; comprueba duración, imagen y sonido contra el original."
+          ]
+        },
+        {
+          "id": "advanced",
+          "title": "Recortar, normalizar o generar GIF",
+          "body": "En Recetas, **Recortar vídeo** usa **Inicio,fin en segundos: 0,10**; ese ejemplo toma los primeros 10 segundos. **Normalizar audio**, **Audio mono** y **Unir vídeos** requieren sus motores y tipos compatibles. Revisa el orden de los archivos antes de unir. Para GIF o fotogramas, usa las opciones ofrecidas y los límites de Calidad; limitar duración o dimensiones reduce peso. La validación automática no reproduce todo el archivo. [Códec](metatron-help://glossary#engine) · [FPS y audio](metatron-help://glossary#media). La extracción de fotogramas se limita a 5.000 JPG; en vídeos largos no representa todos los fotogramas. Reducir FPS permite cubrir más duración antes del límite."
+        }
+      ]
+    },
+    {
+      "id": "archives",
+      "group": "tasks",
+      "title": "Crear un ZIP o extraer un archivo",
+      "summary": "Usa ZIP para reunir archivos y carpetas, o extrae un comprimido a una salida nueva.",
+      "keywords": [
+        "ZIP",
+        "RAR",
+        "7Z",
+        "TAR",
+        "archive",
+        "extraer"
+      ],
+      "sections": [
+        {
+          "id": "steps",
+          "title": "Comprimir o extraer",
+          "steps": [
+            "En Convertir, limpia la selección y añade los archivos o carpetas de prueba que quieras reunir. Elige **Copia de archivo ZIP** y ejecuta; revisa Destino antes de hacerlo.",
+            "Para extraer, prepara solo el comprimido y abre **Conversión o herramienta rápida → Extraer**. Si usas la rueda, elige Extraer en Herramientas.",
+            "Desde Actividad pulsa Mostrar resultados. Abre el ZIP o la carpeta extraída y comprueba que están los archivos esperados. Los nombres repetidos del ZIP se distinguen para conservar cada miembro."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Compatibilidad y precauciones",
+          "body": "ZIP no reduce mucho archivos que ya están comprimidos, como JPG o MP4. RAR, 7Z y variantes dependen del tar/libarchive de macOS. No supongas que una carpeta se convierte recursivamente a cualquier formato: puede servir como entrada para ZIP. Extrae archivos de origen desconocido en una carpeta de prueba y revisa su contenido antes de abrir ejecutables."
+        }
+      ]
+    },
+    {
+      "id": "requirements",
+      "group": "requirements",
+      "title": "Datos, formatos, permisos y motores",
+      "summary": "Las funciones disponibles dependen del tipo de archivo, macOS, idiomas instalados y motores locales. Los menús filtran opciones, pero un archivo dañado o un códec distinto aún puede fallar.",
+      "keywords": [
+        "formatos",
+        "formats",
+        "offline",
+        "permisos",
+        "permissions",
+        "FFmpeg",
+        "LibreOffice",
+        "MarkItDown",
+        "Docling",
+        "Ghostscript",
+        "datos",
+        "privacy",
+        "memoria",
+        "Metal"
+      ],
+      "sections": [
+        {
+          "id": "availability",
+          "title": "Disponible, condicionado o experimental",
+          "body": "El mínimo declarado es macOS 14 en Apple Silicon. La compatibilidad con macOS 14–25 es experimental y pendiente de ejecución; las comprobaciones históricas se hicieron en macOS 26/27. Transcripción y asistente requieren macOS 26+ y sus propios requisitos. La extracción heurística de tablas y la conservación del diseño documental deben tratarse como aproximaciones para revisión; no hay complementos de terceros instalables desde la interfaz."
+        },
+        {
+          "id": "formats",
+          "title": "Formatos y componentes",
+          "bullets": [
+            "**Imágenes:** JPG/JPEG, PNG, HEIC/HEIF, TIFF, BMP y GIF; WebP requiere cwebp o FFmpeg con el codificador libwebp; otros formatos dependen de los codificadores de macOS y motores detectados. AVIF/SVG/ICO/ICNS y RAW tienen rutas o restricciones propias: usa solo las opciones que se ofrezcan y prueba el resultado.",
+            "**PDF y documentos:** PDF, TXT, Markdown, HTML/RTF, DOC/DOCX/ODT y otros formatos admitidos según la ruta. Vista previa nativa para Word → PDF; LibreOffice amplía Office y puede mejorar el diseño, sin garantizarlo. EPUB tiene rutas nativas; otros libros y variantes no se garantizan.",
+            "**Tablas:** CSV, TSV, JSON y XLSX tienen rutas nativas; no se recalculan fórmulas ni se conserva todo el libro. Otros formatos Office pueden necesitar LibreOffice.",
+            "**Audio/vídeo:** AVFoundation cubre formatos habituales como WAV, M4A, MP4 y MOV según el códec. FFmpeg amplía conversiones, MP3/formatos no nativos y pasos avanzados. Extensión y códec son conceptos distintos.",
+            "**Archivos comprimidos:** ZIP nativo; otros como RAR/7Z dependen del soporte de /usr/bin/tar (libarchive) de macOS para esa variante. Un formato que aparece en una descripción no garantiza que tu Mac pueda escribirlo o leer cualquier variante.",
+            "**Motores opcionales:** FFmpeg para multimedia; LibreOffice para Office; Ghostscript para ciertas compresiones PDF; cwebp/FFmpeg según la ruta WebP. MarkItDown y Docling son adaptadores documentales opcionales, configurables en **Documentos**. No son requisitos para el primer ejemplo CSV → Markdown."
+          ]
+        },
+        {
+          "id": "engines",
+          "title": "Detectar o configurar un motor",
+          "body": "Abre **Rendimiento y motores → Volver a detectar** para ver rutas y **Opcional · no instalado**. **Ajustes → Motores** permite revisar componentes; **Documentos** configura rutas de adaptadores y el idioma de Speech. Instala componentes solo por una acción explícita y desde su fuente oficial; consultar disponibilidad no significa instalarlos. Docling/MarkItDown pueden necesitar sus propios paquetes o modelos preparados de antemano: METATRON los ejecuta localmente y solicita los modos sin descargas ni servicios remotos de los motores compatibles. Esto no es un bloqueo de red del proceso: prepara sus dependencias/modelos de antemano y revisa el comportamiento y compatibilidad de la versión instalada. [Si falta una opción](metatron-help://troubleshooting#missing-action)."
+        },
+        {
+          "id": "permissions",
+          "title": "Permisos y funcionamiento sin conexión",
+          "bullets": [
+            "La ayuda y las conversiones nativas funcionan sin conexión con archivos locales accesibles. Un archivo de iCloud pendiente de descargar todavía requiere conectividad para obtenerse.",
+            "Para el atajo de selección de Finder, macOS puede pedir **Privacidad y seguridad → Automatización → Finder**. No se requiere Accesibilidad para arrastrar o convertir de forma normal; no se captura el micrófono en la transcripción de archivos.",
+            "Debes poder leer la entrada y escribir en el destino. Carpetas protegidas, discos desconectados o poco espacio pueden impedir completar un trabajo. Elige una carpeta permitida mediante el selector del sistema.",
+            "La instalación explícita de motores o modelos de idioma, abrir la página de versiones en GitHub y los enlaces externos de donación/documentación requieren Internet. **Ver versiones de METATRON…** abre esa página; no existe instalación ni comprobación automática de actualizaciones en esta implementación.",
+            "La IA generativa necesita Apple Intelligence preparado. OCR, recorte de sujetos y transcripción son funciones separadas. LAN solo envía el archivo que eliges, al activar el enlace; puede necesitar permiso de red/firewall.",
+            "La app usa firma local ad hoc, sin notarización Apple. La integración nativa de Atajos no es ejecutable con esta firma; usa CLI. No se certifica funcionamiento universal en toda versión de macOS o variante de archivo."
+          ]
+        },
+        {
+          "id": "storage",
+          "title": "Dónde se guardan datos y ajustes",
+          "body": "El perfil normal está en **~/Library/Application Support/METATRON/**. **workspace.json** guarda recetas, trabajos e índice de Biblioteca; puede incluir rutas y texto extraído. **Undo/** contiene salidas retiradas para recuperación; **Clipboard/** puede guardar imágenes copiadas. Las preferencias normales usan el dominio **local.metatron.app**. Los resultados y comprobantes se guardan en el destino elegido, no necesariamente dentro del perfil. No borres el perfil para solucionar un error de conversión sin respaldarlo: perderías historial, recetas e índice. Una copia de revisión con perfil aislado tiene otra ubicación. [Historial y recuperación](metatron-help://activity)."
+        },
+        {
+          "id": "performance",
+          "title": "Entender CPU, Metal e IA local",
+          "body": "La app limita las tareas pesadas para controlar memoria, procesa PDF página por página y usa rutas nativas. Core Image puede usar Metal; las reducciones simples usan Core Graphics. En **Rendimiento y motores → Medir CPU y Metal**, los tiempos en ms provienen de una imagen sintética de 4000 × 3000 y tres repeticiones tras calentamiento. No predicen todas tus conversiones ni prueban que toda operación use GPU o Neural Engine. [Unidades](metatron-help://glossary#performance)."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "group": "troubleshooting",
+      "title": "Resolver problemas frecuentes",
+      "summary": "Empieza por el síntoma, revisa el mensaje del trabajo y prueba con un archivo pequeño en una carpeta accesible.",
+      "keywords": [
+        "problema",
+        "error",
+        "failed",
+        "missing",
+        "no funciona",
+        "atasco",
+        "troubleshoot"
+      ],
+      "sections": [
+        {
+          "id": "missing-action",
+          "title": "No aparece una acción o una receta",
+          "body": "Revisa que todos los archivos seleccionados sean compatibles: una mezcla puede dejar menos acciones comunes. **No hay recetas compatibles con los archivos preparados.** indica que no puedes ejecutar esa receta con la selección actual. Prueba solo un archivo. Comprueba formatos habilitados en **Formatos y herramientas** y motores en Rendimiento y motores. Una tabla Excel no ofrece transcripción porque no es audio. Si usas la rueda, puede haber más opciones en Paleta de comandos. Confirma la solución cuando la acción aparezca y el trabajo termine con una salida que puedas abrir."
+        },
+        {
+          "id": "no-wheel",
+          "title": "La ruleta no aparece al arrastrar",
+          "body": "Comprueba que METATRON esté abierta y no pausada. Mueve el archivo un poco antes de pulsar la tecla configurada, manteniendo el arrastre. Revisa **General → Tecla de activación**. Para aislar el gesto, carga el archivo en Convertir y pulsa ⌘K; si abre acciones, el archivo es aceptado. Para ⌃⌥K con Finder, selecciona archivos y revisa el permiso de Automatización → Finder; el mensaje de selección vacía también puede ocultar una denegación del permiso. Usa Elegir archivos… como alternativa y confirma con una conversión de prueba."
+        },
+        {
+          "id": "not-found",
+          "title": "No encuentro el archivo generado o hay JSON extra",
+          "body": "En Actividad, quita filtros, busca el archivo y pulsa **Mostrar resultados**. Revisa **Destino** en Convertir, la carpeta propia de la receta y el número añadido al nombre si ya existía. Una salida estructurada puede ser una carpeta, no un único archivo. Para omitir comprobantes futuros desactiva **Guardar comprobante JSON junto al resultado**; procedencia.json y comparacion.json pueden seguir siendo parte del resultado. Repite con el CSV de ejemplo y verifica la ruta indicada. [Guardado](metatron-help://saving)."
+        },
+        {
+          "id": "layout",
+          "title": "Word a PDF cambia el formato o el OCR se equivoca",
+          "body": "Abre el original y el resultado: revisa fuentes disponibles, logos, tablas, saltos y páginas bloqueadas. Prueba la misma copia con la vista previa nativa o LibreOffice instalado, seleccionando la preferencia en Calidad; ninguno garantiza fidelidad exacta. Si macOS muestra **macOS no pudo preparar el diseño de este documento para PDF.** o **Se interrumpió el renderizado del documento. Vuelve a intentarlo.**, reintenta con una copia local cerrada en otras apps. En OCR usa un escaneo nítido, orientado y legible; verifica nombres y números. Comprueba visualmente la nueva salida antes de usarla."
+        },
+        {
+          "id": "speech",
+          "title": "La transcripción no se inicia",
+          "body": "Revisa macOS 26+, disponibilidad de hardware y **Documentos → Audio a texto · Apple local → Idioma del audio**. Si falta el modelo usa la descarga explícita con Internet; volver a convertir no lo instala. Comprueba duración menor o igual a 4 horas y que el audio pueda reproducirse. Para formatos no nativos, revisa FFmpeg. Prueba un audio corto de demostración del mismo idioma; confirma que el TXT/.md contiene voz reconocida y la grabación sigue intacta. [Guía de audio](metatron-help://audio)."
+        },
+        {
+          "id": "watch",
+          "title": "La carpeta vigilada no procesa nada",
+          "body": "La app y la regla deben estar activas. Elige una salida diferente de todas las carpetas vigiladas: guardar junto al original se rechaza para evitar un bucle. Prueba un archivo regular nuevo copiado después de activar la regla; espera estabilidad de tamaño y fecha. No se procesan existentes, subcarpetas, enlaces ni archivos recibidos durante pausa. Verifica Actividad para distinguir detección de un error de conversión. La solución se confirma al generar la salida de un CSV nuevo. [Configurar vigilancia](metatron-help://automation)."
+        },
+        {
+          "id": "undo-fails",
+          "title": "Deshacer falla o no aparece",
+          "body": "Comprueba qué Deshacer estás usando. Retención o **Borrar registros** puede retirar el acceso del historial. Un archivo de salida modificado o una ruta original ahora ocupada bloquean una restauración segura; conserva ambos archivos y revisa el destino antes de decidir qué mover manualmente. No borres archivos para forzar Deshacer. Revisa **Undo/** del perfil y la Papelera según el flujo. Confirma revisando tanto original como resultado. [Alcance de recuperación](metatron-help://activity#undo)."
+        },
+        {
+          "id": "interrupted",
+          "title": "El trabajo falla, se interrumpe o queda pendiente",
+          "body": "Lee el mensaje en Actividad. Revisa permiso de lectura/escritura, espacio libre, disco conectado y que iCloud haya descargado el archivo. Si cerraste completamente la app, los trabajos pendientes pueden mostrar **Interrumpido al cerrar. Puedes reintentar.**: no se reanudan ciegamente. Resuelve la causa y usa Reintentar. Si indica **Esta operación requiere parámetros. Iníciala desde la rueda.**, inicia esa herramienta desde Acciones. Prueba primero un CSV pequeño en una carpeta local y confirma **Salida verificada** y un archivo legible; esa comprobación no certifica el diseño de otros formatos."
+        },
+        {
+          "id": "assistant",
+          "title": "El asistente o Atajos no está disponible",
+          "body": "El asistente necesita Apple Intelligence compatible, activado y preparado; su estado explica qué falta. Puedes convertir y usar OCR sin él. Las acciones nativas de Atajos tienen una limitación de firma Apple en esta distribución ad hoc: usa la CLI. No reinstales motores de conversión ni elimines tu perfil para solucionar esos requisitos. [Asistente](metatron-help://assistant) · [Automatización](metatron-help://automation#shortcuts)."
+        }
+      ]
+    },
+    {
+      "id": "glossary",
+      "group": "glossary",
+      "title": "Entender términos y resultados",
+      "summary": "Consulta el significado, dónde aparece y qué puedes concluir de cada término. Los equivalentes ingleses ayudan a reconocer documentación externa.",
+      "keywords": [
+        "glosario",
+        "glossary",
+        "units",
+        "unidades",
+        "terminología"
+      ],
+      "sections": [
+        {
+          "id": "recipe",
+          "title": "Receta, paso y cola (recipe, step, queue)",
+          "body": "Una receta es una secuencia guardada; un paso transforma la salida del anterior; la cola ordena trabajos. Aparecen en Recetas y Actividad. Ejemplo: redimensionar → JPG → quitar metadatos. Una tarea pesada se ejecuta a la vez; cancelar la actual no vacía toda la cola."
+        },
+        {
+          "id": "simulation",
+          "title": "Simulación (simulation)",
+          "body": "Vista previa de entrada, compatibilidad, advertencias y destino orientativo, en Convertir → Simular. No modifica archivos ni calcula el peso final. Algunas rutas de salidas múltiples se concretan al ejecutar."
+        },
+        {
+          "id": "output",
+          "title": "Original, salida, destino y sufijo (original, output, destination, suffix)",
+          "body": "Original es la entrada; salida es lo generado; destino es la carpeta de guardado; sufijo es texto añadido al nombre. Aparecen en Convertir/Recetas/Guardado. demostracion.csv puede generar demostracion-metatron.md. Mover a favoritos mueve el original: no es una salida nueva."
+        },
+        {
+          "id": "markdown",
+          "title": "Markdown (.md)",
+          "body": "Texto simple con marcas para títulos, listas y tablas, como # Título o | columna |. Aparece como formato Markdown y en Documento a Markdown. Se puede abrir en un editor de texto; no conserva el diseño exacto de Word/PDF."
+        },
+        {
+          "id": "csv",
+          "title": "CSV y TSV",
+          "body": "Tablas de texto separadas por comas o tabulaciones. Aparecen como formatos tabulares y en extracción de tablas. En el ejemplo curso,estudiantes es la cabecera. No guardan varias hojas, macros ni diseño; revisa separadores, tildes y valores."
+        },
+        {
+          "id": "json",
+          "title": "JSON",
+          "body": "Texto estructurado con campos y valores. Se usa en tablas exportadas, recetas .metatron.json, historial y comprobantes. Un JSON no es necesariamente basura: puede ser contenido, configuración o evidencia de una operación. Antes de borrarlo identifica su función."
+        },
+        {
+          "id": "receipt",
+          "title": "Comprobante y SHA-256 (receipt, digest/hash)",
+          "body": "El comprobante metatron-<UUID>.json registra resultados, rutas, bytes y huellas SHA-256. La huella identifica los bytes: cambiar un byte cambia la huella esperada. Se usa para verificación/Deshacer, no para probar fidelidad visual, autoría, seguridad o calidad. URL es una ubicación; UUID es un identificador."
+        },
+        {
+          "id": "verification",
+          "title": "Salida verificada (verified output)",
+          "body": "Mensaje de Actividad tras controles de estructura, lectura y registro de integridad. No garantiza que un documento se vea igual ni que todo un vídeo esté decodificado: algunas comprobaciones multimedia inspeccionan metadatos y el primer paquete. Revisa el contenido real antes de compartir."
+        },
+        {
+          "id": "provenance",
+          "title": "Procedencia y paquete documental (provenance, document package)",
+          "body": "Según los pasos y el motor, un paquete puede reunir Markdown, imágenes, tablas y archivos como procedencia.json que indican fuente, motor y advertencias. Aparece en Documento para análisis y Paquete de investigación. Mantenlos juntos para interpretar el resultado; no todos son comprobantes opcionales."
+        },
+        {
+          "id": "ocr",
+          "title": "OCR y capa de texto (optical character recognition)",
+          "body": "OCR reconoce caracteres dentro de una imagen; una capa de texto ya contiene caracteres seleccionables en un PDF. Aparecen en Texto, PDF a texto editable y Biblioteca. Vision puede usar OCR si no hay texto. Ejemplo: 0 puede confundirse con O; revisa cifras y nombres. El OCR nativo usa español/inglés."
+        },
+        {
+          "id": "metadata",
+          "title": "Metadatos y EXIF (metadata)",
+          "body": "Datos descriptivos como cámara, fecha y ubicación; EXIF es una forma habitual en imágenes. Aparecen en Calidad y Quitar metadatos. Retirarlos puede mejorar privacidad, pero no borra información visible, nombres ni necesariamente todos los metadatos de cada formato."
+        },
+        {
+          "id": "alpha",
+          "title": "Transparencia o alfa (alpha)",
+          "body": "Canal que permite píxeles transparentes, habitual en PNG. Afecta conversiones y recorte de fondo. JPG/BMP no conservan ese canal y la salida se aplana sobre blanco. Revisa los bordes y el fondo en la imagen real."
+        },
+        {
+          "id": "size",
+          "title": "Peso, bytes, KB y MB (file size)",
+          "body": "Peso es espacio de archivo, no dimensiones. Se muestra en Actividad; Limitar tamaño usa KB decimales: 1 MB = 1.000.000 bytes y 1 KB = 1.000 bytes, de modo que 500 KB = 500.000 bytes. Los formateadores de macOS pueden mostrar otras unidades/redondeos. El peso final solo se conoce tras convertir."
+        },
+        {
+          "id": "resolution",
+          "title": "Resolución, px y dpi/DPI (resolution)",
+          "body": "px cuenta píxeles; 1600 px de lado mayor limita dimensiones. dpi relaciona píxeles con pulgadas al renderizar/imprimir. Aparecen en recetas, Calidad y PDF. Más dpi suele aumentar detalle y peso; no recupera detalle que el original no tenía."
+        },
+        {
+          "id": "quality",
+          "title": "Calidad y compresión (quality, compression)",
+          "body": "Un ajuste del codificador, no un porcentaje de información conservada. Aparece en Calidad y Salida de recetas. 80 % no garantiza 80 % del tamaño ni 80 % de fidelidad. Una compresión puede perder detalle o rasterizar texto; abre la salida y revisa."
+        },
+        {
+          "id": "difference",
+          "title": "Diferencia visual (%)",
+          "body": "Proporción de píxeles distintos en Comparar PDF, con su umbral y escala de renderizado. No mide palabras cambiadas, significado ni exactitud del documento. Una página ausente se marca 100 %. Cambios pequeños de posición pueden aumentar el porcentaje."
+        },
+        {
+          "id": "engine",
+          "title": "Motor, adaptador y códec (engine, adapter, codec)",
+          "body": "Un motor ejecuta una conversión; un adaptador conecta un motor externo; un códec codifica/decodifica audio o vídeo. Aparecen en Motores/Documentos y errores. FFmpeg, LibreOffice, Ghostscript, MarkItDown y Docling cumplen funciones diferentes. Tener un .mp4 no garantiza que su códec esté admitido."
+        },
+        {
+          "id": "index",
+          "title": "Índice y etiqueta sugerida (index, suggested tag)",
+          "body": "La Biblioteca guarda texto extraído y propone una categoría por palabras clave. Un índice ayuda a buscar, pero puede estar incompleto por OCR o por el límite de 100.000 caracteres. Investigación es una sugerencia, no validación académica ni clasificación garantizada."
+        },
+        {
+          "id": "undo",
+          "title": "Retención, Deshacer y archivo de recuperación (retention, undo)",
+          "body": "Retención controla cuánto tiempo conservas registros de Actividad. Deshacer tiene alcances distintos según la notificación, el trabajo o un movimiento. Undo/ del perfil guarda salidas retiradas por Actividad. Borrar registros quita accesos de recuperación, pero no borra originales/resultados. No es un respaldo completo."
+        },
+        {
+          "id": "lan",
+          "title": "LAN, HTTP y enlace temporal",
+          "body": "LAN es la red local compartida por tus dispositivos. HTTP es el protocolo del enlace de Enviar por LAN y aquí no cifra los datos. El enlace sirve el primer archivo seleccionado durante hasta 10 minutos. Úsalo en una red de confianza y detén la transferencia al terminar."
+        },
+        {
+          "id": "cli",
+          "title": "CLI, Terminal y PATH",
+          "body": "La CLI es la interfaz de comandos de Terminal. metatron-cli es el ejecutable incluido; metatron es el enlace opcional instalado en una carpeta que confirme el instalador, por ejemplo /opt/homebrew/bin, /usr/local/bin o ~/.local/bin. PATH es la lista de carpetas donde Terminal busca comandos. Si no encuentra metatron, usa la ruta del ejecutable o configura PATH; no significa que la conversión esté dañada."
+        },
+        {
+          "id": "performance",
+          "title": "CPU, Metal, memoria unificada y ms",
+          "body": "CPU es el procesador general; la GPU es el procesador gráfico y Metal permite ejecutar tareas en ella. La memoria unificada se comparte entre procesadores de Apple Silicon. ms son milisegundos: 1.000 ms = 1 s. Se muestran en Rendimiento y motores. Una medición sintética no predice todo el trabajo ni garantiza uso del Neural Engine."
+        },
+        {
+          "id": "model",
+          "title": "Modelo local, idioma y Apple Intelligence",
+          "body": "Un modelo es un recurso de reconocimiento o generación. El idioma de Speech corresponde a la grabación y es independiente del idioma de la interfaz. Apple Intelligence alimenta el asistente opcional, no todas las conversiones. Tener M1 o un modelo Speech preparado no garantiza que todas las funciones de IA estén disponibles."
+        },
+        {
+          "id": "raster",
+          "title": "Rasterizar",
+          "body": "Convertir texto/dibujo a píxeles de imagen. Aparece al comprimir PDF al máximo, anonimizar y comparar. La página puede parecerse, pero perder texto seleccionable, enlaces o estructura. Un OCR posterior no reconstruye necesariamente lo perdido."
+        },
+        {
+          "id": "media",
+          "title": "FPS, Hz/kHz y mono",
+          "body": "FPS son fotogramas por segundo de vídeo o animación. Hz/kHz es la frecuencia de muestreo de audio; 16 kHz son 16.000 muestras por segundo. Mono combina un canal; estéreo usa dos. Aparecen en calidad y operaciones multimedia. Más FPS o kHz no recupera detalle ausente ni garantiza mejor sonido."
+        },
+        {
+          "id": "signing",
+          "title": "Firma ad hoc, Team ID y notarización",
+          "body": "La firma ad hoc local identifica el contenido firmado, pero no aporta una identidad de desarrollador Apple (Team ID). La notarización es otra revisión de distribución de Apple. Aparecen como requisitos de instalación/Atajos. Esta distribución usa firma local; no la interpretes como notarización ni como habilitación de acciones de archivos de Atajos."
+        }
+      ]
+    }
+  ]
+}
