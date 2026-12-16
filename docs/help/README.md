@@ -21,6 +21,8 @@ Los títulos, ejemplos, pasos y advertencias deben ser equivalentes. Muchas etiq
 
 SwiftPM copia `Help/HelpContent` y usa `Bundle.module`; el proyecto Xcode copia esa carpeta como recurso y usa `Bundle.main`. El verificador del ZIP exige ambos libros y el CSV. CI comprueba que los Markdown no se hayan desfasado.
 
+[Informe de validación de esta entrega](VALIDATION.md).
+
 ## Alcance de la validación
 
 Las pruebas de contenido revisan paridad estructural, enlaces, búsquedas, temas de los accesos contextuales y selección de idioma. Las pruebas nativas de ventana comprueban apertura, título y reutilización en español e inglés. La prueba de primeros pasos usa el CSV incluido, la receta real y la cola real, comprueba Markdown/comprobante y conservación del original. Esto no equivale a recorrer con ratón la interfaz ni a certificar visualmente todas sus pantallas. El informe de esta entrega distingue las comprobaciones ejecutadas de las pendientes.
